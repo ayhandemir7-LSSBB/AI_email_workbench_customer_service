@@ -43,5 +43,6 @@ Smoke test on Render, 30 Nov 2026 (Ayhan): PASS. Email queue, Write or paste and
 
 Notes:
 - Free plan: the service sleeps when idle, so the first request after a pause is slow. Open the URL about 2 minutes before a demo.
-- The app has no login yet: anyone with the URL can open all three tabs, including Business review. Do not share the URL publicly; login is handled in R2-11.
+- The app has no login yet: anyone with the URL can open all three tabs, including Business review. The URL is public (README.md); this is an accepted risk until the login in R2-11 (decision D7). Synthetic data only: never enter real customer emails or personal data.
+- Before real data: login (R2-11), a data processing agreement (DPA) with every service in the chain (Render, n8n, OpenAI, Airtable, Notion, Pinecone, Cohere), a data protection impact assessment (DPIA), a works council (Betriebsrat) agreement, the minimum group of 5 in the n8n flow (D6) and an EU hosting region on Render (the region is not documented yet; check it). See also README.md, section Data and privacy.
 - Every call waits at most 90 s; on an error or timeout the app shows "Something went wrong, please try again".
