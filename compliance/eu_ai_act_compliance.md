@@ -97,7 +97,7 @@ Why it matters: "need training" was the top reason against an AI draft assistant
 
 | Gap | Risk | Fix | Owner | When |
 |---|---|---|---|---|
-| No app login yet: the Render URL is open and the Business review tab is visible to anyone with the link. The two n8n test forms (no header auth) stay active until the project ends: known, accepted | Anyone can trigger LLM, Airtable and Notion calls and read department reviews | Login before any real use (Gradio auth or SSO), separate card (D7 named R2-11) | Ayhan with Spreekorb IT | Before any real use; accepted risk while synthetic (D7) |
+| No app login yet: the Render URL is open; Email queue and Write or paste can be used by anyone with the link, the Business review tab needs one shared password (`REVIEW_PASSWORD`, demo level, since 30 Nov 2026). The two n8n test forms (no header auth) stay active until the project ends: known, accepted | Anyone can trigger LLM, Airtable and Notion calls; department reviews only with the shared password | Login before any real use (Gradio auth or SSO), separate card (moved out of R2-11) | Ayhan with Spreekorb IT | Before any real use; accepted risk while synthetic (D7) |
 | Art. 50(2) marking unclear | A transparency duty is missed | Legal check (section 3); meanwhile app label and the optional reply line | Spreekorb legal counsel; Chleo decides on the line | Before rollout |
 | DPAs and hosting | Personal data reaches services without a DPA, region or transfer basis | GDPR documentation | Ayhan, Spreekorb data protection officer | R2-12, before real data |
 | Works agreement not signed (draft 0.3) | Co-determination not met; logs cannot be used | Negotiate and sign 04_works_agreement_ai.md | Spreekorb management and works council | Before rollout |
