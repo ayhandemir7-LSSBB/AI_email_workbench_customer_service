@@ -23,16 +23,25 @@ The app sends the secret in the header `X-Spreekorb-Secret`. The header name in 
 4. From the project folder: `python app/app.py`, then open http://localhost:7860.
 
 ### Render (Web Service)
+
+Live: https://spreekorb-cs-workbench.onrender.com/ (synthetic data only). Deployed 30 Nov 2026.
+
 | Setting | Value |
 |---|---|
+| Service | Web Service, Free plan |
 | Source | this GitHub repository, branch `main` |
-| Runtime | Python 3 |
-| Build command | `pip install -r requirements.txt` |
+| Root directory | empty (repository root) |
+| Runtime | Python 3.12.8, pinned with the environment variable `PYTHON_VERSION=3.12.8` (Render's default for new services is 3.14.10; pinned to match the local stack) |
+| Build command | `pip install "gradio>=6,<7" requests python-dotenv` |
 | Start command | `python app/app.py` |
-| Environment variables | `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET` (Render dashboard, never in git) |
+| Environment variables | `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET`, `PYTHON_VERSION` (set in the Render dashboard only; no values in git) |
 | Port | Render sets `PORT`; the app listens on `0.0.0.0:$PORT` (default 7860 locally) |
 
+Why the build does not use `requirements.txt`: that file also holds the notebook packages. The build installs only the three packages the app needs (app-only build).
+
+Smoke test on Render, 30 Nov 2026 (Ayhan): PASS. Email queue, Write or paste and Business review each worked end to end (rows written in Airtable, page created in Notion).
+
 Notes:
-- On the free plan the service sleeps when idle; the first request after a pause is slow.
-- The app has no login yet: anyone with the Render URL can open all three tabs, including Business review.
+- Free plan: the service sleeps when idle, so the first request after a pause is slow. Open the URL about 2 minutes before a demo.
+- The app has no login yet: anyone with the URL can open all three tabs, including Business review. Do not share the URL publicly; login is handled in R2-11.
 - Every call waits at most 90 s; on an error or timeout the app shows "Something went wrong, please try again".

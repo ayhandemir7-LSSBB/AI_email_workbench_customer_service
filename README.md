@@ -2,6 +2,8 @@
 
 ## Start here
 
+Live demo: https://spreekorb-cs-workbench.onrender.com/ (synthetic data only)
+
 Read in this order:
 
 1. Dashboard: [Tableau Public](https://public.tableau.com/app/profile/ayhan.demir/viz/SpreekorbemailCSAIdraftshuman-approved/Dashboard1#2) and [dashboard_documentation.md](dashboard/dashboard_documentation.md): the problem, the AI use case and the trust evidence on one page.
