@@ -2173,7 +2173,7 @@
           "value": "tbltRMxGZd2wG1EMP",
           "mode": "id"
         },
-        "filterByFormula": "={{ $json.scope === 'All' ? \"NOT({department} = '')\" : \"{department} = '\" + $json.scope + \"'\" }}",
+        "filterByFormula": "=={{ $json.scope === 'All' ? \"AND(NOT({department} = ''), {status} != 'Dismissed')\" : \"AND({department} = '\" + $json.scope + \"', {status} != 'Dismissed')\" }}",
         "options": {}
       },
       "id": "26a6c13e-d17d-467d-b359-e8968a31055b",
@@ -3050,7 +3050,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "30371125-6892-479d-a410-28e87263f63e",
+  "versionId": "2a784a8c-4e55-45ea-beb4-6db0a3080b3c",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
