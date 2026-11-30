@@ -392,3 +392,25 @@ i |
 | 2026-11-30 11:05 | Bash | grep -n $'—' notebooks/R1-10_dashboard_docs.ipynb / cut -c1-120; python3 -c "print('—' in open('notebooks/R1-10_dashboar |
 | 2026-11-30 11:05 | Bash | S="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
 | 2026-11-30 11:10 | Notebook | R1-10_dashboard_docs.ipynb: dashboard_documentation.md M4 retired + M7 6 values, round1_decision.md M4 row + v6 to GTM next sprint, board R1-10 set to Review |
+| 2026-11-30 11:11 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git status --shor |
+| 2026-11-30 11:11 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat specs/R1-08_d |
+| 2026-11-30 11:11 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && head -60 knowledg |
+| 2026-11-30 11:12 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n "^## " kn |
+| 2026-11-30 11:12 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 -c "
+impo |
+| 2026-11-30 11:12 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat .claude/hooks |
+| 2026-11-30 11:12 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-11-30 11:12 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-11-30 11:12 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-11-30 11:14 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/7 |
+| 2026-11-30 11:15 | Bash | cd "/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-11-30 11:15 | Bash | cd "/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-11-30 11:15 | Bash | cd "/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-11-30 11:15 | Bash | cd "/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-11-30 11:15 | Bash | cd "/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-11-30 11:15 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 "/private |
+| 2026-11-30 11:16 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && S="/private/tmp/c |
+| 2026-11-30 11:27 | Notebook | R2-00_round2_setup.ipynb: folders, howto_index.csv, AGENTS.md, decision log D rows, .env.example, specs R2-00..R2-15, board Round 2 section (R2-00 to Review) |
+| 2026-11-30 11:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls -la app poc ev |
+| 2026-11-30 11:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && find . -name .git |
+| 2026-11-30 11:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && tail -12 _backup/ |

@@ -3,13 +3,15 @@
 ## Project
 Ironhack AI Consulting capstone. Client: Spreekorb, invented Berlin e-commerce company, about 500 employees, no AI yet.
 CEO Chleo fears AI is a black box. Focus: email customer service, SLA (first response time) and CSAT.
-Use cases: UC1 email triage + reply drafts (human approves), UC2 root cause report to the business, UC3 team-level view.
+Round 1 use cases: UC1 email triage + reply drafts (human approves), UC2 root cause report to the business, UC3 team-level view.
+Round 2 (final project): UC1 agent workbench (email > AI draft > how-to guide; approve / edit by prompt / reject), UC2 department review one-pager for business leads, UC3 pitched only.
 
 ## Stack
 Python 3.12, Jupyter in VS Code, pandas, OpenAI gpt-4o-mini, LangSmith, n8n, Tableau (.twbx + Tableau Public).
+Round 2 adds: Gradio 6 on Render, n8n webhooks, Airtable, Pinecone + Cohere rerank (how-to PDFs only), Notion.
 
 ## Repo map
-data/raw (downloads, not committed) | data/processed | research | dashboard | n8n | langsmith | cost_estimation | feedback | notebooks | specs | decisions | logs
+data/raw (downloads, not committed) | data/processed | research | dashboard | n8n | langsmith | cost_estimation | feedback | notebooks | specs | decisions | logs | app | n8n/round2 | poc | compliance | presentation | evidence
 
 ## Card flow
 board.md is the communication board. Status: To do > In progress > Review > Approved > Done.
@@ -38,3 +40,4 @@ All spec checks PASS, reviewer OK, Ayhan approved, board.md updated.
 - Never use real personal data. Never record agent names or IDs; team level only, minimum group of 5.
 - Never invent numbers or sources. Cite, or label "estimate" or "synthetic".
 - Never touch files outside the card's spec. Smallest change that meets the spec.
+- Never put internal ops links (ops.spreekorb.example) in a customer reply.

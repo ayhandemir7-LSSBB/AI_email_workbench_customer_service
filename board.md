@@ -17,3 +17,24 @@ Status: To do > In progress > Review > Approved > Done. Only Ayhan sets Approved
 | R1-08 | Round 1 decision | specs/R1-08_decision.md | Review | notebooks/R1-08_09_feedback.ipynb | Builder done 30 Nov (not run): writes feedback/round1_decision.md (feedback summary, KEEP UC1 + why, Round 2 evolution and focus, table of how each feedback point is handled). Ayhan to run. |
 | R1-09 | Feedback quick fixes | (spec in chat, 30 Nov) | Review | notebooks/R1-08_09_feedback.ipynb | Builder done 30 Nov (not run): 10 open notes closed (cost_analysis.md, sector_research.md, data/README.md, board.md), README "Start here" added; dashboard fixes stay with Ayhan in Tableau. Ayhan to run. |
 | R1-10 | Dashboard docs after feedback | (spec in chat, 30 Nov) | Review | notebooks/R1-10_dashboard_docs.ipynb | Builder done 30 Nov (not run): dashboard_documentation.md (M4 retired, M7 trust tile with 6 measured values + sources, story order, build steps, 2-minute test, paths dashboard/dashboard.twbx + screenshots/dashboard.png); round1_decision.md (M4 row, prompt v6 to GTM next sprint, v5 frozen); no CSV edited. Ayhan to run. |
+
+## Round 2 (final-project)
+
+| ID | Card | Spec | Status | Evidence | Handoff note |
+|---|---|---|---|---|---|
+| R2-00 | Round 2 setup | specs/R2-00_setup.md | Review | notebooks/R2-00_round2_setup.ipynb | Builder done 30 Nov (not run): 5 folders with .gitkeep, knowledgebase/howto_index.csv (26 procedures, 14 seed topics, all ops links), AGENTS.md Round 2 lines + ops-link rule, decision log 3 rows, .env.example 2 names, specs R2-00 to R2-15. Ayhan to run. |
+| R2-01 | Use case definition | specs/R2-01_use_case.md | To do |  |  |
+| R2-02 | Airtable + Notion | specs/R2-02_airtable_notion.md | To do |  |  |
+| R2-03 | How-to upload | specs/R2-03_howto_upload.md | To do |  |  |
+| R2-04 | Email Workbench | specs/R2-04_email_workbench.md | To do |  |  |
+| R2-05 | UC2 Business review | specs/R2-05_business_review.md | To do |  |  |
+| R2-06 | Gradio app | specs/R2-06_gradio_app.md | To do |  |  |
+| R2-07 | Evidence | specs/R2-07_evidence.md | To do |  |  |
+| R2-08 | POC docs + demo | specs/R2-08_poc_docs.md | To do |  |  |
+| R2-09 | MVP docs | specs/R2-09_mvp_docs.md | To do |  |  |
+| R2-10 | ROI + risk | specs/R2-10_roi_risk.md | To do |  |  |
+| R2-11 | EU AI Act | specs/R2-11_eu_ai_act.md | To do |  |  |
+| R2-12 | GDPR | specs/R2-12_gdpr.md | To do |  |  |
+| R2-13 | Strategic plan + GTM | specs/R2-13_strategic_plan.md | To do |  |  |
+| R2-14 | Team guide | specs/R2-14_team_guide.md | To do |  |  |
+| R2-15 | Presentation + submit | specs/R2-15_presentation.md | To do |  |  |
