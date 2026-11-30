@@ -1,6 +1,6 @@
 # R2-01 Use case definition
 
-**Outputs:** use_case_definition.md
+**Outputs:** strategy/use_case_definition.md
 
 **Acceptance (each prints PASS/FAIL):**
 - Problem and users (agent, business lead)

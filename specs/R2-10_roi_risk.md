@@ -1,6 +1,6 @@
 # R2-10 ROI + risk
 
-**Outputs:** roi_risk_assessment.md
+**Outputs:** strategy/roi_risk_assessment.md
 
 **Acceptance (each prints PASS/FAIL):**
 - 12 and 36 month ROI, conservative / expected / high with payback, using R2-07 measured timing and cost_estimation figures, assumptions stated

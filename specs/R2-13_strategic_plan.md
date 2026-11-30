@@ -1,6 +1,6 @@
 # R2-13 Strategic plan + GTM
 
-**Outputs:** strategic_plan.md
+**Outputs:** strategy/strategic_plan.md
 
 **Acceptance (each prints PASS/FAIL):**
 - POC, pilot, full deployment

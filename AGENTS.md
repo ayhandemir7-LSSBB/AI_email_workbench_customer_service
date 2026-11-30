@@ -11,7 +11,7 @@ Python 3.12, Jupyter in VS Code, pandas, OpenAI gpt-4o-mini, LangSmith, n8n, Tab
 Round 2 adds: Gradio 6 on Render, n8n webhooks, Airtable, Pinecone + Cohere rerank (how-to PDFs only), Notion.
 
 ## Repo map
-data/raw (downloads, not committed) | data/processed | research | dashboard | n8n | langsmith | cost_estimation | feedback | notebooks | specs | decisions | logs | app | n8n/round2 | poc | compliance | presentation | evidence
+data/raw (downloads, not committed) | data/processed | research | dashboard | n8n | langsmith | cost_estimation | feedback | notebooks | specs | decisions | logs | app | n8n/round2 | poc | compliance | presentation | evidence | strategy
 
 ## Card flow
 board.md is the communication board. Status: To do > In progress > Review > Approved > Done.
