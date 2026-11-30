@@ -1,11 +1,11 @@
 {
-  "name": "Spreekorb How-to Upload",
+  "name": "Spreekorb Business Review",
   "nodes": [
     {
       "parameters": {
         "content": "## Spreekorb Email Workbench (Round 2 MVP, UC1)\nFix My Process style: each Gradio tab or button has its own webhook (header auth \"Spreekorb webhook secret\").\nIntakes: **App Queue Intake** (tab 1, oldest New email of the department) and **App Paste Intake** (tab 2, pasted email) feed ONE main line: draft (prompt v5 + code checks) > guide (Pinecone + Cohere + 1 LLM call, link allowlist) > ONE response with email, draft and guide.\nAfter the response the buttons unlock: **App Rewrite** (Edit, tone only, guide untouched, repeatable) and **App Save** (Approve, Save after edit, Reject).\nOne click = one Airtable row. A saved draft or guide is reused, never re-run. Errors go to Spreekorb Error Handler.",
-        "height": 300,
-        "width": 2000,
+        "height": 204,
+        "width": 1504,
         "color": 7
       },
       "id": "bd46b5ef-c878-4b5b-964e-462e230630db",
@@ -13,8 +13,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3408,
-        -816
+        -2912,
+        -1376
       ]
     },
     {
@@ -97,7 +97,13 @@
         -2896,
         -64
       ],
-      "webhookId": "88fabd09-bfa3-4fd5-9716-3a9443131f0e"
+      "webhookId": "88fabd09-bfa3-4fd5-9716-3a9443131f0e",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5tn9F83jYZstPPDI",
+          "name": "Spreekorb webhook secret"
+        }
+      }
     },
     {
       "parameters": {
@@ -115,7 +121,13 @@
         -2896,
         -256
       ],
-      "webhookId": "5b1ec5e3-e39f-4802-af12-195aaed4c66d"
+      "webhookId": "5b1ec5e3-e39f-4802-af12-195aaed4c66d",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5tn9F83jYZstPPDI",
+          "name": "Spreekorb webhook secret"
+        }
+      }
     },
     {
       "parameters": {
@@ -1057,7 +1069,7 @@
         "messages": {
           "messageValues": [
             {
-              "message": "You write a short step-by-step guide for a Spreekorb customer service agent. The agent has the customer email and the reply draft open and now needs to do in our tools what the reply promises.\n\nRules:\n- Use only the procedure below. Copy each link exactly as written, on the step where the procedure has it.\n- Never add a step, tool, link, number, time or promise that is not in the procedure.\n- You may leave out steps that clearly do not apply to this email, and you may add facts from the email (for example the order number) to a step.\n- Write for a busy colleague: English, \"you\", short and friendly sentences, one action per step, at most 6 steps. No em dashes, no emojis, no AI phrases.\n- why: one sentence on why this procedure fits this email.\n- check_draft: one sentence from the procedure's \"Check the draft\" line, adapted to this draft.\n- escalate: one sentence from the procedure's \"Escalate when\" line."
+              "message": "You write a short step-by-step guide for a Spreekorb customer service agent. The agent has the customer email and the reply draft open and now needs to do in our tools what the reply promises.\n\nRules:\n- Use only the procedure below. Copy each link exactly as written, on the step where the procedure has it.\n- Every step is an action the agent does in our tools. Never include what the customer does, and never copy steps from the reply draft.\n- Never add a step, tool, link, number, time or promise that is not in the procedure.\n- You may leave out steps that clearly do not apply to this email, and you may add facts from the email (for example the order number) to a step.\n- Write for a busy colleague: English, \"you\", short and friendly sentences, one action per step, at most 6 steps. No em dashes, no emojis, no AI phrases.\n- why: one sentence on why this procedure fits this email.\n- check_draft: one sentence from the procedure's \"Check the draft\" line, adapted to this draft.\n- escalate: one sentence from the procedure's \"Escalate when\" line."
             }
           ]
         }
@@ -1303,7 +1315,13 @@
         -2912,
         832
       ],
-      "webhookId": "936c94ca-3707-4828-a6e7-5e5d718c4974"
+      "webhookId": "936c94ca-3707-4828-a6e7-5e5d718c4974",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5tn9F83jYZstPPDI",
+          "name": "Spreekorb webhook secret"
+        }
+      }
     },
     {
       "parameters": {
@@ -1560,7 +1578,13 @@
         -2912,
         1328
       ],
-      "webhookId": "1fab90a6-b7d2-4bc2-b419-f74183a85ffc"
+      "webhookId": "1fab90a6-b7d2-4bc2-b419-f74183a85ffc",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5tn9F83jYZstPPDI",
+          "name": "Spreekorb webhook secret"
+        }
+      }
     },
     {
       "parameters": {
@@ -1823,8 +1847,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1344,
-        -1152
+        -2912,
+        -1168
       ]
     },
     {
@@ -1855,8 +1879,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.2,
       "position": [
-        -1264,
-        -992
+        -2832,
+        -1008
       ],
       "webhookId": "43e4ee38-615c-4e38-b131-fa7e5c92219e"
     },
@@ -1869,8 +1893,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1040,
-        -992
+        -2608,
+        -1008
       ]
     },
     {
@@ -1885,8 +1909,8 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1,
       "position": [
-        -816,
-        -992
+        -2384,
+        -1008
       ]
     },
     {
@@ -1898,8 +1922,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -592,
-        -992
+        -2160,
+        -1008
       ]
     },
     {
@@ -1921,8 +1945,8 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
       "typeVersion": 1.3,
       "position": [
-        -352,
-        -992
+        -1920,
+        -1008
       ],
       "credentials": {
         "pineconeApi": {
@@ -1942,8 +1966,8 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
       "typeVersion": 1.2,
       "position": [
-        -432,
-        -784
+        -2000,
+        -800
       ],
       "retryOnFail": true,
       "credentials": {
@@ -1986,8 +2010,8 @@
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        -256,
-        -784
+        -1824,
+        -800
       ]
     },
     {
@@ -2000,8 +2024,322 @@
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
       "position": [
-        -160,
-        -640
+        -1728,
+        -656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Spreekorb Business Review (UC2, business leads only)\nApp tab 3 (or the test form) sends a scope: one department or All. Airtable rows > numbers by code > 1 LLM call writes themes and 3 recommendations from the aggregates (never email text) > one visual Notion page (database row) > the same one-pager back to the app with the Notion link.\nCharts are QuickChart images built from counts only. Synthetic data, department level, no agent data. Errors go to Spreekorb Error Handler.",
+        "height": 300,
+        "width": 2300,
+        "color": 7
+      },
+      "id": "921f6ddf-4870-4ac5-8aab-f3eaa032432b",
+      "name": "Note: Business Review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1360,
+        -1376
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "review",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "55a22158-0b3b-48ce-9929-6c295b52add5",
+      "name": "App Review",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1280,
+        -832
+      ],
+      "webhookId": "4c203777-a2f2-43c6-b71d-0cfcb81765bc",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5tn9F83jYZstPPDI",
+          "name": "Spreekorb webhook secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "29531e90-cd40-43e8-bab7-6d34f26ef624",
+        "formTitle": "Spreekorb Business Review (test)",
+        "formDescription": "Business leads only. Creates a department review in Notion from the Airtable Review queue (synthetic data).",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Scope",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "All"
+                  },
+                  {
+                    "option": "Customer Service"
+                  },
+                  {
+                    "option": "Returns and Exchanges"
+                  },
+                  {
+                    "option": "Billing and Payments"
+                  },
+                  {
+                    "option": "Product Support"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "052b4fe5-4256-4a9e-bfac-2e487a1ebbc8",
+      "name": "n8n Form (review test)",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        -1280,
+        -1024
+      ],
+      "webhookId": "29531e90-cd40-43e8-bab7-6d34f26ef624"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bbd2fd6b-f97e-4c88-b295-762a023586a4",
+              "name": "body",
+              "type": "object",
+              "value": "={{ { scope: $json.Scope } }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0d90996f-acf6-4d49-8c88-ad4d67467241",
+      "name": "Review Form to Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1056,
+        -1024
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0815003-24e9-4806-a561-d7b8c331101e",
+              "name": "scope",
+              "type": "string",
+              "value": "={{ [\"All\", \"Customer Service\", \"Returns and Exchanges\", \"Billing and Payments\", \"Product Support\"].includes($json.body.scope) ? $json.body.scope : 'All' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "48f98bae-6e8c-4dbb-828e-28fc20332fb4",
+      "name": "Normalize Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -832,
+        -832
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "filterByFormula": "={{ $json.scope === 'All' ? \"NOT({department} = '')\" : \"{department} = '\" + $json.scope + \"'\" }}",
+        "options": {}
+      },
+      "id": "26a6c13e-d17d-467d-b359-e8968a31055b",
+      "name": "Get Emails",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -608,
+        -832
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// All numbers come from code, never from the LLM. Department level only, no agent data.\nconst MANUAL_MIN = 15;     // manual minutes per email: estimate (R1-06 cost_analysis.md main case); replace with the R2-07 measured value\nconst SCENARIO_SAVED = 10; // minutes saved per email, R1-06 main case (conservative case 2.1)\nconst DEPTS = ['Customer Service', 'Returns and Exchanges', 'Billing and Payments', 'Product Support'];\nconst scope = $('Normalize Review').first().json.scope;\nconst rows = $input.all().map(i => i.json).filter(r => r.id).map(r => ({ id: r.id, ...(r.fields || r) }));\nconst val = v => (v && typeof v === 'object' && 'name' in v) ? v.name : (v ?? '');\nconst pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;\nconst r1 = x => Math.round(x * 10) / 10;\n\nfunction kpis(list) {\n  const s = n => list.filter(r => String(val(r.status)).trim() === n).length;\n  const approved = s('Approved'), edited = s('Edited'), rejected = s('Rejected');\n  const pending = s('New') + s('In progress'), skipped = s('Skipped');\n  const finished = approved + edited + rejected, helped = approved + edited;\n  const done = list.filter(r => ['Approved', 'Edited', 'Rejected'].includes(String(val(r.status)).trim()));\n  const secs = done.map(r => Number(r.handling_seconds) || 0).filter(x => x > 0);\n  const aiMin = secs.length ? r1(secs.reduce((a, b) => a + b, 0) / secs.length / 60) : null;\n  const yes = list.filter(r => val(r.guide_useful) === 'Yes').length, no = list.filter(r => val(r.guide_useful) === 'No').length;\n  return {\n    total: list.length, pending, finished, skipped, approved, edited, rejected,\n    approved_pct: pct(approved, finished), edited_pct: pct(edited, finished), rejected_pct: pct(rejected, finished),\n    avg_edits: finished ? r1(done.reduce((a, r) => a + (Number(r.edit_count) || 0), 0) / finished) : 0,\n    ai_min_measured: aiMin,\n    minutes_saved_measured: aiMin === null ? null : Math.round(helped * Math.max(0, MANUAL_MIN - aiMin)),\n    minutes_saved_scenario: Math.round(helped * SCENARIO_SAVED),\n    guide_useful_pct: (yes + no) ? pct(yes, yes + no) : null, guide_votes: yes + no,\n  };\n}\nconst k = kpis(rows);\n\n// contact reasons = the how-to procedure the guide used\nconst reasons = {};\nfor (const r of rows) {\n  const src = String(r.guide_sources || '');\n  if (!src) continue;\n  const id = src.split(' ')[0];\n  const title = (String(r.guide_steps || '').split('\\n')[0].replace(/^###\\s*/, '').replace(id, '').trim() || 'No matching procedure');\n  const key = src.includes('below threshold') || src === 'none' ? 'No matching procedure' : `${id} ${title}`.slice(0, 32);\n  reasons[key] = (reasons[key] || 0) + 1;\n}\nconst topReasons = Object.entries(reasons).sort((a, b) => b[1] - a[1]).slice(0, 8);\nconst PRIOS = ['very_low', 'low', 'medium', 'high', 'critical'];\nconst prio = PRIOS.map(p => rows.filter(r => val(r.ai_priority) === p).length);\nconst escalations = rows.filter(r => /^escalate to/i.test(String(r.ai_reason || ''))).length;\nconst byDept = scope === 'All' ? DEPTS.map(d => ({ department: d, ...kpis(rows.filter(r => val(r.department) === d)) })) : [];\n\n// short texts for the LLM themes (agent instructions and notes only, never the customer email)\nconst clip = s => String(s || '').replace(/\\s+/g, ' ').trim().slice(0, 160);\nconst editTexts = rows.flatMap(r => String(r.edit_prompts || '').split('\\n').map(l => clip(l.split('|').slice(1).join('|') || l)))\n  .concat(rows.map(r => clip(r.reviewer_note))).filter(Boolean).slice(0, 40);\nconst guideWhy = rows.map(r => clip(r.guide_why)).filter(Boolean).slice(0, 25);\n\n// charts: QuickChart images from counts only\nconst chart = (cfg, w = 560, h = 260) => 'https://quickchart.io/chart?w=' + w + '&h=' + h + '&bkg=white&c=' + encodeURIComponent(JSON.stringify(cfg));\nconst barOpts = title => ({ legend: { display: false }, title: { display: true, text: title }, scales: { yAxes: [{ ticks: { beginAtZero: true, precision: 0 } }], xAxes: [{ ticks: { beginAtZero: true, precision: 0 } }] } });\nconst charts = {\n  status: chart({ type: 'bar', data: { labels: ['Approved', 'Edited', 'Rejected', 'Pending'],\n    datasets: [{ data: [k.approved, k.edited, k.rejected, k.pending], backgroundColor: ['#3B7D4F', '#C8A23C', '#C8553D', '#8A949E'] }] }, options: barOpts('Status of emails') }),\n  reasons: topReasons.length ? chart({ type: 'horizontalBar', data: { labels: topReasons.map(x => x[0]),\n    datasets: [{ data: topReasons.map(x => x[1]), backgroundColor: '#2F6DB3' }] }, options: barOpts('Top contact reasons (how-to procedure used)') }, 560, 300) : '',\n  priority: chart({ type: 'bar', data: { labels: ['very low', 'low', 'medium', 'high', 'critical'],\n    datasets: [{ data: prio, backgroundColor: '#2F6DB3' }] }, options: barOpts('Priority mix (AI suggestion)') }),\n};\nconst now = new Date();\nreturn [{ json: {\n  scope, date: now.toISOString().slice(0, 10), generated_at: now.toISOString(), kpis: k,\n  top_reasons: topReasons, priority: Object.fromEntries(PRIOS.map((p, i) => [p, prio[i]])), escalations, by_department: byDept,\n  edit_texts: editTexts, guide_why: guideWhy, charts,\n  assumptions: { manual_min: MANUAL_MIN, scenario_saved_min: SCENARIO_SAVED },\n} }];\n"
+      },
+      "id": "ad458e5d-77ce-4195-9dc9-0d0954452477",
+      "name": "Aggregate Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -832
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Scope: {{ $json.scope }}\nNumbers (from code):\n{{ JSON.stringify({ kpis: $json.kpis, top_reasons: $json.top_reasons, priority: $json.priority, escalations: $json.escalations, by_department: $json.by_department }) }}\n\nAgent notes on AI drafts (edit instructions and reviewer notes):\n{{ $json.edit_texts.join('\\n') || 'none' }}\n\nGuide feedback (why):\n{{ $json.guide_why.join('\\n') || 'none' }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You write the insight part of a one-page department review for Spreekorb business leads (customer service, email channel). You get aggregated numbers from code and short agent notes. The emails, drafts and how-to guides are synthetic.\n\nRules:\n- Use only the numbers given. Never invent or recalculate numbers. Never name people.\n- summary: 2 sentences: what the numbers show for this scope.\n- edit_themes: up to 3 short themes of what agents changed in AI drafts (from the agent notes). Empty list if there are no notes.\n- guide_themes: up to 3 short themes from the guide feedback. Empty list if there is none.\n- recommendations: exactly 3 concrete, actionable recommendations for the business lead, each one sentence, each tied to a number or theme above (for example a frequent contact reason to fix at the root, a draft weakness to address in the next prompt version, a training need).\n- Plain English, short sentences. No em dashes, no emojis, no AI phrases. If there is little data, say so and keep the recommendations modest."
+            }
+          ]
+        }
+      },
+      "id": "0d235aa7-79fc-4e9b-9632-13649dfa5433",
+      "name": "Write Insights",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        -176,
+        -832
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "50b4698c-d531-44d7-ab08-f8b52d8324d0",
+      "name": "OpenAI gpt-4o-mini (insights)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        -624
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "openAiApi": {
+          "id": "mTPrW5zI037tiOyC",
+          "name": "OpenAi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"summary\": {\n      \"type\": \"string\"\n    },\n    \"edit_themes\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"guide_themes\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"recommendations\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"required\": [\n    \"summary\",\n    \"edit_themes\",\n    \"guide_themes\",\n    \"recommendations\"\n  ]\n}"
+      },
+      "id": "4fa15429-0bae-45fb-8c63-27663b2bb25b",
+      "name": "Insights Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -80,
+        -624
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Builds the Notion page (properties + blocks) and the same one-pager as markdown for the app.\nconst a = $('Aggregate Report').first().json;\nconst ins = $json.output || {};\nconst k = a.kpis;\nconst NOTION_DB = '4288b4153b5280af8c57c2c853bfd5d3';\nconst noDash = s => String(s || '').replace(/\\u2014/g, ',');\nconst t = s => [{ type: 'text', text: { content: noDash(s).slice(0, 1900) } }];\nconst p = s => ({ object: 'block', type: 'paragraph', paragraph: { rich_text: t(s) } });\nconst h2 = s => ({ object: 'block', type: 'heading_2', heading_2: { rich_text: t(s) } });\nconst callout = (s, emoji, color, children) => ({ object: 'block', type: 'callout', callout: { rich_text: t(s), icon: { type: 'emoji', emoji }, color, ...(children ? { children } : {}) } });\nconst img = url => url ? ({ object: 'block', type: 'image', image: { type: 'external', external: { url } } }) : p('No data for this chart yet.');\nconst bullet = s => ({ object: 'block', type: 'bulleted_list_item', bulleted_list_item: { rich_text: t(s) } });\nconst num = s => ({ object: 'block', type: 'numbered_list_item', numbered_list_item: { rich_text: t(s) } });\nconst toggle = (s, children) => ({ object: 'block', type: 'toggle', toggle: { rich_text: t(s), children } });\nconst col = blocks => ({ object: 'block', type: 'column', column: { children: blocks } });\nconst cols = list => ({ object: 'block', type: 'column_list', column_list: { children: list.map(b => col([b])) } });\nconst row = cells => ({ type: 'table_row', table_row: { cells: cells.map(c => t(String(c))) } });\nconst fmt = v => v === null || v === undefined ? 'n/a' : v;\nconst hours = m => m === null ? 'n/a' : `${Math.round(m / 6) / 10} h`;\n\nconst title = `Department review · ${a.scope} · ${a.date}`;\nconst note = `Synthetic data. Department level, no agent data. Time saved (measured) = AI-assisted emails x (manual ${a.assumptions.manual_min} min estimate - measured AI handling time). Scenario = ${a.assumptions.scenario_saved_min} min per email (R1-06 main case).`;\nconst blocks = [\n  callout(`${a.scope} · generated ${a.generated_at.slice(0, 16).replace('T', ' ')} UTC · ${note}`, 'ℹ️', 'gray_background'),\n  callout(noDash(ins.summary || 'Summary not available.'), '🧭', 'blue_background'),\n  cols([\n    callout(`Emails\\n${k.total} total · ${k.finished} finished · ${k.pending} pending`, '📥', 'gray_background'),\n    callout(`Decisions\\n${k.approved_pct}% approved · ${k.edited_pct}% edited · ${k.rejected_pct}% rejected`, '✅', 'green_background'),\n    callout(`Time saved\\n${hours(k.minutes_saved_measured)} measured · ${hours(k.minutes_saved_scenario)} scenario`, '⏱️', 'yellow_background'),\n    callout(`Guide\\n${k.guide_useful_pct === null ? 'no votes yet' : k.guide_useful_pct + '% useful (' + k.guide_votes + ' votes)'}`, '🧩', 'purple_background'),\n  ]),\n  h2('Status of emails'), img(a.charts.status),\n  h2('Top contact reasons'), img(a.charts.reasons),\n  p(a.top_reasons.length ? 'Contact reason = the how-to procedure the guide used. Frequent reasons are candidates for a root cause fix.' : 'No guides yet.'),\n  h2('Priority mix'), img(a.charts.priority), p(`Escalations (data protection, legal, payment disputes, safety): ${a.escalations}.`),\n];\nif (a.by_department.length) {\n  blocks.push(h2('By department'));\n  blocks.push({ object: 'block', type: 'table', table: { table_width: 6, has_column_header: true, has_row_header: true, children: [\n    row(['Department', 'Emails', 'Finished', 'Approved %', 'Edited %', 'Avg edits']),\n    ...a.by_department.map(d => row([d.department, d.total, d.finished, d.approved_pct, d.edited_pct, d.avg_edits])),\n  ] } });\n}\nblocks.push(h2('Guide value'));\nblocks.push(callout(k.guide_useful_pct === null ? 'No guide feedback yet.' : `${k.guide_useful_pct}% of ${k.guide_votes} votes say the guide was useful.`, '🧩', 'purple_background',\n  (ins.guide_themes || []).length ? ins.guide_themes.map(bullet) : undefined));\nblocks.push(h2('What agents changed'));\nblocks.push(toggle(`Themes from ${a.edit_texts.length} edit instructions and reviewer notes (learning loop)`,\n  (ins.edit_themes || []).length ? ins.edit_themes.map(bullet) : [p('No edits yet.')]));\nblocks.push(h2('Recommendations'));\nblocks.push(callout('Three next steps for the business lead (AI-written from the numbers above, a person decides).', '💡', 'green_background',\n  (ins.recommendations || []).slice(0, 3).map(num)));\nblocks.push(p(`Method: Airtable Review queue, ${k.total} emails in scope. Numbers by code; themes and recommendations by gpt-4o-mini from aggregates and agent notes only, never from customer emails. Charts: QuickChart from counts only.`));\n\nconst props = {\n  'Report': { title: t(title) },\n  'Date': { date: { start: a.date } },\n  'Scope': { select: { name: a.scope } },\n  'Emails total': { number: k.total }, 'Pending': { number: k.pending }, 'Finished': { number: k.finished },\n  'Approved %': { number: k.approved_pct }, 'Edited %': { number: k.edited_pct }, 'Rejected %': { number: k.rejected_pct },\n  'Avg edits': { number: k.avg_edits },\n  'Minutes saved (measured)': { number: k.minutes_saved_measured }, 'Minutes saved (scenario)': { number: k.minutes_saved_scenario },\n  'Guide useful %': { number: k.guide_useful_pct }, 'Data note': { rich_text: t(note) },\n};\n\nconst md = [\n  `## ${title}`, `> ${note}`, ins.summary || '',\n  [`| Emails | Finished | Pending | Approved | Edited | Rejected | Avg edits | Time saved (measured / scenario) | Guide useful |`,\n   `|---|---|---|---|---|---|---|---|---|`,\n   `| ${k.total} | ${k.finished} | ${k.pending} | ${k.approved_pct}% | ${k.edited_pct}% | ${k.rejected_pct}% | ${k.avg_edits} | ${hours(k.minutes_saved_measured)} / ${hours(k.minutes_saved_scenario)} | ${k.guide_useful_pct === null ? 'n/a' : k.guide_useful_pct + '%'} |`].join('\\n'),\n  `![Status](${a.charts.status})`, a.charts.reasons ? `![Reasons](${a.charts.reasons})` : '', `![Priority](${a.charts.priority})`,\n  `**Escalations:** ${a.escalations}`,\n  (ins.edit_themes || []).length ? '**What agents changed:**\\n' + ins.edit_themes.map(x => '- ' + x).join('\\n') : '',\n  (ins.guide_themes || []).length ? '**Guide feedback:**\\n' + ins.guide_themes.map(x => '- ' + x).join('\\n') : '',\n  '**Recommendations:**\\n' + (ins.recommendations || []).slice(0, 3).map((x, i) => `${i + 1}. ${x}`).join('\\n'),\n].filter(Boolean).join('\\n\\n');\n\nreturn [{ json: { notion_body: { parent: { database_id: NOTION_DB }, icon: { type: 'emoji', emoji: '📊' }, properties: props, children: blocks },\n  report_markdown: noDash(md), title, scope: a.scope, kpis: k } }];\n"
+      },
+      "id": "f22062c4-0ab1-4483-b1c9-7a8186b934f4",
+      "name": "Build Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -832
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.notion.com/v1/pages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.notion_body) }}",
+        "options": {}
+      },
+      "id": "2ffe6d17-55d5-4947-80f7-6f20345d6676",
+      "name": "Create Notion Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        272,
+        -832
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "notionApi": {
+          "id": "nCc3a7tSpKBHNIRZ",
+          "name": "Notion - fix my process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, scope: $('Build Report').first().json.scope, title: $('Build Report').first().json.title, notion_url: $json.url || '', report_markdown: $('Build Report').first().json.report_markdown, kpis: $('Build Report').first().json.kpis, formSubmittedText: $('Build Report').first().json.title + '\\n\\nOpen in Notion: ' + ($json.url || 'not created') }) }}",
+        "options": {}
+      },
+      "id": "1e6e9923-6810-49a9-962f-25aa53689be4",
+      "name": "Return Report",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        -832
       ]
     }
   ],
@@ -2580,14 +2918,139 @@
           }
         ]
       ]
+    },
+    "App Review": {
+      "main": [
+        [
+          {
+            "node": "Normalize Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n Form (review test)": {
+      "main": [
+        [
+          {
+            "node": "Review Form to Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Form to Request": {
+      "main": [
+        [
+          {
+            "node": "Normalize Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Review": {
+      "main": [
+        [
+          {
+            "node": "Get Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Emails": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Report": {
+      "main": [
+        [
+          {
+            "node": "Write Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI gpt-4o-mini (insights)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write Insights",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insights Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Write Insights",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Insights": {
+      "main": [
+        [
+          {
+            "node": "Build Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Report": {
+      "main": [
+        [
+          {
+            "node": "Create Notion Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Notion Page": {
+      "main": [
+        [
+          {
+            "node": "Return Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "Jzg5kQaw3Jj5vP6t",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "323cb4dc-f306-4626-ba6f-82eee8d6396b",
+  "versionId": "86208025-e7d3-4a6c-aece-ad37bc9cd62e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
