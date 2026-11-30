@@ -57,7 +57,7 @@ Workbook:
 
 Needs: Python 3.12, an OpenAI key, a LangSmith key, an n8n account and an Airtable account.
 
-1. Install and set keys: `pip install -r requirements.txt`, copy `.env.example` to `.env` and fill in the values. Variable names: AIRTABLE_ID, LANGSMITH_API_KEY, LANGSMITH_PROJECT, LANGSMITH_TRACING, OPENAI_API_KEY. Never commit `.env`.
+1. Install and set keys: `pip install -r requirements.txt`, copy `.env.example` to `.env` and fill in the values. Variable names: LANGSMITH_API_KEY, LANGSMITH_PROJECT, LANGSMITH_TRACING, OPENAI_API_KEY. Never commit `.env`.
 2. Airtable: create the base and the Review queue table as described in `n8n/airtable_setup.md`.
 3. n8n: import `n8n/workflow.json` (Workflows > Import from file), paste the Airtable base id and table id, select your Airtable and OpenAI credentials, activate the workflow.
 4. Import `n8n/airtable_seed.csv` into the table. Each row gets an AI draft and the status Pending review. A person then sets Approved, Edited or Rejected. Nothing is sent. Details: `n8n/workflow_documentation.md`.
