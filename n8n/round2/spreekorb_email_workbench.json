@@ -1,5 +1,5 @@
 {
-  "name": "Spreekorb Business Review",
+  "name": "Spreekorb Email Workbench",
   "nodes": [
     {
       "parameters": {
@@ -125,7 +125,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "5tn9F83jYZstPPDI",
-          "name": "Spreekorb webhook secret"
+          "name": "X-Spreekorb-Secret"
         }
       }
     },
@@ -1016,7 +1016,7 @@
     },
     {
       "parameters": {
-        "jsCode": "\n// Best procedure above the threshold. Starting value: calibrate on the 10 seed emails.\nconst THRESHOLD = 0.25;\nconst agg = $('Collect Candidates').first().json;\nconst candidates = (agg.texts || []).map((text, i) => ({ text, ...((agg.metas || [])[i] || {}) }));\nconst results = $json.results || [];\nconst best = results[0];\nconst procedure = best && candidates[best.index] ? candidates[best.index] : null;\nconst score = best ? Number(best.relevance_score.toFixed(3)) : 0;\nreturn [{ json: { found: !!procedure && score >= THRESHOLD, score, procedure,\n  runner_up: results[1] && candidates[results[1].index] ? candidates[results[1].index].procedure_id : '' } }];\n"
+        "jsCode": "\n// Best procedure above the threshold. Starting value: calibrate on the 10 seed emails.\nconst THRESHOLD = 0.55;\nconst agg = $('Collect Candidates').first().json;\nconst candidates = (agg.texts || []).map((text, i) => ({ text, ...((agg.metas || [])[i] || {}) }));\nconst results = $json.results || [];\nconst best = results[0];\nconst procedure = best && candidates[best.index] ? candidates[best.index] : null;\nconst score = best ? Number(best.relevance_score.toFixed(3)) : 0;\nreturn [{ json: { found: !!procedure && score >= THRESHOLD, score, procedure,\n  runner_up: results[1] && candidates[results[1].index] ? candidates[results[1].index].procedure_id : '' } }];\n"
       },
       "id": "b470ee26-7ac5-47c3-b048-22e3880caf20",
       "name": "Pick Procedure",
@@ -3050,7 +3050,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "86208025-e7d3-4a6c-aece-ad37bc9cd62e",
+  "versionId": "30371125-6892-479d-a410-28e87263f63e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
