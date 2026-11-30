@@ -1,0 +1,188 @@
+{
+  "name": "Spreekorb Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7d510d1c-8543-4d65-ac52-1e9b5e32efaf",
+      "name": "Any Assigned Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Collect the error details (one item). Keep the message short: error texts can quote parts of an email.\nconst event = $input.first().json || {};\nconst execution = event.execution || {};\nconst workflow = event.workflow || {};\nconst id = String(execution.id || '');\nreturn [{ json: {\n  created_at: new Date().toISOString(),\n  workflow: String(workflow.name || 'Unknown workflow'),\n  execution_id: id,\n  reference_code: id ? 'SPK-ERR-' + id : '',\n  node: String(execution.lastNodeExecuted || 'Unknown node'),\n  error_message: String((execution.error && execution.error.message) || 'No error message').slice(0, 300),\n  execution_url: String(execution.url || ''),\n} }];\n"
+      },
+      "id": "561f14b4-edad-413f-ac08-69c521cc5355",
+      "name": "Keep Minimal Error Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMsPWoJ04iPacuj",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "execution_id": "={{ $json.execution_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "workflow": "={{ $json.workflow }}",
+            "node": "={{ $json.node }}",
+            "error_message": "={{ $json.error_message }}",
+            "reference_code": "={{ $json.reference_code }}",
+            "execution_url": "={{ $json.execution_url }}",
+            "resolved": false
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "reference_code",
+              "displayName": "reference_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "execution_url",
+              "displayName": "execution_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "resolved",
+              "displayName": "resolved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "457bf5bb-897e-4387-8e24-09461e556458",
+      "name": "Log Error in Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        112,
+        192
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Any Assigned Workflow Error": {
+      "main": [
+        [
+          {
+            "node": "Keep Minimal Error Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Minimal Error Context": {
+      "main": [
+        [
+          {
+            "node": "Log Error in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c2a3b374-abdc-4ec8-9fd7-2d5e037baab5",
+  "meta": {
+    "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
+  },
+  "id": "Jzg5kQaw3Jj5vP6t",
+  "tags": []
+}

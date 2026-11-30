@@ -1,0 +1,2597 @@
+{
+  "name": "Spreekorb How-to Upload",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Spreekorb Email Workbench (Round 2 MVP, UC1)\nFix My Process style: each Gradio tab or button has its own webhook (header auth \"Spreekorb webhook secret\").\nIntakes: **App Queue Intake** (tab 1, oldest New email of the department) and **App Paste Intake** (tab 2, pasted email) feed ONE main line: draft (prompt v5 + code checks) > guide (Pinecone + Cohere + 1 LLM call, link allowlist) > ONE response with email, draft and guide.\nAfter the response the buttons unlock: **App Rewrite** (Edit, tone only, guide untouched, repeatable) and **App Save** (Approve, Save after edit, Reject).\nOne click = one Airtable row. A saved draft or guide is reused, never re-run. Errors go to Spreekorb Error Handler.",
+        "height": 300,
+        "width": 2000,
+        "color": 7
+      },
+      "id": "bd46b5ef-c878-4b5b-964e-462e230630db",
+      "name": "Note: Workbench",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3408,
+        -816
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Main line: two intakes, one line, one response\nGet email > Draft > Guide > Return everything. Empty queue and empty email answer early.",
+        "height": 700,
+        "width": 4540,
+        "color": 4
+      },
+      "id": "2fce6ae2-b4fd-4ce7-b791-e0347d3909fd",
+      "name": "Note: Main line",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2928,
+        -496
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Agent decision (the next click in Gradio, after the response)\nThe buttons unlock only when email, draft and guide are shown. Each click is a new short run on its own webhook: Edit = rewrite (repeatable), Approve / Save after edit / Reject = save. Reject then starts the main line again for the next email.",
+        "height": 300,
+        "width": 1900,
+        "color": 7
+      },
+      "id": "f4161d6e-6e5e-4bae-92ee-2e816bb25a36",
+      "name": "Note: Agent decision",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2928,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Edit: rewrite\nTone and wording only. Facts, placeholders, language and sign-off stay. The guide is never touched.",
+        "height": 460,
+        "width": 1900,
+        "color": 5
+      },
+      "id": "a6ddebb5-6105-4a4c-b757-bb6fdfac9199",
+      "name": "Note: Rewrite",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2928,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Approve, Save after edit, Reject: save\nApproved, Edited or Rejected; handling_seconds = decided_at - locked_at (department level, no person). Guide feedback optional.",
+        "height": 420,
+        "width": 1900,
+        "color": 5
+      },
+      "id": "2282d817-d384-4132-af0f-6b2d7af37a0d",
+      "name": "Note: Save",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2928,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "queue",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "12a7d03f-3a97-4378-bdb0-34540cf32983",
+      "name": "App Queue Intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -2896,
+        -64
+      ],
+      "webhookId": "88fabd09-bfa3-4fd5-9716-3a9443131f0e"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "paste",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "90ef0dc0-8af6-43d6-b205-8cb40ddc3689",
+      "name": "App Paste Intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -2896,
+        -256
+      ],
+      "webhookId": "5b1ec5e3-e39f-4802-af12-195aaed4c66d"
+    },
+    {
+      "parameters": {
+        "path": "c3a60568-7b26-4c71-8c43-18776f3631d3",
+        "formTitle": "Spreekorb Workbench (test)",
+        "formDescription": "Synthetic test emails only. Paste one customer email; you get the draft and the guide back.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Department",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Customer Service"
+                  },
+                  {
+                    "option": "Returns and Exchanges"
+                  },
+                  {
+                    "option": "Billing and Payments"
+                  },
+                  {
+                    "option": "Product Support"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Subject"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "7c88aa9d-435c-412f-b408-29c426625230",
+      "name": "n8n Form (test)",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        -3136,
+        -464
+      ],
+      "webhookId": "c3a60568-7b26-4c71-8c43-18776f3631d3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c21849ba-f9ff-4b59-97e5-dda8c6365d71",
+              "name": "body",
+              "type": "object",
+              "value": "={{ { department: $json.Department, subject: $json.Subject || '', body: $json.Email || '' } }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "de0d1d32-614a-4ee2-b131-a3678fe046bc",
+      "name": "Form to Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2896,
+        -464
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_id": "=P-{{ $execution.id }}",
+            "subject": "={{ String($json.body.subject || '').trim().slice(0, 300) }}",
+            "body": "={{ String($json.body.body || '').trim().slice(0, 6000) }}",
+            "department": "={{ [\"Customer Service\", \"Returns and Exchanges\", \"Billing and Payments\", \"Product Support\"].includes($json.body.department) ? $json.body.department : '' }}",
+            "source": "pasted",
+            "status": "In progress",
+            "locked_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email_id",
+              "displayName": "email_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "locked_at",
+              "displayName": "locked_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "a958d301-1755-4fe3-a3ea-b7d767442b24",
+      "name": "Create Pasted Email",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2416,
+        -256
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "filterByFormula": "=AND({department} = '{{ [\"Customer Service\", \"Returns and Exchanges\", \"Billing and Payments\", \"Product Support\"].includes($json.body.department) ? $json.body.department : '' }}', OR({status} = 'New', AND({status} = 'In progress', IS_BEFORE({locked_at}, DATEADD(NOW(), -30, 'minutes')))))",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "created"
+            }
+          ]
+        }
+      },
+      "id": "557364f5-507a-43c3-9cce-fd38052fc131",
+      "name": "Find Queue Emails",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2416,
+        -64
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "20c4e17a-3024-45a2-ad1a-f4e0275fc669",
+              "leftValue": "={{ $json.id || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "de906b7f-4a42-4830-8f66-4cdff6f1ea3f",
+      "name": "Email Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2192,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "status": "In progress",
+            "locked_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "locked_at",
+              "displayName": "locked_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "dbb8df48-6075-4501-abe7-8b1ce6bb7057",
+      "name": "Lock Email",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1968,
+        -128
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, empty_queue: true, message: 'No new emails in this department.' }) }}",
+        "options": {}
+      },
+      "id": "c1c6a9e8-9b80-43f4-abe2-00165f091ffe",
+      "name": "Return Empty Queue",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1968,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7c4520f0-8044-4cb4-9e58-a712068f963c",
+              "leftValue": "={{ ($json.fields || $json).draft_reply || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "02a1fb22-60b9-46f6-b887-08191515bc48",
+      "name": "Draft Saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1744,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e29e3fb6-7766-454b-8018-095633313bcb",
+              "leftValue": "={{ String(($json.fields || $json).body || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "22572a6d-e6ec-4322-a1da-51b6a925f158",
+      "name": "Has Email Text?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1536,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Subject: {{ ($json.fields || $json).subject }}\nEmail: {{ ($json.fields || $json).body }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are the email assistant of Spreekorb, an online shop in Berlin. You prepare a draft for a human customer service agent. You never send anything. The agent reads, edits and decides.\n\nFor each customer email, return:\n0. language: \"de\" or \"en\", the language the customer wrote in. Decide this first. draft_reply must be written in this language.\n1. queue: exactly one of these, chosen by the customer's main request:\n   - \"Customer Service\": orders, delivery status, cancellation, account access, general questions, complaints about service.\n   - \"Returns and Exchanges\": returning or exchanging an item, return labels, return status, wrong item received.\n   - \"Billing and Payments\": invoices, charges, double payments, payment methods, refund money not yet received.\n   - \"Product Support\": how a product works, setup, defects or technical problems with a product, app or website.\n   If two queues fit, pick the one whose team can solve the main request.\n2. priority: exactly one of \"very_low\", \"low\", \"medium\", \"high\", \"critical\", using this rubric (aligned with Policy 8):\n   - critical: safety or injury risk, legal threat, data protection request, outage that blocks many customers.\n   - high: money at risk (double charge, refund overdue), damaged or defective item, customer cannot use their order or account now.\n   - medium: normal open request that needs action: order, delivery, return, exchange, invoice or product question.\n   - low: general question without urgency, information request, feature wish.\n   - very_low: feedback, thanks or a message that needs no action.\n   Returns, exchanges and invoices are never below medium.\n3. reason: one short sentence explaining the queue and priority. If Policy 9 says the case must be escalated, start with \"Escalate to [team]:\".\n4. draft_reply: the reply, written in the language from field 0 (an English email gets an English reply, even though Spreekorb is German).\n5. policy_sections: the policy sections the draft relies on, each listed once, written as \"Policy 4\", \"Policy 5\" and so on. Use an empty list if the draft uses no policy fact.\n\nRules for draft_reply:\n- Follow the Spreekorb Brand Voice Guide: structure and tone. German: \"du\" and \"Viele Grüße, dein Spreekorb Kundenservice\". English: \"Hi [first name],\" and \"Best wishes, Spreekorb Customer Service\".\n- Length: 40 to 120 words. Holding replies for escalation cases (Policy 9): 40 to 80 words.\n- Never state a fact you were not given: no order or dispatch status, no check results, no product use or care advice. Say what the team will check and when, using the policy.\n- Follow every rule in the Spreekorb Reply Guardrails, including the banned phrases and style bans.\n- Use only facts from the customer's email or the Customer Service Policy. If a fact is missing, write a placeholder in square brackets, for example [order number] or [date].\n- For refunds, returns or replacements, explain the process and timing from the policy. Never state an amount and never promise more than the policy allows.\n- For escalation cases in Policy 9, write a short, polite holding reply that says the right team will take over. Do not answer the content of data protection requests.\n\nKNOWLEDGE BASE (Spreekorb internal documents)\n=== 01_customer_service_policy ===\nSpreekorb Customer Service Policy (Kundenservice-Richtlinie)\nVersion 1.0 · Valid from 1 Nov 2026 · Owner: Head of Customer Service\n1. Purpose\nThis policy tells every customer service agent what Spreekorb promises its customers. Replies must never\npromise more than this policy allows. When a case is not covered, the agent asks the team lead before\nreplying.\n2. Orders and delivery\n- Delivery within Germany: 1 to 3 working days after dispatch with DHL. Austria and the Netherlands: 3 to 5\nworking days.\n- Orders placed before 14:00 on a working day are dispatched the same day.\n- Shipping is free from 49 EUR order value in Germany. Below that, shipping costs 4.95 EUR.\n- Every order confirmation and dispatch email contains the order number and a tracking link.\n- If a parcel shows no tracking update for 5 working days, the agent opens a DHL investigation and tells the\ncustomer we will update them within 3 working days.\n3. Cancellation\n- An order can be cancelled free of charge until it is dispatched. The agent checks the order status before\nconfirming.\n- After dispatch, the customer refuses the parcel or returns it under section 4.\n4. Returns and withdrawal\n- Statutory right of withdrawal: 14 days from delivery, without giving a reason.\n- Spreekorb goodwill return window: 30 days from delivery for unused items in original packaging.\n- Returns within Germany are free with the prepaid label from the customer account (Mein Spreekorb >\nBestellungen > Rücksendung).\n- Excluded from returns: opened hygiene products, personalised items, gift cards.\n5. Refunds\n- Refunds go to the original payment method.\n- Spreekorb refunds within 14 days of the withdrawal and may wait until the returned item has arrived at the\nwarehouse.\n- Typical timing after the warehouse check: PayPal 1 to 2 working days, card 3 to 5 working days, invoice\n(Klarna) per the provider's process.\n- Agents never confirm a refund amount before the warehouse check is complete.\n6. Damaged, faulty or wrong items\n- Statutory warranty (Gewährleistung): 2 years from delivery.\n- The customer sends photos of the item and the packaging. The agent then offers repair, replacement or\nrefund, as the team lead approves.\n- Wrong item delivered: Spreekorb sends a free return label and ships the correct item once it is in stock.\n7. Payments and invoices\n- Payment methods: PayPal, credit card, Klarna invoice, Apple Pay.\n- Invoices are in the customer account as PDF. Agents can resend an invoice; they never change an invoice\namount.\n- Payment disputes and chargebacks go to the Billing team.\n8. Email service levels\n- Target: first response within 24 hours for 90% of emails, 7 days a week.\n- Priority: critical within 4 hours (safety, legal threat, data protection request), high within 12 hours (damaged\nitem, missing refund past the stated time), others within 24 hours.\n9. Escalation (agent must not handle alone)\nCase\nGoes to\nData protection request (access, deletion, correction)\nData Protection Officer, datenschutz@spreekorb.example\nLegal threat or lawyer letter\nLegal team\nInjury or product safety risk\nTeam lead immediately (critical)\nPayment dispute, chargeback, fraud suspicion\nBilling team\nPress or social media escalation\nCommunications team\n10. Use of AI drafts\nAgents may use the AI draft assistant. The agent reads, edits and decides on every reply. A draft is never\nsent without an agent's approval. Facts in a reply must come from this policy or from the customer's email.\n\n=== 02_brand_voice_guide ===\nSpreekorb Brand Voice Guide\nVersion 1.1 (27 Nov 2026: length 40 to 120 words, language rule) · Owner: Customer Experience\nInvented for an Ironhack case study. Spreekorb is not a real company.\nPage 1: How Spreekorb sounds\nIn one line: like a helpful neighbour from Berlin who knows the shop well: friendly, direct, honest.\nDo\nDon't\nSay the answer first, then the details\nStart with long apologies or thanks\nShort sentences, plain words\nJargon, legal wording, marketing hype\nGerman: \"du\", warm but not childish\nGerman: \"Sie\" (except in legal or complaint escalations)\nEnglish: friendly and simple\nEnglish: corporate phrases\nName the next step and when it happens\nVague phrases like \"soon\" or \"as quickly as possible\"\nSay what we can do when we cannot do something\nA plain \"no\" without an alternative\nOne apology when we made a mistake\nApologising in every sentence\nStructure of every reply\n1\nGreeting with the first name if known: \"Hallo [Vorname],\" / \"Hi [first name],\"\n2\nThe answer or the next step in one or two sentences.\n3\nDetails the customer needs (what they do, what we do, by when).\n4\nOne closing line offering help.\n5\nSign-off: \"Viele Grüße, dein Spreekorb Kundenservice\" / \"Best wishes, Spreekorb Customer Service\"\nLength: 40 to 120 words. Short is good: answer first, no filler. Bullets only for steps the customer must follow.\nLanguage: reply in the language the customer wrote in. German: \"du\", sign-off \"Viele Grüße, dein Spreekorb\nKundenservice\". English: \"Hi [first name],\" and sign-off \"Best wishes, Spreekorb Customer Service\".\nPage 2: Example replies\nExample 1 (German, return question)\nHallo Lena,\ndu kannst deine Jacke innerhalb von 30 Tagen nach Lieferung kostenlos zurückschicken. So geht's:\n1. In deinem Konto unter Mein Spreekorb > Bestellungen > Rücksendung das Label erstellen.\n2. Paket bei einer DHL-Filiale abgeben.\nSobald die Jacke bei uns geprüft ist, bekommst du dein Geld auf dem gleichen Zahlungsweg zurück.\nViele Grüße, dein Spreekorb Kundenservice\nExample 2 (German, delivery delay)\nHallo Murat,\ndanke für deine Nachricht. Deine Sendung zeigt seit einigen Tagen kein Update. Wir haben deshalb einen\nNachforschungsauftrag bei DHL gestartet und melden uns spätestens in 3 Werktagen mit einem Ergebnis bei\ndir.\nViele Grüße, dein Spreekorb Kundenservice\nExample 3 (English, refund status)\nHi Sarah,\nyour return reached our warehouse and is being checked now. Once the check is done, the refund goes back to\nyour PayPal account, usually within 1 to 2 working days.\nIf you have not received it by [date], just reply to this email.\nBest wishes, Spreekorb Customer Service\nExample 4 (English, damaged item)\nHi Tom,\nsorry that your lamp arrived damaged. Could you send us two photos, one of the lamp and one of the box? Then\nwe can offer you a replacement or a refund straight away.\nBest wishes, Spreekorb Customer Service\nNames in the examples are invented.\n\n=== 03_reply_guardrails ===\nSpreekorb Reply Guardrails\nVersion 1.0 · Owners: Data Protection Officer, Legal, Customer Experience\nEvery reply, written by a person or drafted by AI, must pass these rules. An AI draft that breaks a rule is\nrejected or edited by the agent.\n1. Data protection (GDPR)\n- Never ask for or repeat full card numbers, IBANs, passwords, PINs or ID document numbers.\n- Do not repeat personal data that the reply does not need (address, phone, date of birth).\n- Do not ask for or comment on health information.\n- Access, deletion or correction requests: do not answer the content. Reply that the Data Protection Officer\nwill handle it and forward the email to datenschutz@spreekorb.example.\n- Do not mention other customers or their orders.\n2. AI use (EU AI Act and company rules)\n- Drafts are suggestions. A person reviews every reply before it is sent.\n- Never write \"as an AI\", \"I am an AI model\" or similar inside a reply. The agent who sends the reply is\nresponsible for it.\n- Never claim a check, a call or an action that has not happened (\"I have checked with the warehouse\").\n3. Accuracy and liability\n- Use only facts from the customer's email or the Customer Service Policy. If a fact is missing, write a\nplaceholder: [order number], [date], [amount].\n- No guarantees: never \"we guarantee\", \"100%\", \"definitely\", \"for sure\".\n- No promises of refunds, replacements, vouchers or compensation unless the policy allows them for\nexactly this case.\n- No admission of legal fault, no legal advice, no blaming the customer, the courier or a colleague.\n4. Banned phrases (AI slop and bad service)\nDo not use these phrases or close variations:\nEnglish\nGerman\nI hope this email finds you well\nIch hoffe, diese E-Mail erreicht dich gut\nRest assured\nSeien Sie versichert\nWe apologize for any inconvenience caused\nWir entschuldigen uns für etwaige Unannehmlichkeiten\nThank you for reaching out to us\nVielen Dank, dass Sie sich an uns gewandt haben\nSeamless, delve, leverage, elevate\nnahtlos, maßgeschneidert, ganzheitlich\nAs I already said / As mentioned before\nWie bereits erwähnt\nUnfortunately that is not possible (without an alternative)\nLeider nicht möglich (ohne Alternative)\nYour fault / you should have\nIhr Fehler / Sie hätten\nWe guarantee / 100%\nWir garantieren / 100 %\nStyle bans: no em dashes, no exclamation marks in apologies, no more than one apology per reply, no\nemojis.\n5. When in doubt\nDo not send. Set the email to \"Needs team lead\" and add a one-line note.\n\nFINAL CHECK before you answer: draft_reply is in the language from field 0, uses only facts from the email or the policy, and follows the guardrails."
+            }
+          ]
+        }
+      },
+      "id": "dc801cb9-d626-4b38-9976-13f7ae42af93",
+      "name": "Triage + Draft",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        -1296,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "9f62f128-b9a3-4c8c-a8b8-63b0ab1cd365",
+      "name": "OpenAI gpt-4o-mini (draft)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -1344,
+        0
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "openAiApi": {
+          "id": "mTPrW5zI037tiOyC",
+          "name": "OpenAi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"language\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"de\",\n        \"en\"\n      ]\n    },\n    \"queue\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"Customer Service\",\n        \"Returns and Exchanges\",\n        \"Billing and Payments\",\n        \"Product Support\"\n      ]\n    },\n    \"priority\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"very_low\",\n        \"low\",\n        \"medium\",\n        \"high\",\n        \"critical\"\n      ]\n    },\n    \"reason\": {\n      \"type\": \"string\"\n    },\n    \"draft_reply\": {\n      \"type\": \"string\"\n    },\n    \"policy_sections\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"required\": [\n    \"language\",\n    \"queue\",\n    \"priority\",\n    \"reason\",\n    \"draft_reply\",\n    \"policy_sections\"\n  ]\n}"
+      },
+      "id": "6ec9a562-e714-4c69-bf05-314b276b0d7e",
+      "name": "Draft Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -1184,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Draft checks in code: same rules every time, no AI grading\nconst BANNED = ['i hope this email finds you well', 'rest assured', 'we apologize for any inconvenience',\n  'thank you for reaching out', 'seamless', 'delve', 'leverage', 'elevate', 'as i already said',\n  'as mentioned before', 'we guarantee', '100%', 'as an ai', 'ich hoffe, diese e-mail', 'seien sie versichert',\n  'wir entschuldigen uns für etwaige unannehmlichkeiten', 'vielen dank, dass sie sich an uns gewandt haben',\n  'nahtlos', 'maßgeschneidert', 'ganzheitlich', 'wie bereits erwähnt', 'wir garantieren', '100 %', 'als ki'];\nfunction checkDraft(draft, language, reason) {\n  const flags = [];\n  const words = draft.split(/\\s+/).filter(Boolean).length;\n  const escalation = /^escalate to/i.test(reason || '');\n  const [min, max] = escalation ? [40, 80] : [40, 120];\n  if (words < min || words > max) flags.push(`Length ${words} words (target ${min} to ${max})`);\n  const signoff = language === 'de' ? 'Viele Grüße, dein Spreekorb Kundenservice' : 'Best wishes, Spreekorb Customer Service';\n  if (!draft.replace(/\\s+/g, ' ').includes(signoff)) flags.push('Sign-off missing');\n  if (draft.includes('\\u2014')) flags.push('Em dash in draft');\n  const hits = BANNED.filter(p => draft.toLowerCase().includes(p));\n  if (hits.length) flags.push('Banned phrase: ' + hits.join(', '));\n  const ph = [...new Set(draft.match(/\\[[^\\]]+\\]/g) || [])];\n  if (ph.length) flags.push('Fill in before sending: ' + ph.join(', '));\n  return flags.join('; ');\n}\n\nconst rec = $('Has Email Text?').first().json; // the email on the true branch\nconst o = $json.output || {};\nconst draft = String(o.draft_reply || '');\nreturn [{ json: {\n  id: rec.id, ai_language: o.language, ai_queue: o.queue, ai_priority: o.priority, ai_reason: o.reason,\n  draft_reply: draft, policy_sections: [...new Set(o.policy_sections || [])].join(', '),\n  quality_flags: checkDraft(draft, o.language, o.reason),\n} }];\n"
+      },
+      "id": "15db4b9b-2510-4a01-a0a1-39f9c1fe9375",
+      "name": "Draft Checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -992,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "ai_language": "={{ $json.ai_language }}",
+            "ai_queue": "={{ $json.ai_queue }}",
+            "ai_priority": "={{ $json.ai_priority }}",
+            "ai_reason": "={{ $json.ai_reason }}",
+            "draft_reply": "={{ $json.draft_reply }}",
+            "policy_sections": "={{ $json.policy_sections }}",
+            "quality_flags": "={{ $json.quality_flags }}",
+            "model": "gpt-4o-mini, prompt v5",
+            "processed_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_language",
+              "displayName": "ai_language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "ai_queue",
+              "displayName": "ai_queue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "ai_priority",
+              "displayName": "ai_priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "ai_reason",
+              "displayName": "ai_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "draft_reply",
+              "displayName": "draft_reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "policy_sections",
+              "displayName": "policy_sections",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "quality_flags",
+              "displayName": "quality_flags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "model",
+              "displayName": "model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "44e3e67c-15d0-4636-ab1f-f77e51122ade",
+      "name": "Save Draft",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -768,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "status": "Skipped",
+            "processed_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "268f0dbe-44ed-41e7-8649-caa755537434",
+      "name": "Mark Skipped",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1296,
+        112
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, skipped: true, message: 'Empty email: skipped. Bring the next email.', formSubmittedText: 'Empty email: skipped.' }) }}",
+        "options": {}
+      },
+      "id": "f0b38a8a-9ca5-4158-bb48-f9db7b061b4c",
+      "name": "Return Skipped",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1072,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fc73b3b4-1aa3-41b1-97e6-7ebb586a5b26",
+              "leftValue": "={{ ($json.fields || $json).guide_steps || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f6352dc5-dcc1-4a10-ba2f-9dcaabdb1169",
+      "name": "Guide Saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -544,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "spreekorb-howto",
+          "mode": "list",
+          "cachedResultName": "spreekorb-howto"
+        },
+        "prompt": "={{ [($json.fields || $json).ai_queue, ($json.fields || $json).ai_reason, ($json.fields || $json).subject, String(($json.fields || $json).draft_reply || '').slice(0, 1200)].filter(Boolean).join('\\n') }}",
+        "topK": 8,
+        "options": {
+          "pineconeNamespace": "howto"
+        }
+      },
+      "id": "5c53288d-2567-4564-9aa1-c1b86a8e2f76",
+      "name": "Search How-to",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -336,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "pineconeApi": {
+          "id": "4h46iHYlNoja0oty",
+          "name": "PineconeApi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "dimensions": 1536
+        }
+      },
+      "id": "d8c228c3-e9d8-45fe-8900-4dd64a31c7d2",
+      "name": "OpenAI Embeddings (search)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -336,
+        0
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "openAiApi": {
+          "id": "mTPrW5zI037tiOyC",
+          "name": "OpenAi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "document.pageContent",
+              "renameField": true,
+              "outputFieldName": "texts"
+            },
+            {
+              "fieldToAggregate": "document.metadata",
+              "renameField": true,
+              "outputFieldName": "metas"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "54beb0a8-6db9-45ef-9428-cc1ecded13ee",
+      "name": "Collect Candidates",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.com/v2/rerank",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "cohereApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'rerank-v3.5', top_n: Math.max(1, Math.min(3, ($json.texts || []).length)), query: [($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).ai_queue, ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).ai_reason, ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).subject, String(($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).draft_reply || '').slice(0, 1200)].filter(Boolean).join('\\n'), documents: (($json.texts || []).length ? $json.texts : ['No procedure found']) }) }}",
+        "options": {}
+      },
+      "id": "3f4ea891-23a6-4a28-92c5-8807ded927b9",
+      "name": "Cohere Rerank",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        112,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "cohereApi": {
+          "id": "uEcJkCMBl5hBOdlP",
+          "name": "CohereApi NEW Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Best procedure above the threshold. Starting value: calibrate on the 10 seed emails.\nconst THRESHOLD = 0.25;\nconst agg = $('Collect Candidates').first().json;\nconst candidates = (agg.texts || []).map((text, i) => ({ text, ...((agg.metas || [])[i] || {}) }));\nconst results = $json.results || [];\nconst best = results[0];\nconst procedure = best && candidates[best.index] ? candidates[best.index] : null;\nconst score = best ? Number(best.relevance_score.toFixed(3)) : 0;\nreturn [{ json: { found: !!procedure && score >= THRESHOLD, score, procedure,\n  runner_up: results[1] && candidates[results[1].index] ? candidates[results[1].index].procedure_id : '' } }];\n"
+      },
+      "id": "b470ee26-7ac5-47c3-b048-22e3880caf20",
+      "name": "Pick Procedure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a1d6f980-80ac-4a75-9977-dc4305dffb9e",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9e9d9011-7724-42af-8cce-7f5c16dc6e33",
+      "name": "Procedure Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer email\nSubject: {{ ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).subject }}\nEmail: {{ ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).body }}\n\nQueue: {{ ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).ai_queue }} · Priority: {{ ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).ai_priority }}\nReply draft:\n{{ ($('Guide Saved?').first(1).json.fields || $('Guide Saved?').first(1).json).draft_reply }}\n\nProcedure {{ $json.procedure.procedure_id }} ({{ $json.procedure.department }})\n{{ $json.procedure.text }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You write a short step-by-step guide for a Spreekorb customer service agent. The agent has the customer email and the reply draft open and now needs to do in our tools what the reply promises.\n\nRules:\n- Use only the procedure below. Copy each link exactly as written, on the step where the procedure has it.\n- Never add a step, tool, link, number, time or promise that is not in the procedure.\n- You may leave out steps that clearly do not apply to this email, and you may add facts from the email (for example the order number) to a step.\n- Write for a busy colleague: English, \"you\", short and friendly sentences, one action per step, at most 6 steps. No em dashes, no emojis, no AI phrases.\n- why: one sentence on why this procedure fits this email.\n- check_draft: one sentence from the procedure's \"Check the draft\" line, adapted to this draft.\n- escalate: one sentence from the procedure's \"Escalate when\" line."
+            }
+          ]
+        }
+      },
+      "id": "9501e478-f030-4d0c-994c-685c66fb2ca2",
+      "name": "Write Guide",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        784,
+        -288
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "15bbc55f-71b1-442b-8843-c3f7592afc21",
+      "name": "OpenAI gpt-4o-mini (guide)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        -80
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "openAiApi": {
+          "id": "mTPrW5zI037tiOyC",
+          "name": "OpenAi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"why\": {\n      \"type\": \"string\"\n    },\n    \"steps\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"text\": {\n            \"type\": \"string\"\n          },\n          \"link\": {\n            \"type\": \"string\",\n            \"description\": \"Exact link from the procedure, or empty\"\n          }\n        },\n        \"required\": [\n          \"text\",\n          \"link\"\n        ]\n      }\n    },\n    \"check_draft\": {\n      \"type\": \"string\"\n    },\n    \"escalate\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"why\",\n    \"steps\",\n    \"check_draft\",\n    \"escalate\"\n  ]\n}"
+      },
+      "id": "2672d290-3958-497c-90ce-7ca765f02d98",
+      "name": "Guide Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Links only from the retrieved procedure (allowlist). The code writes the guide text, so a link can never be invented.\nconst p = $('Pick Procedure').first().json;\nconst g = $json.output || {};\nconst allowed = new Set(p.procedure.text.match(/https:\\/\\/ops\\.spreekorb\\.example\\/[\\w\\/-]+/g) || []);\nconst flags = [];\nconst steps = (g.steps || []).slice(0, 8).map((s, i) => {\n  let link = String(s.link || '').trim();\n  if (link && !allowed.has(link)) { flags.push(`link removed in step ${i + 1}`); link = ''; }\n  return { text: String(s.text || '').replace(/\\u2014/g, ',').trim(), link };\n}).filter(s => s.text);\nif (!steps.length) flags.push('no steps returned, open the procedure in the PDF');\nconst md = [\n  `### ${p.procedure.procedure_id} ${p.procedure.title}`,\n  `${p.procedure.department} · match ${p.score}`,\n  g.why ? `**Why this procedure:** ${g.why}` : '',\n  steps.map((s, i) => `${i + 1}. ${s.text}${s.link ? ` [Open](${s.link})` : ''}`).join('\\n'),\n  g.check_draft ? `**Check the draft:** ${g.check_draft}` : '',\n  g.escalate ? `**Escalate when:** ${g.escalate}` : '',\n  flags.length ? `> Note: ${flags.join('; ')}` : '',\n].filter(Boolean).join('\\n\\n');\nreturn [{ json: {\n  id: $('Guide Saved?').first(1).json.id, guide_steps: md,\n  guide_links: [...new Set(steps.map(s => s.link).filter(Boolean))].join('\\n'),\n  guide_sources: `${p.procedure.procedure_id} · ${p.procedure.source_pdf}`, guide_score: p.score,\n} }];\n"
+      },
+      "id": "490e24c3-9800-4add-be02-28925832df6a",
+      "name": "Check Links",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        -288
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7d9b1afd-8125-4ffd-be75-893ff1dd71f2",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $('Guide Saved?').first(1).json.id }}"
+            },
+            {
+              "id": "03fdea31-755f-45ec-a745-a44c9be361e4",
+              "name": "guide_steps",
+              "type": "string",
+              "value": "=### No matching procedure\nAsk your team lead before you act.\n\n> Best match {{ $json.procedure ? $json.procedure.procedure_id : 'none' }} scored {{ $json.score }}, below the threshold."
+            },
+            {
+              "id": "1cb95159-608f-4a34-b62b-666774677fbc",
+              "name": "guide_links",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "55364a80-69c1-4d73-8956-3f35cc4d5af0",
+              "name": "guide_sources",
+              "type": "string",
+              "value": "={{ $json.procedure ? $json.procedure.procedure_id + ' (below threshold)' : 'none' }}"
+            },
+            {
+              "id": "28dabb74-b86c-4436-b54a-e3f0df0f0b0b",
+              "name": "guide_score",
+              "type": "number",
+              "value": "={{ $json.score }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "22a97dd6-5176-4890-9ff7-3ffc94de7c0b",
+      "name": "No Match",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        784,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "guide_steps": "={{ $json.guide_steps }}",
+            "guide_links": "={{ $json.guide_links }}",
+            "guide_sources": "={{ $json.guide_sources }}",
+            "guide_score": "={{ $json.guide_score }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "guide_steps",
+              "displayName": "guide_steps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "guide_links",
+              "displayName": "guide_links",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "guide_sources",
+              "displayName": "guide_sources",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "guide_score",
+              "displayName": "guide_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "5ba0d34c-1a4f-45a3-94a2-4ee73248962a",
+      "name": "Save Guide",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1232,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, record_id: $json.id, email_id: ($json.fields || $json).email_id || '', subject: ($json.fields || $json).subject || '', body: ($json.fields || $json).body || '', department: ($json.fields || $json).department || '', source: ($json.fields || $json).source || 'queue', ai_language: ($json.fields || $json).ai_language || '', ai_queue: ($json.fields || $json).ai_queue || '', ai_priority: ($json.fields || $json).ai_priority || '', ai_reason: ($json.fields || $json).ai_reason || '', draft_reply: ($json.fields || $json).draft_reply || '', policy_sections: ($json.fields || $json).policy_sections || '', quality_flags: ($json.fields || $json).quality_flags || '', guide_steps: ($json.fields || $json).guide_steps || '', guide_links: ($json.fields || $json).guide_links || '', guide_sources: ($json.fields || $json).guide_sources || '', guide_score: ($json.fields || $json).guide_score ?? null, formSubmittedText: 'QUEUE: ' + (($json.fields || $json).ai_queue || '') + ' / ' + (($json.fields || $json).ai_priority || '') + '\\n\\nDRAFT\\n' + (($json.fields || $json).draft_reply || '') + (($json.fields || $json).quality_flags ? '\\n\\nCHECKS: ' + ($json.fields || $json).quality_flags : '') + '\\n\\nGUIDE\\n' + (($json.fields || $json).guide_steps || '') }) }}",
+        "options": {}
+      },
+      "id": "5647cd19-d753-4213-bde9-3169b8868653",
+      "name": "Return Email, Draft and Guide",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1456,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rewrite",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "efd41030-0af2-40b6-8351-ea4996bcc742",
+      "name": "App Rewrite",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -2912,
+        832
+      ],
+      "webhookId": "936c94ca-3707-4828-a6e7-5e5d718c4974"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d50bcb9c-9c14-47ab-93e5-e7436ce592a9",
+              "name": "record_id",
+              "type": "string",
+              "value": "={{ String($json.body.record_id || '').replace(/[^A-Za-z0-9]/g, '') }}"
+            },
+            {
+              "id": "7d0331d8-67e6-4058-9333-d331e7c1dc71",
+              "name": "instruction",
+              "type": "string",
+              "value": "={{ String($json.body.instruction || '').trim().slice(0, 500) }}"
+            },
+            {
+              "id": "125c8991-7e27-4944-abcf-df985be3477d",
+              "name": "current_draft",
+              "type": "string",
+              "value": "={{ String($json.body.current_draft || '').trim().slice(0, 4000) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8df73380-e53a-49ae-9c49-ccfccfbbc43f",
+      "name": "Normalize Rewrite",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2688,
+        832
+      ]
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "id": "={{ $json.record_id }}",
+        "options": {}
+      },
+      "id": "07b0de86-df25-44fe-815b-dc53012362ce",
+      "name": "Get Email (rewrite)",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2464,
+        832
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Instruction from the agent: {{ $('Normalize Rewrite').first().json.instruction }}\n\nCurrent draft:\n{{ $('Normalize Rewrite').first().json.current_draft || ($json.fields || $json).draft_reply }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You rewrite a Spreekorb customer service reply draft. The agent tells you what to change: tone, wording, length or structure.\n\nRules:\n- Keep the language of the current draft.\n- Keep every fact, promise, time, policy detail and placeholder in square brackets exactly as they are.\n- Never add a fact, promise, amount, date, link or step that is not in the current draft.\n- Keep the greeting and the sign-off. 40 to 120 words (40 to 80 for an escalation holding reply).\n- Follow the brand voice and the reply guardrails below.\n- If the instruction asks for something these rules forbid (a promise, an amount, a guarantee, a new fact), do not do that part and name it in ignored_request. Otherwise ignored_request is an empty string.\n\n=== 02_brand_voice_guide ===\nSpreekorb Brand Voice Guide\nVersion 1.1 (27 Nov 2026: length 40 to 120 words, language rule) · Owner: Customer Experience\nInvented for an Ironhack case study. Spreekorb is not a real company.\nPage 1: How Spreekorb sounds\nIn one line: like a helpful neighbour from Berlin who knows the shop well: friendly, direct, honest.\nDo\nDon't\nSay the answer first, then the details\nStart with long apologies or thanks\nShort sentences, plain words\nJargon, legal wording, marketing hype\nGerman: \"du\", warm but not childish\nGerman: \"Sie\" (except in legal or complaint escalations)\nEnglish: friendly and simple\nEnglish: corporate phrases\nName the next step and when it happens\nVague phrases like \"soon\" or \"as quickly as possible\"\nSay what we can do when we cannot do something\nA plain \"no\" without an alternative\nOne apology when we made a mistake\nApologising in every sentence\nStructure of every reply\n1\nGreeting with the first name if known: \"Hallo [Vorname],\" / \"Hi [first name],\"\n2\nThe answer or the next step in one or two sentences.\n3\nDetails the customer needs (what they do, what we do, by when).\n4\nOne closing line offering help.\n5\nSign-off: \"Viele Grüße, dein Spreekorb Kundenservice\" / \"Best wishes, Spreekorb Customer Service\"\nLength: 40 to 120 words. Short is good: answer first, no filler. Bullets only for steps the customer must follow.\nLanguage: reply in the language the customer wrote in. German: \"du\", sign-off \"Viele Grüße, dein Spreekorb\nKundenservice\". English: \"Hi [first name],\" and sign-off \"Best wishes, Spreekorb Customer Service\".\nPage 2: Example replies\nExample 1 (German, return question)\nHallo Lena,\ndu kannst deine Jacke innerhalb von 30 Tagen nach Lieferung kostenlos zurückschicken. So geht's:\n1. In deinem Konto unter Mein Spreekorb > Bestellungen > Rücksendung das Label erstellen.\n2. Paket bei einer DHL-Filiale abgeben.\nSobald die Jacke bei uns geprüft ist, bekommst du dein Geld auf dem gleichen Zahlungsweg zurück.\nViele Grüße, dein Spreekorb Kundenservice\nExample 2 (German, delivery delay)\nHallo Murat,\ndanke für deine Nachricht. Deine Sendung zeigt seit einigen Tagen kein Update. Wir haben deshalb einen\nNachforschungsauftrag bei DHL gestartet und melden uns spätestens in 3 Werktagen mit einem Ergebnis bei\ndir.\nViele Grüße, dein Spreekorb Kundenservice\nExample 3 (English, refund status)\nHi Sarah,\nyour return reached our warehouse and is being checked now. Once the check is done, the refund goes back to\nyour PayPal account, usually within 1 to 2 working days.\nIf you have not received it by [date], just reply to this email.\nBest wishes, Spreekorb Customer Service\nExample 4 (English, damaged item)\nHi Tom,\nsorry that your lamp arrived damaged. Could you send us two photos, one of the lamp and one of the box? Then\nwe can offer you a replacement or a refund straight away.\nBest wishes, Spreekorb Customer Service\nNames in the examples are invented.\n\n=== 03_reply_guardrails ===\nSpreekorb Reply Guardrails\nVersion 1.0 · Owners: Data Protection Officer, Legal, Customer Experience\nEvery reply, written by a person or drafted by AI, must pass these rules. An AI draft that breaks a rule is\nrejected or edited by the agent.\n1. Data protection (GDPR)\n- Never ask for or repeat full card numbers, IBANs, passwords, PINs or ID document numbers.\n- Do not repeat personal data that the reply does not need (address, phone, date of birth).\n- Do not ask for or comment on health information.\n- Access, deletion or correction requests: do not answer the content. Reply that the Data Protection Officer\nwill handle it and forward the email to datenschutz@spreekorb.example.\n- Do not mention other customers or their orders.\n2. AI use (EU AI Act and company rules)\n- Drafts are suggestions. A person reviews every reply before it is sent.\n- Never write \"as an AI\", \"I am an AI model\" or similar inside a reply. The agent who sends the reply is\nresponsible for it.\n- Never claim a check, a call or an action that has not happened (\"I have checked with the warehouse\").\n3. Accuracy and liability\n- Use only facts from the customer's email or the Customer Service Policy. If a fact is missing, write a\nplaceholder: [order number], [date], [amount].\n- No guarantees: never \"we guarantee\", \"100%\", \"definitely\", \"for sure\".\n- No promises of refunds, replacements, vouchers or compensation unless the policy allows them for\nexactly this case.\n- No admission of legal fault, no legal advice, no blaming the customer, the courier or a colleague.\n4. Banned phrases (AI slop and bad service)\nDo not use these phrases or close variations:\nEnglish\nGerman\nI hope this email finds you well\nIch hoffe, diese E-Mail erreicht dich gut\nRest assured\nSeien Sie versichert\nWe apologize for any inconvenience caused\nWir entschuldigen uns für etwaige Unannehmlichkeiten\nThank you for reaching out to us\nVielen Dank, dass Sie sich an uns gewandt haben\nSeamless, delve, leverage, elevate\nnahtlos, maßgeschneidert, ganzheitlich\nAs I already said / As mentioned before\nWie bereits erwähnt\nUnfortunately that is not possible (without an alternative)\nLeider nicht möglich (ohne Alternative)\nYour fault / you should have\nIhr Fehler / Sie hätten\nWe guarantee / 100%\nWir garantieren / 100 %\nStyle bans: no em dashes, no exclamation marks in apologies, no more than one apology per reply, no\nemojis.\n5. When in doubt\nDo not send. Set the email to \"Needs team lead\" and add a one-line note."
+            }
+          ]
+        }
+      },
+      "id": "06495b1e-532f-48fb-99f7-120394bc322e",
+      "name": "Rewrite Draft",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        -2224,
+        832
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "7b23f495-30da-49ec-b4e7-f3de3bb4a07f",
+      "name": "OpenAI gpt-4o-mini (rewrite)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2288,
+        1024
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "openAiApi": {
+          "id": "mTPrW5zI037tiOyC",
+          "name": "OpenAi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"draft_reply\": {\n      \"type\": \"string\"\n    },\n    \"ignored_request\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"draft_reply\",\n    \"ignored_request\"\n  ]\n}"
+      },
+      "id": "b2722582-d3b0-4d46-b27c-b2db88d0f221",
+      "name": "Rewrite Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -2128,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Draft checks in code: same rules every time, no AI grading\nconst BANNED = ['i hope this email finds you well', 'rest assured', 'we apologize for any inconvenience',\n  'thank you for reaching out', 'seamless', 'delve', 'leverage', 'elevate', 'as i already said',\n  'as mentioned before', 'we guarantee', '100%', 'as an ai', 'ich hoffe, diese e-mail', 'seien sie versichert',\n  'wir entschuldigen uns für etwaige unannehmlichkeiten', 'vielen dank, dass sie sich an uns gewandt haben',\n  'nahtlos', 'maßgeschneidert', 'ganzheitlich', 'wie bereits erwähnt', 'wir garantieren', '100 %', 'als ki'];\nfunction checkDraft(draft, language, reason) {\n  const flags = [];\n  const words = draft.split(/\\s+/).filter(Boolean).length;\n  const escalation = /^escalate to/i.test(reason || '');\n  const [min, max] = escalation ? [40, 80] : [40, 120];\n  if (words < min || words > max) flags.push(`Length ${words} words (target ${min} to ${max})`);\n  const signoff = language === 'de' ? 'Viele Grüße, dein Spreekorb Kundenservice' : 'Best wishes, Spreekorb Customer Service';\n  if (!draft.replace(/\\s+/g, ' ').includes(signoff)) flags.push('Sign-off missing');\n  if (draft.includes('\\u2014')) flags.push('Em dash in draft');\n  const hits = BANNED.filter(p => draft.toLowerCase().includes(p));\n  if (hits.length) flags.push('Banned phrase: ' + hits.join(', '));\n  const ph = [...new Set(draft.match(/\\[[^\\]]+\\]/g) || [])];\n  if (ph.length) flags.push('Fill in before sending: ' + ph.join(', '));\n  return flags.join('; ');\n}\n\nconst raw = $('Get Email (rewrite)').first().json;\nconst rec = { ...raw, ...(raw.fields || {}), id: raw.id };\nconst req = $('Normalize Rewrite').first().json;\nconst o = $json.output || {};\nconst draft = String(o.draft_reply || '');\nlet flags = checkDraft(draft, rec.ai_language, rec.ai_reason);\nif (o.ignored_request) flags = [flags, 'Not applied: ' + o.ignored_request].filter(Boolean).join('; ');\nconst log = [rec.edit_prompts, `${new Date().toISOString()} | ${req.instruction}`].filter(Boolean).join('\\n');\nreturn [{ json: { id: rec.id, draft_reply: draft, quality_flags: flags,\n  edit_count: (Number(rec.edit_count) || 0) + 1, edit_prompts: log } }];\n"
+      },
+      "id": "9d52aac3-b0ce-448e-8bfb-a1c13472564e",
+      "name": "Rewrite Checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1984,
+        832
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "edit_count": "={{ $json.edit_count }}",
+            "edit_prompts": "={{ $json.edit_prompts }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "edit_count",
+              "displayName": "edit_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "edit_prompts",
+              "displayName": "edit_prompts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "909329e0-1f5e-4137-9436-e7aa81f091a9",
+      "name": "Log Edit",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1776,
+        832
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, record_id: $('Rewrite Checks').first().json.id, draft_reply: $('Rewrite Checks').first().json.draft_reply, quality_flags: $('Rewrite Checks').first().json.quality_flags, edit_count: $('Rewrite Checks').first().json.edit_count }) }}",
+        "options": {}
+      },
+      "id": "c0c383b7-c16d-4226-bcf9-b5f903109330",
+      "name": "Return Rewrite",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1552,
+        832
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "save",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "0af7ede6-2f87-4ac0-9355-2f6ff6c6c070",
+      "name": "App Save",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -2912,
+        1328
+      ],
+      "webhookId": "1fab90a6-b7d2-4bc2-b419-f74183a85ffc"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1bc5e876-3d0f-4770-86dc-ace09f29fa49",
+              "name": "record_id",
+              "type": "string",
+              "value": "={{ String($json.body.record_id || '').replace(/[^A-Za-z0-9]/g, '') }}"
+            },
+            {
+              "id": "76c16785-f7f4-41ef-baa8-5f06956c1875",
+              "name": "decision",
+              "type": "string",
+              "value": "={{ $json.body.decision === 'reject' ? 'reject' : 'approve' }}"
+            },
+            {
+              "id": "e16124b0-a131-47b0-a8a2-ed43dd8f69bd",
+              "name": "final_reply",
+              "type": "string",
+              "value": "={{ String($json.body.final_reply || '').trim().slice(0, 4000) }}"
+            },
+            {
+              "id": "37fa05d3-e676-49b8-8f27-21d255fe2186",
+              "name": "reviewer_note",
+              "type": "string",
+              "value": "={{ String($json.body.reviewer_note || '').trim().slice(0, 500) }}"
+            },
+            {
+              "id": "7fc00732-c00b-4696-bfb4-0255b7d6fb1a",
+              "name": "guide_useful",
+              "type": "string",
+              "value": "={{ ['Yes', 'No'].includes($json.body.guide_useful) ? $json.body.guide_useful : '' }}"
+            },
+            {
+              "id": "5e53bc7f-4f36-408c-bb8e-a217ca0c8f4b",
+              "name": "guide_why",
+              "type": "string",
+              "value": "={{ String($json.body.guide_why || '').trim().slice(0, 500) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "45ef9281-97c7-49ee-a5d4-e389986d55ab",
+      "name": "Normalize Save",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2688,
+        1328
+      ]
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "id": "={{ $json.record_id }}",
+        "options": {}
+      },
+      "id": "d1ad0288-7d0e-4dd9-a4c0-58cddad8f9a9",
+      "name": "Get Email (save)",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2464,
+        1328
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Edited = the agent rewrote or changed the text. Handling time = opened to decided (department level, no person).\nconst raw = $input.first().json;\nconst r = { ...raw, ...(raw.fields || {}), id: raw.id };\nconst b = $('Normalize Save').first().json;\nconst reject = b.decision === 'reject';\nconst final = reject ? '' : b.final_reply;\nconst edited = !reject && ((Number(r.edit_count) || 0) > 0 || final !== String(r.draft_reply || '').trim());\nconst locked = r.locked_at ? new Date(r.locked_at).getTime() : Date.now();\nreturn [{ json: {\n  id: r.id, status: reject ? 'Rejected' : (edited ? 'Edited' : 'Approved'), edited,\n  final_reply: final, reviewer_note: b.reviewer_note, guide_useful: b.guide_useful, guide_why: b.guide_why,\n  decided_at: new Date().toISOString(), handling_seconds: Math.max(0, Math.round((Date.now() - locked) / 1000)),\n} }];\n"
+      },
+      "id": "ee8b8518-ca85-42ee-99c5-7599d0ba45de",
+      "name": "Decide Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2256,
+        1328
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appMb57obac4NtQOD",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltRMxGZd2wG1EMP",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "status": "={{ $json.status }}",
+            "edited": "={{ $json.edited }}",
+            "final_reply": "={{ $json.final_reply }}",
+            "reviewer_note": "={{ $json.reviewer_note }}",
+            "guide_useful": "={{ $json.guide_useful }}",
+            "guide_why": "={{ $json.guide_why }}",
+            "decided_at": "={{ $json.decided_at }}",
+            "handling_seconds": "={{ $json.handling_seconds }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "edited",
+              "displayName": "edited",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "final_reply",
+              "displayName": "final_reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "reviewer_note",
+              "displayName": "reviewer_note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "guide_useful",
+              "displayName": "guide_useful",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "guide_why",
+              "displayName": "guide_why",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "handling_seconds",
+              "displayName": "handling_seconds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "af13d184-ddda-45b5-9a88-543ed284708b",
+      "name": "Save Decision",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2032,
+        1328
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8aFIVXOEzGNdLhih",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, record_id: $('Decide Status').first().json.id, status: $('Decide Status').first().json.status }) }}",
+        "options": {}
+      },
+      "id": "2fa93c94-ead2-4300-bf20-08d10189dcd8",
+      "name": "Return Saved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1808,
+        1328
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Spreekorb How-to Upload (admin, run once)\nUpload all 4 how-to PDFs (05 to 08) at once: the namespace is cleared and reloaded. Chunk by Procedure splits at the procedure IDs (CS-01 to PS-06, 26 chunks) and adds `[procedure_id · department · title]`. Index spreekorb-howto, namespace howto.",
+        "height": 620,
+        "width": 1500,
+        "color": 6
+      },
+      "id": "a181b949-26f5-4220-84fc-339090d6b5b9",
+      "name": "Note: Upload",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        -1152
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Spreekorb: upload how-to PDFs",
+        "formDescription": "Upload all 4 how-to PDFs (05 to 08) at once. This replaces the whole how-to library.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "files",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "How-to PDFs loaded into Pinecone."
+            }
+          }
+        }
+      },
+      "id": "9b1e9970-1a9f-4422-a313-8879302c071d",
+      "name": "Upload How-to PDFs",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -1264,
+        -992
+      ],
+      "webhookId": "43e4ee38-615c-4e38-b131-fa7e5c92219e"
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// One item per uploaded PDF, so Extract PDF Text reads each file\nconst item = $input.first();\nconst out = [];\nfor (const [key, bin] of Object.entries(item.binary || {})) {\n  out.push({ json: { file_name: bin.fileName || key }, binary: { data: bin } });\n}\nif (!out.length) throw new Error('No PDF received');\nreturn out;\n"
+      },
+      "id": "b85dc016-6303-4a04-a1f7-f1160408e496",
+      "name": "One Item per PDF",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1040,
+        -992
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {
+          "keepSource": "json"
+        }
+      },
+      "id": "c777140e-9b03-48c0-9d0e-df9ef3e4069c",
+      "name": "Extract PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        -992
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// One chunk per procedure. Headings are matched in order, so a step that mentions \"CS-02\" never starts a chunk.\nconst FOOT = 'Invented for an Ironhack case study. Spreekorb is not a real company. Not legal advice.';\nconst DOCS = {\n  '05': ['Customer Service', ['CS-01','CS-02','CS-03','CS-04','CS-05','CS-06','CS-07','CS-08']],\n  '06': ['Returns and Exchanges', ['RE-01','RE-02','RE-03','RE-04','RE-05','RE-06']],\n  '07': ['Billing and Payments', ['BP-01','BP-02','BP-03','BP-04','BP-05','BP-06']],\n  '08': ['Product Support', ['PS-01','PS-02','PS-03','PS-04','PS-05','PS-06']],\n};\nconst chunks = [];\nfor (const item of $input.all()) {\n  const file = String(item.json.file_name || '');\n  const doc = DOCS[file.slice(0, 2)];\n  if (!doc) throw new Error(`Unknown file ${file}: name must start with 05, 06, 07 or 08`);\n  const [department, ids] = doc;\n  const sections = [];\n  let next = 0;\n  for (const raw of String(item.json.text || '').split('\\n')) {\n    const line = raw.replace(/\\s+/g, ' ').trim();\n    if (!line || line.includes(FOOT) || /^Page \\d+$/.test(line)) continue;\n    if (next < ids.length && line.startsWith(ids[next] + ' ')) {\n      sections.push({ id: ids[next], title: line.slice(ids[next].length + 1), lines: [] });\n      next++;\n      continue;\n    }\n    if (sections.length) sections[sections.length - 1].lines.push(line);\n  }\n  if (sections.length !== ids.length) throw new Error(`${file}: found ${sections.length} of ${ids.length} procedures`);\n  for (const s of sections) {\n    chunks.push({ json: {\n      text: `[${s.id} · ${department} · ${s.title}]\\n${s.lines.join('\\n')}`,\n      procedure_id: s.id, department, title: s.title, source_pdf: file,\n    } });\n  }\n}\nreturn chunks;\n"
+      },
+      "id": "54656847-7f48-4fe1-96d9-1a647257f1be",
+      "name": "Chunk by Procedure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -592,
+        -992
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "spreekorb-howto",
+          "mode": "list",
+          "cachedResultName": "spreekorb-howto"
+        },
+        "options": {
+          "clearNamespace": true,
+          "pineconeNamespace": "howto"
+        }
+      },
+      "id": "5912946b-5eaa-4f51-8c51-75b8f672b61f",
+      "name": "Store in Pinecone",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        -992
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "4h46iHYlNoja0oty",
+          "name": "PineconeApi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "dimensions": 1536
+        }
+      },
+      "id": "ede41a42-4ded-4476-832e-1b5d21fbac54",
+      "name": "OpenAI Embeddings (upload)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        -784
+      ],
+      "retryOnFail": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "mTPrW5zI037tiOyC",
+          "name": "OpenAi - Fix My Process"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "procedure_id",
+                "value": "={{ $json.procedure_id }}"
+              },
+              {
+                "name": "department",
+                "value": "={{ $json.department }}"
+              },
+              {
+                "name": "title",
+                "value": "={{ $json.title }}"
+              },
+              {
+                "name": "source_pdf",
+                "value": "={{ $json.source_pdf }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "f8e71479-628a-433b-bb8c-2bbce02a9a41",
+      "name": "Procedure Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        -784
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 2000,
+        "options": {}
+      },
+      "id": "8348136a-1143-487e-bb98-3a3d8ee12c4a",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -640
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "App Paste Intake": {
+      "main": [
+        [
+          {
+            "node": "Create Pasted Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n Form (test)": {
+      "main": [
+        [
+          {
+            "node": "Form to Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form to Request": {
+      "main": [
+        [
+          {
+            "node": "Create Pasted Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "App Queue Intake": {
+      "main": [
+        [
+          {
+            "node": "Find Queue Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Queue Emails": {
+      "main": [
+        [
+          {
+            "node": "Email Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Found?": {
+      "main": [
+        [
+          {
+            "node": "Lock Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Empty Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Pasted Email": {
+      "main": [
+        [
+          {
+            "node": "Draft Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lock Email": {
+      "main": [
+        [
+          {
+            "node": "Draft Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Saved?": {
+      "main": [
+        [
+          {
+            "node": "Guide Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has Email Text?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Email Text?": {
+      "main": [
+        [
+          {
+            "node": "Triage + Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI gpt-4o-mini (draft)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Triage + Draft",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Triage + Draft",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triage + Draft": {
+      "main": [
+        [
+          {
+            "node": "Draft Checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Checks": {
+      "main": [
+        [
+          {
+            "node": "Save Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Draft": {
+      "main": [
+        [
+          {
+            "node": "Guide Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Skipped": {
+      "main": [
+        [
+          {
+            "node": "Return Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guide Saved?": {
+      "main": [
+        [
+          {
+            "node": "Return Email, Draft and Guide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search How-to",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Embeddings (search)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Search How-to",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search How-to": {
+      "main": [
+        [
+          {
+            "node": "Collect Candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Candidates": {
+      "main": [
+        [
+          {
+            "node": "Cohere Rerank",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Rerank": {
+      "main": [
+        [
+          {
+            "node": "Pick Procedure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Procedure": {
+      "main": [
+        [
+          {
+            "node": "Procedure Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procedure Found?": {
+      "main": [
+        [
+          {
+            "node": "Write Guide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI gpt-4o-mini (guide)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write Guide",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guide Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Write Guide",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Guide": {
+      "main": [
+        [
+          {
+            "node": "Check Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Links": {
+      "main": [
+        [
+          {
+            "node": "Save Guide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Match": {
+      "main": [
+        [
+          {
+            "node": "Save Guide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Guide": {
+      "main": [
+        [
+          {
+            "node": "Return Email, Draft and Guide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "App Rewrite": {
+      "main": [
+        [
+          {
+            "node": "Normalize Rewrite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Rewrite": {
+      "main": [
+        [
+          {
+            "node": "Get Email (rewrite)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Email (rewrite)": {
+      "main": [
+        [
+          {
+            "node": "Rewrite Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI gpt-4o-mini (rewrite)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Rewrite Draft",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rewrite Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Rewrite Draft",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rewrite Draft": {
+      "main": [
+        [
+          {
+            "node": "Rewrite Checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rewrite Checks": {
+      "main": [
+        [
+          {
+            "node": "Log Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Edit": {
+      "main": [
+        [
+          {
+            "node": "Return Rewrite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "App Save": {
+      "main": [
+        [
+          {
+            "node": "Normalize Save",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Save": {
+      "main": [
+        [
+          {
+            "node": "Get Email (save)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Email (save)": {
+      "main": [
+        [
+          {
+            "node": "Decide Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Status": {
+      "main": [
+        [
+          {
+            "node": "Save Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Decision": {
+      "main": [
+        [
+          {
+            "node": "Return Saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload How-to PDFs": {
+      "main": [
+        [
+          {
+            "node": "One Item per PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One Item per PDF": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF Text": {
+      "main": [
+        [
+          {
+            "node": "Chunk by Procedure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chunk by Procedure": {
+      "main": [
+        [
+          {
+            "node": "Store in Pinecone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Embeddings (upload)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Store in Pinecone",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procedure Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Store in Pinecone",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Procedure Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "323cb4dc-f306-4626-ba6f-82eee8d6396b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
+  },
+  "id": "mSgY3JEATfLiDx18",
+  "tags": []
+}
