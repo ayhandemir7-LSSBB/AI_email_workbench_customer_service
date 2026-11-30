@@ -451,3 +451,46 @@ sed -i '' 's#^\*\*Ou |
 | 2026-11-30 12:02 | Notebook | R2-02_airtable_notion.ipynb: queue_seed.csv 60 rows, notion_setup.md, workflow_documentation.md Airtable section, board R2-02 to Review |
 | 2026-11-30 12:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n "^/ R2-02 |
 | 2026-11-30 12:03 | Edit | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |
+| 2026-11-30 12:37 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls specs/ / grep  |
+| 2026-11-30 12:37 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat specs/R2-06_g |
+| 2026-11-30 12:38 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls -la app; /opt/ |
+| 2026-11-30 12:38 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-11-30 12:38 | Bash | ls /opt/anaconda3/envs/ 2>/dev/null; ls ~/.pyenv/versions 2>/dev/null; jupyter kernelspec list 2>/dev/null // /opt/anaco |
+| 2026-11-30 12:38 | Bash | E=/opt/anaconda3/envs/bootcamp-env/bin/python; $E --version; $E -c "import requests, dotenv; print('req', requests.__ver |
+| 2026-11-30 12:38 | Bash | E=/opt/anaconda3/envs/bootcamp-env/bin/python; $E - <<'EOF'
+import inspect, gradio as gr
+sig = inspect.signature(gr.Bloc |
+| 2026-11-30 12:38 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-11-30 12:38 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 25,70p n8n |
+| 2026-11-30 12:39 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls .claude/ 2>/de |
+| 2026-11-30 12:39 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat .claude/hooks |
+| 2026-11-30 12:39 | Bash | E=/opt/anaconda3/envs/bootcamp-env/bin/python; $E - <<'EOF' 2>&1 / grep -v Warning
+import inspect, gradio as gr
+print('T |
+| 2026-11-30 12:40 | Write | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/app/ui_style.py |
+| 2026-11-30 12:40 | Write | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/app/loading.py |
+| 2026-11-30 12:40 | Write | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/app/assets/logo.svg |
+| 2026-11-30 12:40 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && S=/private/tmp/cl |
+| 2026-11-30 12:42 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:42 | Bash | cd /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 12:42 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:42 | Bash | cd /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 12:43 | Bash | cd /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 12:44 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && tail -c 50 requir |
+| 2026-11-30 12:46 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:46 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:46 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:46 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:46 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:46 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:47 | Bash | P="/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption"; S=/private/tmp/claud |
+| 2026-11-30 12:47 | Bash | P="/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption"; S=/private/tmp/claud |
+| 2026-11-30 12:47 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
+| 2026-11-30 12:47 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
+| 2026-11-30 12:47 | Bash | P="/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption"; S=/private/tmp/claud |
+| 2026-11-30 12:48 | Bash | P="/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption"; S=/private/tmp/claud |
+| 2026-11-30 12:48 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
+| 2026-11-30 12:49 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/9 |
+| 2026-11-30 12:49 | Bash | P="/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption"; S=/private/tmp/claud |
+| 2026-11-30 12:49 | Edit | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |
+| 2026-11-30 12:53 | Notebook | R2-06_gradio_app.ipynb: app/app.py, ui_style.py, loading.py, assets/logo.svg, requirements, mvp_documentation.md Run and deploy, board R2-06 to Review |

@@ -8,3 +8,5 @@ datasets
 pypdf
 reportlab
 numpy
+gradio>=6,<7
+requests

@@ -28,7 +28,7 @@ Status: To do > In progress > Review > Approved > Done. Only Ayhan sets Approved
 | R2-03 | How-to upload | specs/R2-03_howto_upload.md | To do |  |  |
 | R2-04 | Email Workbench | specs/R2-04_email_workbench.md | To do |  |  |
 | R2-05 | UC2 Business review | specs/R2-05_business_review.md | To do |  |  |
-| R2-06 | Gradio app | specs/R2-06_gradio_app.md | To do |  |  |
+| R2-06 | Gradio app | specs/R2-06_gradio_app.md | Review | notebooks/R2-06_gradio_app.ipynb | Builder done 30 Nov (not run): app/app.py (3 tabs, 5 webhook calls only, no business logic), ui_style.py (all colours, theme, CSS; dark business-tab), loading.py (WORKBENCH_STEPS, REVIEW_STEPS), assets/logo.svg placeholder, requirements gradio + requests, mvp_documentation.md Run and deploy stub. Mock tests only, no live call. Ayhan to run, then python app/app.py. |
 | R2-07 | Evidence | specs/R2-07_evidence.md | To do |  |  |
 | R2-08 | POC docs + demo | specs/R2-08_poc_docs.md | To do |  |  |
 | R2-09 | MVP docs | specs/R2-09_mvp_docs.md | To do |  |  |
