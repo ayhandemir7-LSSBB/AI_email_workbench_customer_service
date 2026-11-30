@@ -1,5 +1,15 @@
 # Spreekorb: AI for email customer service (Ironhack capstone, Round 1)
 
+## Start here
+
+Read in this order:
+
+1. Dashboard: [Tableau Public](https://public.tableau.com/app/profile/ayhan.demir/viz/SpreekorbemailCSAIdraftshuman-approved/Dashboard1#2) and [dashboard_documentation.md](dashboard/dashboard_documentation.md): the problem, the AI use case and the trust evidence on one page.
+2. n8n POC: [workflow_documentation.md](n8n/workflow_documentation.md): how an email becomes an AI draft that a person approves.
+3. LangSmith: [monitoring_note.md](langsmith/monitoring_note.md): held-out test results, time and cost per draft, and the limits.
+4. Cost and timeline: [cost_estimation/](cost_estimation/): business case, payback and when AI would not pay off.
+5. Decision: [round1_decision.md](feedback/round1_decision.md): what we keep and what changes for Round 2.
+
 Independent case study. Spreekorb is an invented Berlin e-commerce company (about 500 employees, no AI yet). All data is public or synthetic and is labelled as such.
 
 ## Overview

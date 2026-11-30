@@ -1,7 +1,7 @@
 # Data
 
 ## Sources
-- Shopzilla customer service contacts (Kaggle, eCommerce Customer Service Satisfaction): https://www.kaggle.com/datasets/ddosad/ecommerce-customer-service-satisfaction . Licence: to confirm (Kaggle page did not render).
+- Shopzilla customer service contacts (Kaggle, eCommerce Customer Service Satisfaction): https://www.kaggle.com/datasets/ddosad/ecommerce-customer-service-satisfaction . Licence not checked, the Kaggle page did not render (Ayhan's decision, 26 Nov 2026); used for an education project only.
 - Tobi-Bueck customer support tickets (Hugging Face): https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets . Licence: CC BY-NC 4.0 (per Hugging Face licence tag, checked 2026-11-26).
 
 ## Raw files are not committed
@@ -22,7 +22,7 @@
 - Added `team` = Team NN from the Supervisor, pseudonymised. The numbering is random on every run of the notebook, so labels differ between runs and the mapping is not saved.
 - Added `group_ok` = True when the team-month has at least 5 distinct agents (checked before agent names were dropped).
 - Dropped `Agent_name`, `Supervisor`, `Manager`, `connected_handling_time`, `Order_id`, `Unique id`, `Customer_City`, `Agent Shift`, `Tenure Bucket`. The last four are a row-level re-identification risk. They can be added later only as aggregates with at least 5 per group.
-- Customer Remarks is kept for the root cause report (UC2). Emails, phone numbers and urls are replaced by [EMAIL], [PHONE], [URL]. Agent, supervisor and manager name parts are replaced by [NAME]. Other personal details in free text are possible (to confirm).
+- Customer Remarks is kept for the root cause report (UC2). Emails, phone numbers and urls are replaced by [EMAIL], [PHONE], [URL]. Agent, supervisor and manager name parts are replaced by [NAME]. Other personal details in free text (for example customer names) are possible, so review before any OpenAI call (see Pseudonymisation below).
 - Timestamps parsed day-first (dd/mm/yyyy hh:mm); Survey_response_Date parsed as dd-Mon-yy.
 
 ## Column changes (Tobi-Bueck)
@@ -60,8 +60,8 @@ Pseudonymised, not anonymous: timestamps and free text could still allow re-iden
 
 `langsmith/heldout_priority_labels.csv` (50 rows, made by notebook R1-02 from tobi_test_50.csv) is the labelling sheet. `priority_human`, `queue_human` and `note` start blank. The notebook keeps an existing sheet only if it has the same ticket ids and labels already filled; otherwise the old sheet is copied to the backup folder and a new blank one is written.
 
-## Open items
-- Shopzilla licence: to confirm.
+## Closed items
+- Shopzilla licence: not checked (Ayhan's decision, 26 Nov 2026); used for an education project only.
 
 ## Compliance (before real use)
 - Team SLA and CSAT views need works council (Betriebsrat) agreement (BetrVG par. 87(1) no. 6) and a data protection impact assessment (DPIA).

@@ -70,7 +70,7 @@ Monthly = 0.000347 x 3,017 emails = 1.05 EUR/month (computed).
 - USD prices converted at 0.9123 (tradingview.com USDEUR, 27 Nov 2026). Seat counts are estimates.
 - n8n: 3,017 executions/month (assumption: one email = one execution) vs 10,000 included: OK, below the limit. Price taken as 60 EUR monthly billing; about 50 EUR if billed annually. Check before buying. Self-hosted n8n is a rollout option (not costed).
 - Airtable is used: the review queue is an Airtable base (n8n/airtable_setup.md), so it is costed here.
-- Tableau Public is free but public data only. Real Spreekorb data cannot go on Tableau Public; a Tableau Cloud licence would be needed, price: source to add.
+- Tableau Public is free but public data only. Real Spreekorb data cannot go on Tableau Public; a Tableau Cloud licence would be needed. Its price is not in this estimate (not costed in Round 1; it is part of the rollout scope in timeline_estimate.md).
 
 ## 4. Value
 
