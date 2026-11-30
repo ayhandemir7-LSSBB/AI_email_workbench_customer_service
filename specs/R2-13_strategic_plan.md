@@ -8,6 +8,7 @@
 - Change management
 - Works council
 - Next sprints incl. prompt v6 (priority examples per level), learning loop review cadence
+- DPIA full review with the DPO and works council, ratings and sign-off, before real data (D8; starts from compliance/dpia_draft.md)
 
 **Checks:** reviewer
 
