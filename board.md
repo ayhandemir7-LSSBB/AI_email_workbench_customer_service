@@ -33,7 +33,7 @@ Status: To do > In progress > Review > Approved > Done. Only Ayhan sets Approved
 | R2-08 | POC docs + demo | specs/R2-08_poc_docs.md | To do |  |  |
 | R2-09 | MVP docs | specs/R2-09_mvp_docs.md | To do |  |  |
 | R2-10 | ROI + risk | specs/R2-10_roi_risk.md | To do |  |  |
-| R2-11 | EU AI Act | specs/R2-11_eu_ai_act.md | To do |  |  |
+| R2-11 | EU AI Act | specs/R2-11_eu_ai_act.md | Review | notebooks/R2-11_eu_ai_act.ipynb + notebooks/R2-11b_eu_ai_act_fixes.ipynb | Builder done 30 Nov (not run): writes compliance/eu_ai_act_compliance.md (about 3 pages): legal basis table (4 facts, each with its source URL), roles (Spreekorb provider + deployer, OpenAI GPAI model provider), classification per use case with red lines (UC2/UC3 per-agent use = toward Annex III point 4 + works council), Art. 50, Art. 4 (links R2-14), human oversight with the H6/H7 limit, logging, gaps table. Open points: Art. 50(2) marking legal check; app login as a separate card (D7 named R2-11). compliance-checker not run yet. Ayhan to run. Fix round 30 Nov (notebooks/R2-11b_eu_ai_act_fixes.ipynb): compliance-checker OK with fixes, 6 findings fixed (min group 5 decided emails vs 5 agents, logged fields beyond works agreement s.5, roles and Art. 5/Annex III marked as our reading for counsel, critical cases reworded, 6 new gap rows). Length about 5 to 6 A4 pages, 3-page target dropped (Ayhan, 30 Nov). Do not re-run R2-11 alone; run R2-11b after it. Ayhan to run. |
 | R2-12 | GDPR | specs/R2-12_gdpr.md | To do |  |  |
 | R2-13 | Strategic plan + GTM | specs/R2-13_strategic_plan.md | To do |  |  |
 | R2-14 | Team guide | specs/R2-14_team_guide.md | To do |  |  |
