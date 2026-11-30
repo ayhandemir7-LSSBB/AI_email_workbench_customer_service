@@ -414,3 +414,12 @@ impo |
 | 2026-11-30 11:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls -la app poc ev |
 | 2026-11-30 11:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && find . -name .git |
 | 2026-11-30 11:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && tail -12 _backup/ |
+| 2026-11-30 11:36 | Write | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |
+| 2026-11-30 11:36 | Bash | echo "- [Round 2 status](round2-status.md) — R2-00 setup passed 30 Nov; R2-01..15 To do; open points for R2-04" >> "/Use |
+| 2026-11-30 11:37 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git status --shor |
+| 2026-11-30 11:37 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && B=_backup/$(date  |
+| 2026-11-30 11:37 | Edit | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/n8n/round2/workbench_setu |
+| 2026-11-30 11:37 | Edit | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/n8n/round2/workbench_setu |
+| 2026-11-30 11:37 | Edit | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/n8n/round2/workbench_setu |
+| 2026-11-30 11:37 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n "howto_up |
+| 2026-11-30 11:37 | Edit | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |

@@ -2,8 +2,7 @@
 
 | Workflow | File | Trigger |
 |---|---|---|
-| Spreekorb Email Workbench (UC1) | `spreekorb_email_workbench.json` | Fix My Process style: intakes `/queue` (tab 1) and `/paste` (tab 2) feed one main line (email > draft > guide > one response); then `/rewrite` (Edit) and `/save` (Approve, Save after edit, Reject) |
-| Spreekorb How-to Upload (admin, once) | `spreekorb_howto_upload.json` | Form: upload the 4 how-to PDFs |
+| Spreekorb Email Workbench (UC1) | `spreekorb_email_workbench.json` | One workflow, two parts. Main flow, Fix My Process style: intakes `/queue` (tab 1), `/paste` (tab 2) and the **n8n Form (test)** feed one main line (email > draft > guide > one response); then `/rewrite` (Edit) and `/save` (Approve, Save after edit, Reject). Admin part: form **Upload How-to PDFs** (run once, 26 chunks to Pinecone), not part of the main line |
 | Spreekorb Error Handler | `spreekorb_error_handler.json` | Error Trigger, logs to Airtable Errors |
 | Spreekorb Business Review (UC2) | follows | |
 
@@ -35,11 +34,11 @@ Create a table **Errors**: execution_id, workflow, node, reference_code, executi
 
 ## 4. Import
 1. `spreekorb_error_handler.json`: select the Airtable credential, save.
-2. `spreekorb_howto_upload.json` and `spreekorb_email_workbench.json`: in the 4 Workbench webhooks (App Queue Intake, App Paste Intake, App Rewrite, App Save) select **Spreekorb webhook secret**.
-3. In both: Workflow settings > Error workflow: **Spreekorb Error Handler**. Save and publish.
+2. `spreekorb_email_workbench.json` (main flow and Upload How-to PDFs form in one file): in the 4 webhooks (App Queue Intake, App Paste Intake, App Rewrite, App Save) select **Spreekorb webhook secret**.
+3. In the Workbench: Workflow settings > Error workflow: **Spreekorb Error Handler**. Save and publish.
 
 ## 5. Load the how-to PDFs (once)
-Open the production URL of **Upload How-to PDFs**, select the 4 PDFs (05 to 08), submit. Expect "How-to PDFs loaded into Pinecone" and 26 records in namespace `howto`.
+In the Workbench workflow, open the production URL of the form **Upload How-to PDFs**, select the 4 PDFs (05 to 08), submit. Expect "How-to PDFs loaded into Pinecone" and 26 records in namespace `howto`.
 If the very first upload fails with "namespace not found", switch off Clear Namespace in Store in Pinecone for that run, then switch it on again.
 
 ## 6. Test
