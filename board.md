@@ -24,7 +24,7 @@ Status: To do > In progress > Review > Approved > Done. Only Ayhan sets Approved
 |---|---|---|---|---|---|
 | R2-00 | Round 2 setup | specs/R2-00_setup.md | Approved | notebooks/R2-00_round2_setup.ipynb | Builder done 30 Nov (not run): 5 folders with .gitkeep, knowledgebase/howto_index.csv (26 procedures, 14 seed topics, all ops links), AGENTS.md Round 2 lines + ops-link rule, decision log 3 rows, .env.example 2 names, specs R2-00 to R2-15. Ayhan to run. Run by Ayhan 30 Nov: all checks PASS. Approved by Ayhan 30 Nov 2026. Follow-up 30 Nov: R2-01/R2-10/R2-13 outputs moved to strategy/ (Ayhan). |
 | R2-01 | Use case definition | specs/R2-01_use_case.md | To do |  |  |
-| R2-02 | Airtable + Notion | specs/R2-02_airtable_notion.md | To do |  |  |
+| R2-02 | Airtable + Notion | specs/R2-02_airtable_notion.md | Approved | notebooks/R2-02_airtable_notion.ipynb | Builder done 30 Nov (not run): n8n/round2/queue_seed.csv (60 rows, 7 columns, 22/15/13/10, status New, source queue, no AI fields), notion_setup.md (database "Spreekorb department reviews", 14 columns, business leads only), workflow_documentation.md section Airtable (31 Review queue fields + 9 Errors fields as built 30 Nov, status flow). Ayhan to run, then import the seed in Airtable and create the Notion database. Run by Ayhan 30 Nov: all checks PASS. Approved by Ayhan 30 Nov 2026. |
 | R2-03 | How-to upload | specs/R2-03_howto_upload.md | To do |  |  |
 | R2-04 | Email Workbench | specs/R2-04_email_workbench.md | To do |  |  |
 | R2-05 | UC2 Business review | specs/R2-05_business_review.md | To do |  |  |
