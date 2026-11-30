@@ -3,6 +3,7 @@
 # n8n does the triage, the AI draft, the how-to guide, saving to Airtable and the Notion report.
 # Look and feel: app/ui_style.py. Loading display: app/loading.py. Logo: app/assets/logo.svg.
 import base64
+import hmac  # safe password compare (Business review tab)
 import html
 import os
 import sys
@@ -89,6 +90,16 @@ def call_save(record_id, decision, final_reply, reviewer_note, guide_useful, gui
 def call_review(scope):
     # Tab 3: department review one-pager, published to Notion by n8n
     return post_webhook("review", {"scope": scope})
+
+
+def review_password_ok(password):
+    # Business review tab: one shared password for business leads (demo level, SSO before real use).
+    # The password lives in the environment variable REVIEW_PASSWORD, never in the code or in git.
+    expected = os.getenv("REVIEW_PASSWORD", "")
+    if not expected:  # not set: nobody gets in (fail closed)
+        return False
+    # compare_digest takes the same time for every guess, so the timing gives nothing away
+    return hmac.compare_digest(str(password or "").encode("utf-8"), expected.encode("utf-8"))
 
 
 # =====================================================================
@@ -328,14 +339,34 @@ def build_app():
         with gr.Tab("Business review", elem_classes="business-tab"):
             gr.Markdown("**For business leads only.** Department level numbers, no agent names. "
                         "The report is published to Notion.")
-            r_scope = gr.Dropdown(SCOPES, value="All", label="Scope")
-            r_create = gr.Button("Create report", variant="primary")
-            r_loading = gr.HTML()
-            r_status = gr.HTML()
-            r_report = gr.Markdown()
-            r_notion = gr.Button("Open in Notion", link_target="_blank", visible=False)
+            # Lock: password box + Unlock. The report part below stays hidden until the password is right.
+            with gr.Group(visible=True) as r_lock:
+                r_password = gr.Textbox(label="Password", type="password")
+                r_unlock = gr.Button("Unlock", variant="primary")
+                r_lock_msg = gr.HTML()
+            with gr.Group(visible=False) as r_content:
+                r_scope = gr.Dropdown(SCOPES, value="All", label="Scope")
+                r_create = gr.Button("Create report", variant="primary")
+                r_loading = gr.HTML()
+                r_status = gr.HTML()
+                r_report = gr.Markdown()
+                r_notion = gr.Button("Open in Notion", link_target="_blank", visible=False)
 
-            def create_report(scope):
+            def unlock(password):
+                # right password: hide the lock, show the report part. Wrong: show a message.
+                if review_password_ok(password):
+                    return {r_lock: gr.update(visible=False), r_content: gr.update(visible=True), r_lock_msg: ""}
+                return {r_lock_msg: msg("Wrong password.", "error")}
+
+            r_unlock.click(unlock, r_password, [r_lock, r_content, r_lock_msg])
+            r_password.submit(unlock, r_password, [r_lock, r_content, r_lock_msg])  # Enter in the box
+
+            def create_report(scope, password):
+                # check the password again on the server: a hidden button alone is no protection
+                if not review_password_ok(password):
+                    yield {r_status: msg("Wrong password.", "error"), r_report: "",
+                           r_notion: gr.update(visible=False)}
+                    return
                 yield {r_create: gr.update(interactive=False), r_status: "", r_report: "",
                        r_notion: gr.update(visible=False)}
                 answer = error_answer()
@@ -354,7 +385,8 @@ def build_app():
                        r_report: answer.get("report_markdown", ""),
                        r_notion: gr.update(link=url, visible=bool(url))}
 
-            r_create.click(create_report, r_scope, [r_create, r_loading, r_status, r_report, r_notion])
+            r_create.click(create_report, [r_scope, r_password],
+                           [r_create, r_loading, r_status, r_report, r_notion])
     return demo
 
 

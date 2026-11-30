@@ -34,7 +34,7 @@ Live: https://spreekorb-cs-workbench.onrender.com/ (synthetic data only). Deploy
 | Runtime | Python 3.12.8, pinned with the environment variable `PYTHON_VERSION=3.12.8` (Render's default for new services is 3.14.10; pinned to match the local stack) |
 | Build command | `pip install "gradio>=6,<7" requests python-dotenv` |
 | Start command | `python app/app.py` |
-| Environment variables | `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET`, `PYTHON_VERSION` (set in the Render dashboard only; no values in git) |
+| Environment variables | `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET`, `REVIEW_PASSWORD`, `PYTHON_VERSION` (set in the Render dashboard only; no values in git) |
 | Port | Render sets `PORT`; the app listens on `0.0.0.0:$PORT` (default 7860 locally) |
 
 Why the build does not use `requirements.txt`: that file also holds the notebook packages. The build installs only the three packages the app needs (app-only build).
@@ -43,6 +43,7 @@ Smoke test on Render, 30 Nov 2026 (Ayhan): PASS. Email queue, Write or paste and
 
 Notes:
 - Free plan: the service sleeps when idle, so the first request after a pause is slow. Open the URL about 2 minutes before a demo.
-- The app has no login yet: anyone with the URL can open all three tabs, including Business review. The URL is public (README.md); this is an accepted risk until the login in R2-11 (decision D7). Synthetic data only: never enter real customer emails or personal data.
+- The app has no login yet: anyone with the URL can open Email queue and Write or paste; Business review needs a password (next line). The URL is public (README.md); this is an accepted risk until the login in R2-11 (decision D7). Synthetic data only: never enter real customer emails or personal data.
+- Business review password: one shared password for business leads (`REVIEW_PASSWORD`, checked again on the server before the report is created; not set = the tab stays locked). Demo level only: SSO before real use.
 - Before real data: login (R2-11), a data processing agreement (DPA) with every service in the chain (Render, n8n, OpenAI, Airtable, Notion, Pinecone, Cohere), a data protection impact assessment (DPIA), a works council (Betriebsrat) agreement, the minimum group of 5 in the n8n flow (D6) and an EU hosting region on Render (the region is not documented yet; check it). See also README.md, section Data and privacy.
 - Every call waits at most 90 s; on an error or timeout the app shows "Something went wrong, please try again".
