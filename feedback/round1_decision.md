@@ -29,6 +29,7 @@ POC improvements:
 - Timing test with 2 to 3 classmates as agents, with and without the AI draft, minutes per email.
 - Hard-email stress set: angry customer, two requests in one email, mixed German and English, "see attachment".
 - Read the misrouted Product Support emails. Priority is documented as a finding.
+- Priority prompt v6 (example emails per priority level) moves to the GTM next sprint. Prompt v5 stays frozen.
 
 MVP scope (one capability): the UC1 agent workbench, one email at a time: AI draft + how-to guide, then approve, edit by prompt or reject. The UC2 one-pager is a report next to the MVP, and UC3 is a pitch.
 
@@ -42,9 +43,9 @@ Compliance and ROI priorities:
 |---|---|---|
 | Open notes left in the research and data files | Closed with a fact already in the repo, or written as a decision; every change is listed in the R1-09 notebook | R1-09, now |
 | Repo is large, the core is hard to find | README "Start here": 5 links in reading order | R1-09, now |
-| Dashboard: M4 differs, M7 missing, number format, pie source, team labels, old screenshot | Ayhan in Tableau: M4 made consistent, M7 added, number format fixed, pie source filled, team labels fixed, new screenshot | Round 1 fix (Ayhan) |
+| Dashboard: M4 differs, M7 missing, number format, pie source, team labels, old screenshot | M4 retired (dropped Tobi data) and replaced by the measured trust tile; M7 on the dashboard; format, pie source, team labels and screenshot fixed (done 30 Nov) | Round 1 fix (Ayhan) |
 | Timing test done by one person, who built the system | 2 to 3 classmates time emails with and without the AI draft | Round 2 |
-| Priority unclear (human and intended labels agree on 14 of 20) | Documented as a finding; prompt v6 with example emails per priority level only if time allows | Round 2 |
+| Priority unclear (human and intended labels agree on 14 of 20) | Documented as a finding; prompt v6 with example emails per priority level moves to the GTM next sprint; v5 stays frozen | GTM next sprint |
 | Product Support queue match 0.4 (n=5) | Read the misrouted emails and check the overlap with Customer Service | Round 2 |
 | Human edits as a learning loop | "What agents changed" section in the UC2 one-pager | Round 2 |
 | Clean test set, one topic per email | Hard-email stress set (angry, two requests, mixed language, attachment) | Round 2 |

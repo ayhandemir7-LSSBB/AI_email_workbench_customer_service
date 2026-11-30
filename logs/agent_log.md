@@ -377,3 +377,18 @@ i |
 | 2026-11-30 10:30 | Edit | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |
 | 2026-11-30 10:45 | Notebook | R1-08_09_feedback.ipynb: round1_decision.md written, 10 open notes closed, README Start here added, board R1-08 + R1-09 set to Review |
 | 2026-11-30 10:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git status --shor |
+| 2026-11-30 11:00 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls specs notebook |
+| 2026-11-30 11:00 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n -iE "85/9 |
+| 2026-11-30 11:01 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && unzip -l dashboar |
+| 2026-11-30 11:01 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -rn --includ |
+| 2026-11-30 11:01 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -rnE "0 of 5 |
+| 2026-11-30 11:04 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/c |
+| 2026-11-30 11:04 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/c |
+| 2026-11-30 11:05 | Bash | S="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 11:05 | Bash | S="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 11:05 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/c |
+| 2026-11-30 11:05 | Bash | S="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 11:05 | Bash | S="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 11:05 | Bash | grep -n $'—' notebooks/R1-10_dashboard_docs.ipynb / cut -c1-120; python3 -c "print('—' in open('notebooks/R1-10_dashboar |
+| 2026-11-30 11:05 | Bash | S="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-11-30 11:10 | Notebook | R1-10_dashboard_docs.ipynb: dashboard_documentation.md M4 retired + M7 6 values, round1_decision.md M4 row + v6 to GTM next sprint, board R1-10 set to Review |
