@@ -8,9 +8,12 @@ This file supersedes the value case in cost_estimation/cost_analysis.md (Round 1
 
 | Scenario | Minutes saved per email | Adoption | ROI 12 months | ROI 36 months | Break-even |
 | --- | --- | --- | --- | --- | --- |
-| Conservative | 2.3 | 40% | -79.5% | -39.8% | not within 36 months (month 87, extrapolated) |
-| Expected | 5.0 | 56% | -23.6% | 92.2% | month 16 |
-| High | 8.1 | 80% | 100.6% | 357.4% | month 7 |
+| Conservative | 2.3 | 56% | -67.1% | -3.0% | not within 36 months (month 38, extrapolated) |
+| Expected | 5.0 | 80% | 24.1% | 212.9% | month 10 |
+| High | 8.1 | 90% | 157.6% | 489.0% | month 6 |
+| Before the corrections (expected, first version) | 5.0 | 56% | -23.6% | 92.2% | month 16 |
+
+**Two modelling corrections (follow-up, 1 Dec 2026):** (1) an hour saved is now valued at the cost per productive hour (22.89 EUR/h: paid hours minus holiday, public holidays and sick days) instead of the cost per paid hour (19.88 EUR/h); training uses the same rate. (2) Adoption is now the share of emails handled in the workbench after rollout and training (80% expected, estimate), not the willingness before training (56% in the synthetic pulse), which becomes the conservative floor. Prices, costs, minutes saved, ramp-ups and the ROI formula are unchanged.
 
 ROI = (Net Benefit / Total Cost) x 100. Net Benefit = cumulative value minus cumulative total cost; Total Cost = upfront + ongoing costs over the period. Successor models (GPT-5.4 mini with EU processing, cohere-rerank-4-fast) are costed from the start of the pilot in all three scenarios.
 
@@ -23,9 +26,9 @@ Day rate = 95 EUR/h x 8 h = 760 EUR/day (estimate, cost_estimation/cost_analysis
 | Pilot build | 15 days x 760 EUR | 11,400 | estimate | cost_estimation/cost_analysis.md; cost_estimation/timeline_estimate.md |
 | Rollout build | 10 days x 760 EUR | 7,600 | estimate | cost_estimation/cost_analysis.md; cost_estimation/timeline_estimate.md |
 | Compliance work (DPO / legal) | full DPIA review 16 h + DPAs 7 processors x 2 h + works agreement 16 h = 46 h x 95 EUR | 4,370 | estimate | decision D8; compliance/gdpr_documentation.md; app/mvp_documentation.md; knowledgebase/source/04_works_agreement_ai.md |
-| Agent training | 80 agents x (0.25 h walkthrough + 1.0 h practice) x 19.88 EUR/h | 1,988 | estimate | agent count = respondents of the synthetic team pulse (data/processed/synthetic_team_pulse.csv; the real count is not available); walkthrough: knowledgebase/source/09_how_to_review_an_ai_draft.md; agent cost: cost_estimation/cost_analysis.md |
+| Agent training | 80 agents x (0.25 h walkthrough + 1.0 h practice) x 22.89 EUR/h | 2,289 | estimate | agent count = respondents of the synthetic team pulse (data/processed/synthetic_team_pulse.csv; the real count is not available); walkthrough: knowledgebase/source/09_how_to_review_an_ai_draft.md; agent cost per productive hour (Quantified business value) |
 | First model migration (before the pilot) | 3 days x 760 EUR | 2,280 | estimate | own estimate; rerank-v3.5 is deprecated (https://docs.pinecone.io/models/cohere-rerank-3.5.md); covers the move to rerank-4-fast and GPT-5.4 mini: held-out eval (LangSmith), stress set, threshold re-tune, prompt check |
-| **Total upfront (in ROI)** | | **27,638** | computed | sum of the rows above |
+| **Total upfront (in ROI)** | | **27,939** | computed | sum of the rows above |
 
 ### Sunk, not in ROI
 
@@ -117,21 +120,41 @@ One more LLM change inside the 36 months, in month 19 (estimate): 2 days x 760 E
 - The AI part takes about 40 s. Most of the saving comes from the how-to guide (knowing what to do and which tool step comes next), not only from typing less.
 - Trained agents may be faster by hand than lay testers, so the saving for agents is not known yet; the pilot re-measures it per email with agents (cost_estimation/timeline_estimate.md, pilot exit criteria).
 
+### Cost of an hour saved (per productive hour)
+
+An hour saved is worth what an agent costs per hour actually worked, not per paid hour: holidays, public holidays and sick days are paid but not worked.
+
+| Step | Value | Label | Source |
+| --- | --- | --- | --- |
+| Paid hours per year | 52.2 weeks x 40 h = 2,088.0 h | estimate | Assumptions table |
+| Minus days not worked | (28 holiday + 10 public holidays + 14.6 sick days) x 8 h = 420.8 h | estimate; sick days measured | holiday: typical German employer (statutory minimum 20 days); public holidays: Berlin calendar; sick days: Destatis 2025 |
+| **Productive hours per year** | **1,667.2 h** (138.9 h per month) | computed | from the two rows above |
+| Employer cost per year | 2,650 EUR x 1.2 x 12 = 38,160 EUR | estimate | cost_estimation/cost_analysis.md; overhead 1.2 kept (employer social security share about 21% of gross pay in 2026, https://taxfix.de/ratgeber/buchhaltung/lohnnebenkosten/) |
+| **Agent cost per productive hour** | **22.89 EUR/h** | computed | employer cost / productive hours |
+| Round 1 basis: cost per paid hour (comparison only) | 19.88 EUR/h (2,650 x 1.2 / 160 h) | estimate | cost_estimation/cost_analysis.md |
+
 ### Value per month
 
-Value per month = minutes saved / 60 x 3,017 emails (computed, Shopzilla proxy) x adoption share x agent cost 19.88 EUR/h (2,650 EUR x 1.2 / 160 h, estimate, cost_estimation/cost_analysis.md).
+Value per month = minutes saved / 60 x 3,017 emails (computed, Shopzilla proxy) x adoption share x agent cost per productive hour 22.89 EUR/h (computed).
 
 | Scenario | Minutes saved (label) | Adoption (label) | Hours freed per month | Value EUR/month after ramp-up | Label |
 | --- | --- | --- | --- | --- | --- |
-| Conservative | 2.3 (computed) | 40% (estimate) | 47.1 | 935 | estimate |
-| Expected | 5.0 (measured) | 56% (synthetic) | 142.2 | 2,827 | estimate |
-| High | 8.1 (computed) | 80% (estimate) | 325.1 | 6,461 | estimate |
+| Conservative | 2.3 (computed) | 56% (synthetic) | 66.2 | 1,515 | estimate |
+| Expected | 5.0 (measured) | 80% (estimate) | 202.3 | 4,630 | estimate |
+| High | 8.1 (computed) | 90% (estimate) | 365.7 | 8,371 | estimate |
 
 ### What the freed time buys
 
 - Time saved is **capacity, not headcount**: agents work the backlog, answer more emails within the first-response target (24 h for 90% of emails, target proposed, research/sector_research.md) and spend more time on hard cases (CSAT target 85%, proposed).
 - No SLA or CSAT gain is claimed in numbers. Both are tracked at team level (minimum group of 5) in the pilot.
 - The value line prices the freed hours at agent cost. It turns into money only if the capacity is used (Risk register, R7).
+
+### What is not counted
+
+- Faster onboarding of new agents: the lay testers had their largest savings on the multi-step cases, where the guide shows what to do next.
+- Fewer wrong promises reaching customers: drafts and guide flags let agents catch errors before sending; avoided complaints and refunds are not priced.
+- SLA and CSAT effects: faster first responses and better replies are expected but not claimed in numbers until the pilot measures them.
+- Reuse of the review data: edits, rejects and guide feedback feed the department review for business leads and the next prompt version.
 
 ## ROI (12 and 36 months)
 
@@ -141,26 +164,28 @@ ROI = (Net Benefit / Total Cost) x 100. Net Benefit = cumulative value minus cum
 
 | Scenario | Minutes saved per email | Adoption share | Ramp-up (value factor in the first months) | Label and source |
 | --- | --- | --- | --- | --- |
-| Conservative | 2.3 | 40% | 3 months 0, then 3 months 50%, then 100% | minutes: computed; adoption: estimate; ramp: estimate (see Assumptions table) |
-| Expected | 5.0 | 56% | 2 months one team of 8 (12.5%, estimate: assumes equal team sizes; the pulse has 10 per team), then 2 months 50%, then 100% | minutes: measured; adoption: synthetic; ramp: estimate (see Assumptions table) |
-| High | 8.1 | 80% | 1 month one team of 8 (12.5%, estimate: assumes equal team sizes; the pulse has 10 per team), then 1 month 50%, then 100% | minutes: computed; adoption: estimate; ramp: estimate (see Assumptions table) |
+| Conservative | 2.3 | 56% | 3 months 0, then 3 months 50%, then 100% | minutes: computed; adoption: synthetic; ramp: estimate (see Assumptions table) |
+| Expected | 5.0 | 80% | 2 months one team of 8 (12.5%, estimate: assumes equal team sizes; the pulse has 10 per team), then 2 months 50%, then 100% | minutes: measured; adoption: estimate; ramp: estimate (see Assumptions table) |
+| High | 8.1 | 90% | 1 month one team of 8 (12.5%, estimate: assumes equal team sizes; the pulse has 10 per team), then 1 month 50%, then 100% | minutes: computed; adoption: estimate; ramp: estimate (see Assumptions table) |
+
+Why these adoption shares: the synthetic pulse (56% "would use") measures staff willingness before any training. The model needs something else: the share of emails handled in the workbench after rollout and training, when the workbench is the standard way to open an email and every agent has been trained (works agreement section 6). That share should be well above the willingness before training, so 56% is the conservative floor, 80% the expected case and 90% the high case (estimates). Agents may still ignore any draft (works agreement section 3), so no case assumes 100%. The pilot measures the real share at team level (minimum group of 5).
 
 ### Results
 
 | Scenario | Months | Cumulative value EUR | Total cost EUR | Net benefit EUR | ROI |
 | --- | --- | --- | --- | --- | --- |
-| Conservative | 12 | 7,014 | 34,220 | -27,205 | -79.5% |
-| Conservative | 36 | 29,461 | 48,904 | -19,444 | -39.8% |
-| Expected | 12 | 26,150 | 34,220 | -8,070 | -23.6% |
-| Expected | 36 | 93,998 | 48,904 | 45,093 | 92.2% |
-| High | 12 | 68,648 | 34,220 | 34,428 | 100.6% |
-| High | 36 | 223,712 | 48,904 | 174,808 | 357.4% |
+| Conservative | 12 | 11,360 | 34,521 | -23,161 | -67.1% |
+| Conservative | 36 | 47,711 | 49,206 | -1,495 | -3.0% |
+| Expected | 12 | 42,830 | 34,521 | 8,309 | 24.1% |
+| Expected | 36 | 153,957 | 49,206 | 104,751 | 212.9% |
+| High | 12 | 88,940 | 34,521 | 54,418 | 157.6% |
+| High | 36 | 289,838 | 49,206 | 240,632 | 489.0% |
 
 | Scenario | Payback (break-even month) | Label |
 | --- | --- | --- |
-| Conservative | not within 36 months (month 87, extrapolated) | computed |
-| Expected | month 16 | computed |
-| High | month 7 | computed |
+| Conservative | not within 36 months (month 38, extrapolated) | computed |
+| Expected | month 10 | computed |
+| High | month 6 | computed |
 
 All values are computed from the inputs in the Assumptions table; the results carry the weakest label of their inputs (estimate).
 
@@ -170,22 +195,32 @@ AI usage cost per month x 10 (20.80 to 208.04 EUR), for example a price rise or 
 
 | Scenario | ROI 12 base | ROI 12 with AI cost x 10 | ROI 36 base | ROI 36 with AI cost x 10 | Break-even base | Break-even with AI cost x 10 | ROI 36 on gpt-4o-mini (comparison) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Conservative | -79.5% | -80.8% | -39.8% | -47.1% | not within 36 months (month 87, extrapolated) | not within 120 months | -39.2% |
-| Expected | -23.6% | -28.3% | 92.2% | 68.9% | month 16 | month 17 | 94.0% |
-| High | 100.6% | 88.2% | 357.4% | 302.0% | month 7 | month 7 | 361.8% |
+| Conservative | -67.1% | -69.1% | -3.0% | -14.7% | not within 36 months (month 38, extrapolated) | not within 36 months (month 47, extrapolated) | -2.1% |
+| Expected | 24.1% | 16.5% | 212.9% | 175.2% | month 10 | month 11 | 215.8% |
+| High | 157.6% | 141.9% | 489.0% | 418.1% | month 6 | month 6 | 494.6% |
 
-Reading (expected case): break-even moves by 1 month and ROI 36 by 23.3 points. Break-even hardly changes. ROI 36 drops, because at x 10 the AI usage costs 208.04 EUR/month, about 28% of the running cost (208.04 / (548.53 + 187.23) = 735.76 EUR/month). The model price matters, so set the OpenAI spending limit.
+Reading (expected case): break-even moves by 1 month and ROI 36 by 37.7 points. Break-even hardly changes. ROI 36 drops, because at x 10 the AI usage costs 208.04 EUR/month, about 28% of the running cost (208.04 / (548.53 + 187.23) = 735.76 EUR/month). The model price matters, so set the OpenAI spending limit.
+
+### Sensitivity: break-even volume
+
+The volume (3,017 emails per month) is a Shopzilla proxy, not Spreekorb data. Emails per month needed to break even in the expected case (same minutes, adoption and ramp-up; AI usage and the n8n plan scale with volume):
+
+| Horizon | Emails per month needed | Share of the proxy volume | Label |
+| --- | --- | --- | --- |
+| 12 months | 2,429 | 81% | computed |
+| 36 months | 929 | 31% | computed |
 
 ### Round 1 vs Round 2
 
 | Item | Round 1 case (cost_analysis.md) | Round 2 expected case (this file) |
 | --- | --- | --- |
 | Minutes saved per email | 10 (estimate: manual 15 min estimate minus 5 min self-reported) | 5.0 (measured, self-timed, R2-07) |
-| Adoption share | 100% (implicit) | 56% (synthetic pulse) |
-| Value per month after ramp-up, EUR | 9,994 | 2,827 |
+| Adoption share | 100% (implicit) | 80% (estimate: share of emails in the workbench after rollout) |
+| Value of an hour saved | 19.88 EUR per paid hour | 22.89 EUR per productive hour |
+| Value per month after ramp-up, EUR | 9,994 | 4,630 |
 | Running cost per month, EUR | 187 (AI + 3 tools) | 549 (AI on successor models + 6 tools + maintenance) |
-| Upfront in payback, EUR | 19,000 (build only) | 27,638 (build, compliance, training, first migration) |
-| Payback | 1.9 months (build / net per month, no ramp-up) | month 16 (cumulative, with ramp-up) |
+| Upfront in payback, EUR | 19,000 (build only) | 27,939 (build, compliance, training, first migration) |
+| Payback | 1.9 months (build / net per month, no ramp-up) | month 10 (cumulative, with ramp-up) |
 
 Why it changed: the measured saving (5.0 min) is about half the Round 1 estimate; only part of the emails go through the tool (adoption); the value starts after a pilot ramp-up; and Round 2 adds the costs Round 1 left out (compliance work, training, Pinecone, Cohere, Notion, Render, maintenance, model migrations). The Round 1 manual baseline (15 min) was an estimate; the R2-07 testers took 8.8 min by hand.
 
@@ -204,8 +239,13 @@ Every input of the model. Values come from the assumptions dict in the notebook 
 | days_mvp | 10 | days | estimate | own estimate, no source (Round 2 MVP build, sunk, not in ROI) |
 | volume | 3017 | emails/month | computed | research/sector_research.md, cost_estimation/cost_analysis.md (Shopzilla busiest month, real-data proxy, not Spreekorb; https://www.kaggle.com/datasets/ddosad/ecommerce-customer-service-satisfaction) |
 | salary | 2650 | EUR/month gross | estimate | cost_estimation/cost_analysis.md (BA Entgeltatlas, gehalt.de) |
-| overhead | 1.2 | factor | estimate | cost_estimation/cost_analysis.md (own estimate) |
-| hours_month | 160 | h/month | estimate | cost_estimation/cost_analysis.md (own estimate) |
+| overhead | 1.2 | factor | estimate | cost_estimation/cost_analysis.md (own estimate); employer social security share about 21% of gross pay in 2026, https://taxfix.de/ratgeber/buchhaltung/lohnnebenkosten/ |
+| hours_month | 160 | h/month | estimate | cost_estimation/cost_analysis.md (paid hours; Round 1 basis, used only for the Round 1 comparison) |
+| weeks_year | 52.2 | weeks/year | estimate | calendar average (365 / 7) |
+| hours_week | 40 | h/week | estimate | full-time week, own assumption |
+| holiday_days | 28 | working days/year | estimate | typical German employer; statutory minimum 20 days in a 5-day week |
+| public_holidays | 10 | working days/year | estimate | Berlin public holiday calendar |
+| sick_days | 14.6 | working days/year | measured | Destatis, sick days per employee in 2025, https://www.destatis.de/DE/Themen/Arbeit/Arbeitsmarkt/Indikatoren-Qualitaet-Arbeit/Dimension-2/krankenstand.html |
 | r1_tools_eur | 185.9 | EUR/month | estimate | cost_estimation/cost_analysis.md section 3 (n8n Pro, LangSmith 2 seats, Airtable 3 seats) |
 | r1_ai_eur_draft | 0.000347 | EUR/draft | measured | cost_estimation/cost_analysis.md section 2 (langsmith/trace_summary.csv timing_10) |
 | dpia_review_h | 16 | h | estimate | own estimate; full DPIA review before real data (decision D8, compliance/gdpr_documentation.md) |
@@ -244,19 +284,24 @@ Every input of the model. Values come from the assumptions dict in the notebook 
 | cons_saved | p25 | per-email saving | computed | evidence/timing_test.csv: 25th percentile of the per-email savings (measured, self-timed) |
 | exp_saved | mean | saving | measured | evidence/timing_test.csv: mean manual minus mean app (self-timed, R2-07 headline) |
 | high_saved | p75 | per-email saving | computed | evidence/timing_test.csv: 75th percentile of the per-email savings (measured, self-timed) |
-| cons_adoption | 0.4 | share of emails | estimate | own estimate (below the synthetic pulse) |
-| exp_adoption | pulse | share of emails | synthetic | data/processed/synthetic_team_pulse.csv: share "would use" (synthetic, not Spreekorb staff) |
-| high_adoption | 0.8 | share of emails | estimate | own estimate |
+| cons_adoption | pulse | share of emails | synthetic | data/processed/synthetic_team_pulse.csv: share "would use" BEFORE training (synthetic, not Spreekorb staff); used as the floor |
+| exp_adoption | 0.8 | share of emails | estimate | own estimate: share of emails handled in the workbench AFTER rollout and training, when the workbench is the standard way to open an email; the pilot measures it (team level, minimum group of 5) |
+| high_adoption | 0.9 | share of emails | estimate | own estimate: as expected, with fewer emails handled outside the workbench (agents may ignore any draft, works agreement section 3) |
 | cons_ramp | 3 months 0, then 3 months 50% | value factor | estimate | own estimate: pilot value not counted, slow rollout |
 | exp_ramp | 2 months one team, then 2 months 50% | value factor | estimate | works agreement section 7 (pilot 8 weeks, one team); team count from the synthetic pulse; 50% own estimate |
 | high_ramp | 1 month one team, then 1 month 50% | value factor | estimate | own estimate: fast rollout |
 | saved_mean | 5.03 | min/email | measured | evidence/timing_test.csv (mean manual minus mean app, self-timed) |
 | saved_p25 | 2.34 | min/email | computed | evidence/timing_test.csv (per-email savings, 25th percentile) |
 | saved_p75 | 8.08 | min/email | computed | evidence/timing_test.csv (per-email savings, 75th percentile) |
-| pulse_yes_share | 0.562 | share | synthetic | data/processed/synthetic_team_pulse.csv |
+| pulse_yes_share | 0.562 | share | synthetic | data/processed/synthetic_team_pulse.csv (willingness before training; conservative adoption) |
 | pulse_teams | 8 | teams | synthetic | data/processed/synthetic_team_pulse.csv |
 | agents | 80 | agents | estimate | respondent count of data/processed/synthetic_team_pulse.csv (synthetic); real count not available |
-| agent_cost_h | 19.875 | EUR/h | computed | cost_estimation/cost_analysis.md (salary x overhead / hours) |
+| productive_h_year | 1667.2 | h/year | computed | weeks_year x hours_week minus (holiday_days + public_holidays + sick_days) x hours_day |
+| productive_h_month | 138.9 | h/month | computed | productive_h_year / 12 |
+| agent_cost_h | 22.889 | EUR per productive hour | computed | salary x overhead x 12 / productive_h_year (used for value and training) |
+| agent_cost_h_paid | 19.875 | EUR per paid hour | computed | cost_estimation/cost_analysis.md (salary x overhead / hours_month; Round 1 comparison only) |
+| break_even_volume_12 | 2429 | emails/month | computed | expected case, this file (Sensitivity: break-even volume) |
+| break_even_volume_36 | 929 | emails/month | computed | expected case, this file (Sensitivity: break-even volume) |
 | day_rate | 760 | EUR/day | computed | cost_estimation/cost_analysis.md (rate_h x hours_day) |
 | guide_rate | 1.000 | share of emails | measured | evidence/timing_test_airtable_export.csv (guide_score at least the threshold) |
 | rewrite_rate | 0.375 | share of emails | measured | evidence/timing_test_airtable_export.csv (edit_count above 0) |
@@ -266,10 +311,11 @@ Every input of the model. Values come from the assumptions dict in the notebook 
 
 ## Break-even note
 
-- **Conservative:** break-even (cumulative value first exceeds cumulative cost): not within 36 months (month 87, extrapolated). To break even within 12 months this scenario needs 11.4 min saved per email (it has 2.3); within 36 months 3.9 min.
-- **Expected:** break-even (cumulative value first exceeds cumulative cost): month 16. To break even within 12 months this scenario needs 6.6 min saved per email (it has 5.0); within 36 months 2.6 min.
-- **High:** break-even (cumulative value first exceeds cumulative cost): month 7. To break even within 12 months this scenario needs 4.0 min saved per email (it has 8.1); within 36 months 1.8 min.
+- **Conservative:** break-even (cumulative value first exceeds cumulative cost): not within 36 months (month 38, extrapolated). To break even within 12 months this scenario needs 7.1 min saved per email (it has 2.3); within 36 months 2.4 min.
+- **Expected:** break-even (cumulative value first exceeds cumulative cost): month 10. To break even within 12 months this scenario needs 4.1 min saved per email (it has 5.0); within 36 months 1.6 min.
+- **High:** break-even (cumulative value first exceeds cumulative cost): month 6. To break even within 12 months this scenario needs 3.1 min saved per email (it has 8.1); within 36 months 1.4 min.
 
+- Volume (expected case): break-even within 12 months needs 2,429 emails per month, within 36 months 929 (computed; the proxy volume is 3,017).
 - The minutes needed come from the same model: total cost over the period divided by the value of one minute saved per email over the period (with the scenario adoption and ramp-up). Computed.
 - The break-even depends mostly on the minutes saved and the adoption share, both still uncertain for trained agents. The pilot measures both before the rollout decision.
 
