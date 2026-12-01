@@ -15,6 +15,9 @@ Structure: the four top-level sections follow the official deliverable list (EU 
 | The AI Act is Regulation (EU) 2024/1689, amended by the Digital Omnibus on AI (in force July 2026) | Amendment since July 2026 | EUR-Lex: https://eur-lex.europa.eu/eli/reg/2024/1689/oj |
 | Annex III high-risk obligations (incl. employment) apply from 2 December 2027, not 2 August 2026 | From 2 December 2027 | Orrick, Jul 2026: https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes |
 | Art. 50 transparency obligations apply | Since 2 August 2026 | Goodwin, Aug 2026: https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force |
+| Art. 50(2): providers of AI systems generating text mark the outputs in a machine-readable format and make them detectable as AI-generated, as far as technically feasible; not where the system only does standard editing or does not substantially alter the input | Since 2 August 2026 | Art. 50 text (mirror of the Official Journal; EUR-Lex not opened): https://artificialintelligenceact.eu/article/50/ |
+| Commission guidelines on Art. 50, C(2026) 7702 final, 5 Nov 2026: an organisation that builds an AI system in-house and uses it under its own name is a provider (point 11); testing before putting into service is excluded, real-world testing is not (point 22); content mixed with human-made material still counts as AI-generated (point 59); rewriting beyond grammar needs marking (points 90 to 92); narrow internal exception with 3 conditions (point 87); transition to 2 Dec 2026 only for systems put into service before 2 Aug 2026 (point 153) | Guidance, not binding | European Commission (PDF read 1 Dec 2026): https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems |
+| Code of Practice on Transparency of AI-generated Content, final, 10 June 2026, voluntary: for free-form text one marking layer (an imperceptible watermark) is enough; very short text (below about 200 tokens) is exempt; logging is an optional extra, not enough alone (Sub-measures 1.1.2, 1.1.3) | Voluntary reference for Art. 50(2) | European Commission: https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content; FAQ: https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content |
 | Art. 4 AI literacy: providers and deployers take measures to support sufficient AI literacy, not ensure a level per person | Since 2 February 2025 | White & Case: https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act |
 | Registration information simplified for self-assessed non-high-risk systems under Art. 6(3): the duty to register remains, the Annex VIII information is simplified, and providers must document the Art. 6(3) assessment before placing the system on the market | Since 27 July 2026 (Omnibus in force) | Lewis Silkin, 27 Jul 2026: https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo |
 
@@ -31,8 +34,8 @@ The Art. 5, Annex I, Annex III, Art. 6(3), Art. 6(4), Art. 9 to 15, Art. 26 and 
 3. **Annex I product?** No. The workbench is office software, not a product or a safety component of a product under the Annex I legislation.
 4. **Annex III area?** No. Answering customer emails is not one of the Annex III areas. Point 4 (employment) is not touched: the logs hold no agent name or ID and are not used to assess agents (works agreement section 4).
 5. **Art. 6(3) exception check:** not needed, because step 4 finds no Annex III area.
-6. **Art. 50 transparency:** customers do not interact with the AI directly; they get a reply that an agent reviewed and sent as their own text. Agents see the label "AI draft, a person decides." Open: whether Art. 50(2) machine-readable marking applies to AI-drafted text that a person reviews and sends (details: Mandatory requirements summary, Art. 50 transparency).
-7. **Result (our assessment):** not high-risk. Treated as limited risk (Art. 50 transparency) as a precaution while Art. 50(2) is open.
+6. **Art. 50 transparency:** customers do not interact with the AI directly; they get a reply that an agent reviewed and sent as their own text. Agents see the label "AI draft, a person decides." Art. 50(2) machine-readable marking applies to the AI-drafted reply text once the workbench is put into service (pilot with real emails); today's synthetic tests fall under the testing exclusion (our reading of the Commission guidelines, for counsel; details: Mandatory requirements summary, Art. 50 transparency).
+7. **Result (our assessment):** not high-risk. Limited risk: Art. 50 transparency applies, with Art. 50(2) marking of the reply drafts from the pilot on (our reading, for counsel).
 
 **UC2 Department review** (KPIs counted in code; AI writes summary, themes and 3 recommendations from aggregates and agent notes)
 
@@ -72,7 +75,7 @@ Our assessment finds no high-risk use case, so the high-risk duties do not apply
 |---|---|---|---|
 | Art. 4 AI literacy | Yes | Spreekorb is provider and deployer (Annex A1); applies since 2 Feb 2025 (White & Case) | Team guide R2-14 done (knowledgebase/09_how_to_review_an_ai_draft.pdf, 1 Dec 2026); training before use (works agreement section 6) planned, not done (Annex A2, A3) |
 | Art. 5 prohibited practices | No | None of the use cases does a listed practice (step 2) | Red lines in the classification table |
-| Art. 50 transparency | Yes, as a precaution | Customers do not interact with the AI directly; Art. 50(2) marking of AI-drafted text is open | App label on every draft, review page label, optional reply line (section Art. 50 transparency below) |
+| Art. 50 transparency | Yes | Customers do not interact with the AI directly; Art. 50(2) marking of the AI-drafted reply text applies from the pilot on (our reading of the Commission guidelines, for counsel) | App label on every draft, review page label, optional reply line; marking plan for the pilot in the GTM plan (section Art. 50 transparency below) |
 | Art. 6(4) documentation of the Art. 6(3) assessment, and registration | Documentation: voluntary now. Registration: open point for counsel | Lewis Silkin: providers document their Art. 6(3) assessment before placing on the market, and registration remains. Both apply only if a use case counts as Annex III (the article number 6(4) is our reading). Our reading: UC1 is outside Annex III, UC2 and UC3 outside point 4 | This file is the documented assessment (Risk classification). Exact registration duty: open point for legal counsel |
 | Art. 9 risk management | No, voluntary | Not high-risk | Gaps table (Annex A3) and DPIA risk register (compliance/dpia_draft.md) |
 | Art. 10 data and data governance | No, voluntary | Not high-risk | Synthetic test sets with a tuning and held-out split (data/README.md, langsmith/monitoring_note.md) |
@@ -80,7 +83,7 @@ Our assessment finds no high-risk use case, so the high-risk duties do not apply
 | Art. 12 record-keeping (logs) | No, voluntary | Not high-risk | Logging section below |
 | Art. 13 transparency and instructions for use | No, voluntary | Not high-risk | n8n/round2/workflow_documentation.md, app/mvp_documentation.md; team guide R2-14 (knowledgebase/09_how_to_review_an_ai_draft.pdf, done 1 Dec 2026) |
 | Art. 14 human oversight | No, voluntary | Not high-risk | Human oversight section below: a person decides every email |
-| Art. 15 accuracy, robustness, cybersecurity | No, voluntary | Not high-risk | Code checks, threshold 0.55, stress test, error handler, header auth; app login missing (Annex A3) |
+| Art. 15 accuracy, robustness, cybersecurity | No, voluntary | Not high-risk | Code checks, threshold 0.55, stress test, error handler, header auth; login on Business review only, all tabs in the GTM plan (Annex A3) |
 | Art. 26 deployer duties for high-risk systems | No, voluntary | Not high-risk | Planned: training before use (Annex A2), logs 90 days proposed (voluntary; a high-risk duty would ask for longer, our reading), works council informed in the draft only (works agreement section 4) |
 
 ### Art. 50 transparency
@@ -93,7 +96,24 @@ Art. 50 transparency obligations apply since 2 August 2026 (Goodwin, see Legal b
 | Support agents | The app header, above every tab, says "AI draft, a person decides. Nothing is sent automatically." | app/app.py |
 | Business leads | The review page says the recommendations are AI-written and a person decides | n8n/round2/workflow_documentation.md |
 
-**Open point for legal check:** whether Art. 50(2) machine-readable marking applies to AI-drafted reply text that a person reviews and sends.
+**Art. 50(2) legal check: research answer** (1 Dec 2026; our reading of the Commission guidelines and the Code of Practice, see Legal basis; to be confirmed by counsel before the pilot)
+
+| Question | Answer | Source |
+|---|---|---|
+| Is Spreekorb a provider under Art. 50(2)? | Yes. An organisation that builds an AI system in-house and puts it into service for its own use under its own name is a provider. Building on OpenAI's model does not change that: Spreekorb may rely on a compliant marking by the model provider, but stays responsible. | Guidelines points 11, 74 |
+| Are the reply drafts in scope? | Yes. The workbench writes new reply text, and rewrites it on an edit prompt; that is more than standard editing. A human review or edit does not take it out: content mixed with human-made material still counts as AI-generated. | Guidelines points 59, 90 to 92 |
+| From when? | Art. 50 applies since 2 Aug 2026. The transition to 2 Dec 2026 covers only systems put into service before 2 Aug 2026. Today's POC and MVP run on synthetic test emails: testing before putting into service, which is excluded. The pilot with real emails is real use or real-world testing, which is not excluded: marking is needed from the first pilot day, with no grace period. | Guidelines points 22, 153 |
+| How is text marked? | The Code asks for one layer for free-form text, an imperceptible watermark, because plain text cannot carry metadata. Text below about 200 tokens counts as very short and is exempt; above 200 tokens the watermark applies. Logging the generated text is an optional extra, not enough alone. | Code of Practice, Sub-measures 1.1.2, 1.1.3 |
+| What does that mean for our drafts? | The 16 drafts of the timing test had 40 to 82 words (median 65.5; evidence/timing_test_airtable_export.csv): about 52 to 164 tokens at 1.3 to 2 tokens per word (estimate), below 200. Prompt v5 allows up to 120 words (about 156 to 240 tokens, estimate), so the longest drafts can pass 200 tokens. | Computed; Code |
+| Internal outputs (how-to guide, department review)? | Possibly exempt under a narrow internal exception: strictly technical output, seen only by a limited number of staff, not shared outside, with safeguards such as role-based access. The guide fits the first three conditions; the safeguard needs the login for all tabs (GTM plan). | Guidelines point 87 |
+| Art. 50(4) and Art. 50(1)? | Art. 50(4) covers text published to inform the public on matters of public interest; a private customer reply is not that. Art. 50(1) covers AI systems that interact directly with people; customers get a reply that a person sent, so it is not triggered for them. | Art. 50 text; guidelines |
+
+**Marking plan for the pilot** (part of the GTM plan, specs/R2-13_strategic_plan.md, decision D9):
+1. Ask OpenAI whether gpt-4o-mini text output from the API carries a watermark and a detector (not verified here). If it does and it meets Art. 50(2), rely on it.
+2. Keep the verbatim log of every AI draft (Airtable already stores the draft) as the extra logging layer, with the proposed 90-day retention (compliance/gdpr_documentation.md).
+3. Decide the length question with counsel: keep drafts below about 200 tokens (very short text), or add a watermark for longer drafts.
+4. Login for all tabs, also as the safeguard for the internal exception (guide, review page).
+5. Counsel confirms this reading before the pilot goes live.
 
 **Our choice anyway** (whatever the legal answer):
 - An optional line in the reply template saying that AI assisted the reply. Decision for Chleo; Legal words it, because the Reply Guardrails (03_reply_guardrails.md, section 2) ban "as an AI" phrasing.
@@ -183,7 +203,7 @@ The Annex IV text of Regulation (EU) 2024/1689 could not be opened from EUR-Lex 
 5. **Human oversight:** this file, Mandatory requirements summary, Human oversight
 6. **Risk management:** this file, Annex A3; compliance/dpia_draft.md
 7. **Logging and monitoring in use:** this file, Logging; workflow_documentation.md, Errors; post-deployment monitoring plan for the pilot (to write before rollout)
-8. **Security and access:** app/mvp_documentation.md (header auth, review password); login and SSO (to write before rollout)
+8. **Security and access:** app/mvp_documentation.md (header auth, review password); login for all tabs (Gradio auth or SSO) in the GTM plan (R2-13), before rollout
 9. **Changes over the lifecycle:** decisions/decision_log.md
 10. **Standards applied:** none; to write before rollout if any are used
 11. **EU declaration of conformity:** not applicable (not high-risk; our reading, counsel confirms)
@@ -217,8 +237,8 @@ Why it matters: "need training" was the top reason against an AI draft assistant
 
 | Gap | Risk | Fix | Owner | When |
 |---|---|---|---|---|
-| No app login yet: the Render URL is open; Email queue and Write or paste can be used by anyone with the link, the Business review tab needs one shared password (`REVIEW_PASSWORD`, demo level, since 30 Nov 2026). The two n8n test forms (no header auth) stay active until the project ends: known, accepted | Anyone can trigger LLM, Airtable and Notion calls; department reviews only with the shared password | Login before any real use (Gradio auth or SSO), separate card (moved out of R2-11) | Ayhan with Spreekorb IT | Before any real use; accepted risk while synthetic (D7) |
-| Art. 50(2) marking unclear | A transparency duty is missed | Legal check (Mandatory requirements summary, Art. 50 transparency); meanwhile app label and the optional reply line | Spreekorb legal counsel; Chleo decides on the line | Before rollout |
+| Login only on Business review: the Render URL is open; Email queue and Write or paste can be used by anyone with the link, the Business review tab needs one shared password (`REVIEW_PASSWORD`, demo level, since 30 Nov 2026). The two n8n test forms (no header auth) stay active until the project ends: known, accepted | Anyone can trigger LLM, Airtable and Notion calls; department reviews only with the shared password | Business review login done (shared password, R2-06, 30 Nov 2026); extend the login to all tabs (Gradio auth or SSO) in the GTM plan (R2-13, D9), before any real use; also the safeguard for the internal exception (guidelines point 87) | Ayhan with Spreekorb IT | Before any real use; accepted risk while synthetic (D7) |
+| Art. 50(2) marking not in place for the pilot | A transparency duty is missed once real emails are drafted | Marking plan (section Art. 50 transparency): OpenAI watermark question, verbatim draft log, 200-token decision, counsel confirms; in the GTM plan (R2-13, D9) | Ayhan with Spreekorb legal counsel and IT; Chleo decides on the reply line | Before the pilot goes live |
 | DPAs and hosting | Personal data reaches services without a DPA, region or transfer basis | GDPR documentation | Ayhan, Spreekorb data protection officer | R2-12, before real data |
 | Works agreement not signed (draft 0.3) | Co-determination not met; logs cannot be used | Negotiate and sign 04_works_agreement_ai.md | Spreekorb management and works council | Before rollout |
 | v5 draft misses critical escalations (H6, H7) | An unsafe draft reaches the agent | Prompt v6 escalation fix; the guide stays as safety net | Ayhan | GTM next sprint (D5) |
