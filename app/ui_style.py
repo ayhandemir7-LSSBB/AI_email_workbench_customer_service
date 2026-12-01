@@ -1,23 +1,35 @@
 # ui_style.py: ALL visual settings of the Spreekorb Email Workbench in one place.
 # Colour tokens, fonts, the Gradio theme and the CSS. No colours anywhere else in the code.
-# R2-06b (design) only needs to change this file (and app/assets/logo.svg).
+# R2-06b step 2 "Look": Spreekorb brand colours (brand/SPREEKORB_ASSETS_README.txt).
+# Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
-# --- Colour tokens (placeholders until the design card R2-06b) ---
+# --- Colour tokens (Spreekorb brand palette) ---
+# Rules: secondary and speed are never used for small text (contrast too low).
+#        White text only on primary or primary_dark.
 COLORS = {
-    "primary": "#1F4E79",        # main buttons, links, header line
-    "accent": "#E8A33D",         # badges, small highlights
-    "background": "#F7F7F5",     # page background
-    "surface": "#FFFFFF",        # cards and text boxes
-    "text": "#1E1E1E",           # normal text
-    "muted": "#6B7280",          # small notes (synthetic data note)
-    "success": "#2E7D32",        # "Saved" confirmation
-    "warning": "#F2C94C",        # quality-flag banner border
-    "warning_bg": "#FFF8DB",     # quality-flag banner background (yellow)
-    "error": "#C62828",          # "Something went wrong" message
-    "business_bg": "#1B2430",    # tab 3 Business review: dark background
-    "business_surface": "#26303D",  # tab 3: cards and inputs
-    "business_text": "#F2F4F7",  # tab 3: light text
+    "primary": "#155B60",        # main buttons, links, tab underline
+    "primary_dark": "#0F4A4F",   # button hover, text on lime and mint chips
+    "secondary": "#1E8F8A",      # borders, header gradient end (no small text)
+    "mint": "#7FD1C3",           # highlight, data note in the header
+    "accent": "#1E8F8A",         # Gradio accent (was orange); same as secondary
+    "background": "#EAF5F2",     # page background
+    "warm": "#F4F0E7",           # customer email box
+    "surface": "#FFFFFF",        # cards and text boxes, white text on primary
+    "text": "#203338",           # normal text
+    "muted": "#5B6B6E",          # small notes
+    "speed": "#9ACB25",          # lime chip in the header (no small text)
+    "success": "#1E6B45",        # "Saved" card: text and border
+    "success_bg": "#E7F5EC",     # "Saved" card: background
+    "info_bg": "#EAF5F2",        # info card, guide card, Edit and Reject boxes
+    "warning": "#D99A1E",        # quality-flag banner border
+    "warning_bg": "#FFF6DD",     # quality-flag banner background
+    "error": "#B42318",          # "Something went wrong" card, Reject buttons
+    "error_bg": "#FDECEC",       # error card background
+    "business_bg": "#0B3F46",    # tab 3 Business review: dark teal background
+    "business_surface": "#155B60",  # tab 3: cards and inputs
+    "business_text": "#EAF5F2",  # tab 3: light text
+    "business_accent": "#7FD1C3",   # tab 3: links, report headings, primary button
 }
 
 # --- Fonts ---
@@ -26,84 +38,260 @@ FONT_MONO = "IBM Plex Mono"
 
 # --- Gradio theme (passed to launch(theme=...) in Gradio 6) ---
 c = COLORS
+
+
+def both(**values):
+    # the same value for light mode and dark mode (name and name_dark),
+    # so the app always looks light, also when the browser is in dark mode
+    out = {}
+    for name, value in values.items():
+        out[name] = value
+        out[name + "_dark"] = value
+    return out
+
+
 THEME = gr.themes.Soft(
+    primary_hue="teal",          # Gradio's teal scale for small parts we do not set below
+    secondary_hue="teal",
+    neutral_hue="slate",
+    radius_size=gr.themes.sizes.radius_lg,
     font=[gr.themes.GoogleFont(FONT_MAIN), "sans-serif"],
     font_mono=[gr.themes.GoogleFont(FONT_MONO), "monospace"],
 ).set(
-    # same look in light and dark browser mode (the dark area is tab 3 only)
+    # these two have no *_dark variant in Gradio, they count for both modes
+    color_accent=c["secondary"],
+    input_radius="12px",
+    **both(
+    # page and text
     body_background_fill=c["background"],
-    body_background_fill_dark=c["background"],
     body_text_color=c["text"],
-    body_text_color_dark=c["text"],
-    block_background_fill=c["surface"],
-    block_background_fill_dark=c["surface"],
-    input_background_fill=c["surface"],
-    input_background_fill_dark=c["surface"],
-    button_primary_background_fill=c["primary"],
-    button_primary_background_fill_dark=c["primary"],
-    button_primary_background_fill_hover=c["accent"],
-    button_primary_background_fill_hover_dark=c["accent"],
-    button_primary_text_color=c["surface"],
-    button_primary_text_color_dark=c["surface"],
+    body_text_color_subdued=c["muted"],
+    background_fill_primary=c["surface"],
+    background_fill_secondary=c["background"],
+    border_color_primary=c["mint"],
+    border_color_accent=c["secondary"],
+    color_accent_soft=c["info_bg"],
     link_text_color=c["primary"],
-    link_text_color_dark=c["primary"],
-    color_accent=c["accent"],
+    link_text_color_hover=c["primary_dark"],
+    link_text_color_visited=c["primary"],
+    # blocks (cards) and labels
+    block_background_fill=c["surface"],
+    block_border_color=c["mint"],
+    block_label_text_color=c["text"],
+    block_title_text_color=c["text"],
+    block_info_text_color=c["muted"],
+    # inputs
+    input_background_fill=c["surface"],
+    input_border_color=c["mint"],
+    input_border_color_focus=c["primary"],
+    checkbox_background_color_selected=c["primary"],
+    checkbox_border_color_selected=c["primary"],
+    checkbox_border_color_focus=c["primary"],
+    # primary button: primary, hover primary_dark, white text
+    button_primary_background_fill=c["primary"],
+    button_primary_background_fill_hover=c["primary_dark"],
+    button_primary_text_color=c["surface"],
+    button_primary_text_color_hover=c["surface"],
+    button_primary_border_color=c["primary"],
+    # secondary button: white with a primary outline
+    button_secondary_background_fill=c["surface"],
+    button_secondary_background_fill_hover=c["info_bg"],
+    button_secondary_text_color=c["primary"],
+    button_secondary_text_color_hover=c["primary_dark"],
+    button_secondary_border_color=c["primary"],
+    # stop button (Reject): white with an error outline
+    button_cancel_background_fill=c["surface"],
+    button_cancel_background_fill_hover=c["error"],
+    button_cancel_text_color=c["error"],
+    button_cancel_text_color_hover=c["surface"],
+    button_cancel_border_color=c["error"],
+    ),
 )
 
 # --- CSS (passed to launch(css=...)). Class names are used in app.py and loading.py. ---
+# The CSS is an f-string: {{ and }} are real CSS braces, {c['...']} inserts a colour token.
 CSS = f"""
+/* =====================================================================
+   WORKBENCH SELECTORS (Gradio 6 DOM, no elem_classes in app.py)
+   If Gradio changes its HTML, only this block needs a look.
+   - workbench row   = .row:has(.gr-accordion)   (the only row with the guide feedback accordion)
+   - left column     = .row:has(.gr-accordion) > .column:first-child   (email + draft + buttons)
+   - right column    = .row:has(.gr-accordion) > .column:last-child    (how-to guide)
+   - customer email  = the disabled textarea in the left column (interactive=False)
+   - draft and edit  = the editable textareas in the left column
+   - Edit and Reject boxes = .gr-group in the left column
+   ===================================================================== */
+
 :root {{
   --sk-primary: {c['primary']};
+  --sk-primary-dark: {c['primary_dark']};
+  --sk-secondary: {c['secondary']};
+  --sk-mint: {c['mint']};
   --sk-accent: {c['accent']};
+  --sk-background: {c['background']};
+  --sk-warm: {c['warm']};
+  --sk-surface: {c['surface']};
   --sk-text: {c['text']};
   --sk-muted: {c['muted']};
+  --sk-speed: {c['speed']};
   --sk-success: {c['success']};
+  --sk-success-bg: {c['success_bg']};
+  --sk-info-bg: {c['info_bg']};
   --sk-warning: {c['warning']};
   --sk-warning-bg: {c['warning_bg']};
   --sk-error: {c['error']};
+  --sk-error-bg: {c['error_bg']};
 }}
 
-/* Header: logo + title + human-in-the-loop label */
-.app-header {{ display: flex; align-items: center; gap: 16px;
-  border-bottom: 3px solid var(--sk-primary); padding-bottom: 8px; }}
-.app-header img.logo {{ height: 56px; width: auto; }}
-.app-header h1 {{ margin: 0; font-size: 1.6rem; color: var(--sk-text); }}
-.hitl-label {{ display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 12px;
-  background: var(--sk-primary); color: {c['surface']}; font-weight: 600; font-size: 0.9rem; }}
-.data-note {{ color: var(--sk-muted); font-size: 0.8rem; margin-top: 4px; }}
+/* ---------- Global ---------- */
+.gradio-container {{ max-width: 1180px !important; margin: 0 auto !important; }}
+footer {{ display: none !important; }}
 
-/* Badges above the draft: queue / priority / language */
-.badge {{ display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 10px;
-  border: 1px solid var(--sk-accent); font-size: 0.85rem; }}
+/* Tabs: selected tab in teal with a 3px primary underline */
+button[role="tab"][aria-selected="true"], .tab-container button.selected {{
+  color: var(--sk-primary) !important; font-weight: 700;
+  border-bottom: 3px solid var(--sk-primary) !important; }}
+button[role="tab"] {{ color: var(--sk-muted); }}
 
-/* Yellow banner for quality_flags */
-.flag-banner {{ background: var(--sk-warning-bg); border-left: 5px solid var(--sk-warning);
-  padding: 6px 12px; border-radius: 4px; }}
+/* ---------- Gradio's own loading overlay (our loader is .loading-box) ---------- */
+/* no timer, no ETA bar, no pulsing border, no grey shimmer. Error toasts stay as they are. */
+.eta-bar, .progress-text, .meta-text, .meta-text-center {{ display: none !important; }}
+.wrap.generating {{ border: none !important; animation: none !important; }}
+.wrap.default, .wrap.translucent {{ background: transparent !important; }}
 
-/* Short messages: confirmation, info, error */
-.msg-ok {{ color: var(--sk-success); font-weight: 600; }}
-.msg-info {{ color: var(--sk-text); }}
-.msg-error {{ color: var(--sk-error); font-weight: 600; }}
+/* ---------- Header ---------- */
+.app-header {{ display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(120deg, #0F4A4F, #155B60, #1E8F8A);
+  border-radius: 18px; padding: 18px 22px; border-bottom: none;
+  box-shadow: 0 8px 24px rgba(21, 91, 96, 0.25); }}
+.app-header img.logo {{ height: 56px; width: auto; background: {c['surface']};
+  padding: 6px 12px; border-radius: 14px; }}
+.app-header h1 {{ margin: 0; color: {c['surface']}; font-size: 24px; font-weight: 800; line-height: 1.2; }}
+.hitl-label {{ display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px;
+  background: var(--sk-speed); color: var(--sk-primary-dark); font-weight: 700; font-size: 0.85rem; }}
+.data-note {{ color: var(--sk-mint); font-size: 0.8rem; margin-top: 6px; }}
 
-/* Loading display (app/loading.py). R2-06b can swap the text for an animation. */
-.loading-box {{ padding: 10px 14px; border: 1px dashed var(--sk-primary); border-radius: 6px;
-  color: var(--sk-primary); font-weight: 600; }}
+/* ---------- Workbench zones ---------- */
+/* 1. Customer email (read only): warm paper with a teal edge, normal text colour (not grey) */
+.row:has(.gr-accordion) > .column:first-child textarea:disabled {{
+  background: var(--sk-warm) !important; border-left: 4px solid var(--sk-secondary) !important;
+  color: var(--sk-text) !important; -webkit-text-fill-color: var(--sk-text); opacity: 1; }}
+
+/* Badges above the draft: queue / priority / language.
+   Icons by position: 1st queue, 2nd priority, 3rd language.
+   Note: app.py leaves out a badge with no value, then the icons shift by one. */
+.badge {{ display: inline-block; margin: 6px 6px 6px 0; padding: 3px 12px; border-radius: 999px;
+  border: 1px solid var(--sk-secondary); background: var(--sk-surface); color: var(--sk-text);
+  font-size: 0.85rem; }}
+.badge:nth-of-type(1)::before {{ content: "📥 "; }}
+.badge:nth-of-type(2)::before {{ content: "⚡ "; }}
+.badge:nth-of-type(3)::before {{ content: "🌐 "; }}
+
+/* Quality-flag banner */
+.flag-banner {{ background: var(--sk-warning-bg) !important; border-left: 5px solid var(--sk-warning);
+  padding: 8px 14px; border-radius: 12px; color: var(--sk-text); }}
+.flag-banner::before {{ content: "⚠ "; font-weight: 700; }}
+
+/* 2. AI draft and edit fields: white, 2px primary border on focus */
+.row:has(.gr-accordion) > .column:first-child textarea:not(:disabled) {{ background: var(--sk-surface) !important; }}
+.row:has(.gr-accordion) > .column:first-child textarea:not(:disabled):focus {{
+  border: 2px solid var(--sk-primary) !important; outline: none; }}
+
+/* Decision bar: Approve solid, Edit outlined, Reject outlined red (filled red on hover) */
+button.primary {{ background: var(--sk-primary) !important; color: {c['surface']} !important;
+  border: 1px solid var(--sk-primary) !important; }}
+button.primary:hover {{ background: var(--sk-primary-dark) !important; }}
+button.secondary {{ background: var(--sk-surface) !important; color: var(--sk-primary) !important;
+  border: 1px solid var(--sk-primary) !important; }}
+button.stop {{ background: var(--sk-surface) !important; color: var(--sk-error) !important;
+  border: 1px solid var(--sk-error) !important; }}
+button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface']} !important; }}
+
+/* Edit and Reject boxes */
+.row:has(.gr-accordion) > .column:first-child .gr-group {{ background: var(--sk-info-bg) !important;
+  border-radius: 12px; padding: 10px; }}
+
+/* 3. Right column: the how-to guide card */
+.row:has(.gr-accordion) > .column:last-child {{ background: var(--sk-info-bg); border-radius: 16px;
+  padding: 14px; }}
+.row:has(.gr-accordion) > .column:last-child h3 {{ color: var(--sk-primary); }}
+.row:has(.gr-accordion) > .column:last-child h3::before {{ content: "🧭 "; }}
+
+/* Guide feedback accordion: open, white card, cannot be collapsed */
+.row:has(.gr-accordion) .gr-accordion {{ background: var(--sk-surface) !important;
+  border: 1px solid var(--sk-primary) !important; border-radius: 12px; }}
+.row:has(.gr-accordion) .gr-accordion .label-wrap {{ pointer-events: none; cursor: default;
+  color: var(--sk-primary); font-weight: 700; }}
+.row:has(.gr-accordion) .gr-accordion .label-wrap .icon {{ display: none !important; }}
+
+/* ---------- Notifications: inline cards ---------- */
+.msg-ok, .msg-info, .msg-error {{ border-radius: 12px; padding: 10px 14px; margin: 6px 0;
+  border-left: 4px solid; animation: sk-slide-in .25s ease-out; }}
+.msg-ok {{ background: var(--sk-success-bg); color: var(--sk-success); border-left-color: var(--sk-success);
+  font-weight: 600; }}
+.msg-info {{ background: var(--sk-info-bg); color: var(--sk-text); border-left-color: var(--sk-secondary); }}
+.msg-error {{ background: var(--sk-error-bg); color: var(--sk-error); border-left-color: var(--sk-error);
+  font-weight: 600; }}
+.msg-ok::before {{ content: "✓ "; font-weight: 700; }}
+.msg-info::before {{ content: "ℹ "; font-weight: 700; }}
+.msg-error::before {{ content: "⚠ "; font-weight: 700; }}
+@keyframes sk-slide-in {{ from {{ opacity: 0; transform: translateY(-6px); }}
+  to {{ opacity: 1; transform: translateY(0); }} }}
+@media (prefers-reduced-motion: reduce) {{
+  .msg-ok, .msg-info, .msg-error {{ animation: none; }}
+}}
+
+/* ---------- Loading display (app/loading.py). Step 3 "Loader" replaces it. ---------- */
+.loading-box {{ padding: 10px 14px; border: 1px dashed var(--sk-secondary); border-radius: 12px;
+  background: var(--sk-info-bg); color: var(--sk-primary); font-weight: 600; }}
 .loading-count {{ color: var(--sk-muted); font-weight: 400; margin-left: 6px; }}
 
-/* Tab 3 Business review: its own darker area, so admins see at once it is different */
+/* ---------- Tab 3 Business review: dark teal area ---------- */
 .business-tab {{
-  background: {c['business_bg']}; color: {c['business_text']}; padding: 16px; border-radius: 8px;
+  background: {c['business_bg']} !important; color: {c['business_text']}; padding: 16px; border-radius: 16px;
   --body-text-color: {c['business_text']};
   --body-text-color-subdued: {c['business_text']};
   --block-background-fill: {c['business_surface']};
+  --block-border-color: {c['business_surface']};
   --block-label-text-color: {c['business_text']};
   --block-title-text-color: {c['business_text']};
   --block-info-text-color: {c['business_text']};
   --input-background-fill: {c['business_surface']};
+  --input-border-color: {c['business_accent']};
   --background-fill-primary: {c['business_surface']};
   --background-fill-secondary: {c['business_bg']};
-  --link-text-color: {c['accent']};
-  --link-text-color-hover: {c['accent']};
+  --border-color-primary: {c['business_surface']};
+  --link-text-color: {c['business_accent']};
+  --link-text-color-hover: {c['business_accent']};
+  --link-text-color-visited: {c['business_accent']};
 }}
-.business-tab .msg-info, .business-tab .loading-box {{ color: {c['business_text']}; }}
+.business-tab button.primary {{ background: {c['business_accent']} !important; color: {c['primary_dark']} !important;
+  border-color: {c['business_accent']} !important; }}
+.business-tab button.primary:hover {{ background: {c['business_text']} !important; }}
+.business-tab a {{ color: {c['business_accent']}; }}
+.business-tab h2 {{ color: {c['business_accent']}; border-bottom: 2px solid {c['business_accent']};
+  padding-bottom: 4px; }}
+/* dark variant of the msg cards: transparent, light text, the same coloured left border */
+.business-tab .msg-ok, .business-tab .msg-info, .business-tab .msg-error {{
+  background: transparent; color: {c['business_text']}; }}
+.business-tab .loading-box {{ background: transparent; color: {c['business_text']};
+  border-color: {c['business_accent']}; }}
+.business-tab .loading-count {{ color: {c['business_text']}; }}
+
+/* ---------- Mobile ---------- */
+@media (min-width: 901px) {{
+  /* guide stays in view while the agent scrolls the email and the draft */
+  .row:has(.gr-accordion) > .column:last-child {{ position: sticky; top: 12px; align-self: flex-start; }}
+}}
+@media (max-width: 900px) {{
+  .row:has(.gr-accordion) {{ flex-direction: column; }}
+  .row:has(.gr-accordion) > .column {{ width: 100%; min-width: 0 !important; }}
+}}
+@media (max-width: 640px) {{
+  .app-header {{ flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }}
+  .app-header img.logo {{ height: 44px; }}
+  .app-header h1 {{ font-size: 20px; }}
+  .hitl-label {{ font-size: 0.8rem; }}
+  .business-tab {{ padding: 10px; }}
+}}
 """

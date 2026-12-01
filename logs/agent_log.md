@@ -1232,3 +1232,24 @@ impo |
 | 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && SP=/private/tmp/c |
 | 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && SP=/private/tmp/c |
 | 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-12-01 17:22 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git branch --show |
+| 2026-12-01 17:23 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 260,330p a |
+| 2026-12-01 17:23 | Bash | cd /opt/anaconda3/envs/bootcamp-env/lib/python3.11/site-packages/gradio/templates/frontend/assets 2>/dev/null // cd $(/o |
+| 2026-12-01 17:23 | Bash | cd /opt/anaconda3/envs/bootcamp-env/lib/python3.11/site-packages/gradio/templates/frontend/assets && grep -rhoE '\.wrap\ |
+| 2026-12-01 17:23 | Bash | cd /opt/anaconda3/envs/bootcamp-env/lib/python3.11/site-packages/gradio/templates/frontend/assets && f=$(grep -l 'eta-ba |
+| 2026-12-01 17:23 | Bash | python3 - <<'EOF'
+def L(h):
+    h=h.lstrip('#');r=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    r=[x/12.92 if x<=0.03928 e |
+| 2026-12-01 17:24 | Bash | cd /opt/anaconda3/envs/bootcamp-env/lib/python3.11/site-packages/gradio/templates/frontend/assets && grep -lE 'gr-group' |
+| 2026-12-01 17:24 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/1 |
+| 2026-12-01 17:25 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/1 |
+| 2026-12-01 17:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && S=/private/tmp/cl |
+| 2026-12-01 17:25 | Bash | /opt/anaconda3/envs/bootcamp-env/bin/python -c "
+import inspect, gradio as gr
+p=set(inspect.signature(gr.themes.Base.set |
+| 2026-12-01 17:25 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
+| 2026-12-01 17:26 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/1 |
+| 2026-12-01 17:26 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
+| 2026-12-01 17:27 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
+| 2026-12-01 17:27 | Bash | S=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |
