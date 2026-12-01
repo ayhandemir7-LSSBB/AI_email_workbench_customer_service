@@ -1374,3 +1374,5 @@ for m in [' |
 p='board.md'; t=open(p,encoding='utf-8').read()
 old='step 2d how-t |
 | 2026-12-01 20:52 | Bash | pkill -f "scratchpad/launch.py"; M="/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-D |
+| 2026-12-01 20:56 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git status --shor |
+| 2026-12-01 20:56 | Bash | M="/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfactio |
