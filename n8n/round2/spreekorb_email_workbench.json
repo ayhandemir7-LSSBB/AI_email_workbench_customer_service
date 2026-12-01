@@ -68,7 +68,7 @@
     {
       "parameters": {
         "content": "## Approve, Save after edit, Reject: save\nApproved, Edited or Rejected; handling_seconds = decided_at - locked_at (department level, no person). Guide feedback optional.",
-        "height": 420,
+        "height": 452,
         "width": 1900,
         "color": 5
       },
@@ -77,8 +77,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2928,
-        1088
+        -1008,
+        592
       ]
     },
     {
@@ -101,7 +101,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "5tn9F83jYZstPPDI",
-          "name": "Spreekorb webhook secret"
+          "name": "X-Spreekorb-Secret"
         }
       }
     },
@@ -601,8 +601,8 @@
       "waitBetweenTries": 2000,
       "credentials": {
         "openAiApi": {
-          "id": "mTPrW5zI037tiOyC",
-          "name": "OpenAi - Fix My Process"
+          "id": "gG2AaRJazeJKe9cH",
+          "name": "OpenAi_API_Key_ayhandemir"
         }
       }
     },
@@ -953,8 +953,8 @@
       "waitBetweenTries": 2000,
       "credentials": {
         "openAiApi": {
-          "id": "mTPrW5zI037tiOyC",
-          "name": "OpenAi - Fix My Process"
+          "id": "gG2AaRJazeJKe9cH",
+          "name": "OpenAi_API_Key_ayhandemir"
         }
       }
     },
@@ -1110,8 +1110,8 @@
       "waitBetweenTries": 2000,
       "credentials": {
         "openAiApi": {
-          "id": "mTPrW5zI037tiOyC",
-          "name": "OpenAi - Fix My Process"
+          "id": "gG2AaRJazeJKe9cH",
+          "name": "OpenAi_API_Key_ayhandemir"
         }
       }
     },
@@ -1131,7 +1131,7 @@
     },
     {
       "parameters": {
-        "jsCode": "\n// Links only from the retrieved procedure (allowlist). The code writes the guide text, so a link can never be invented.\nconst p = $('Pick Procedure').first().json;\nconst g = $json.output || {};\nconst allowed = new Set(p.procedure.text.match(/https:\\/\\/ops\\.spreekorb\\.example\\/[\\w\\/-]+/g) || []);\nconst flags = [];\nconst steps = (g.steps || []).slice(0, 8).map((s, i) => {\n  let link = String(s.link || '').trim();\n  if (link && !allowed.has(link)) { flags.push(`link removed in step ${i + 1}`); link = ''; }\n  return { text: String(s.text || '').replace(/\\u2014/g, ',').trim(), link };\n}).filter(s => s.text);\nif (!steps.length) flags.push('no steps returned, open the procedure in the PDF');\nconst md = [\n  `### ${p.procedure.procedure_id} ${p.procedure.title}`,\n  `${p.procedure.department} · match ${p.score}`,\n  g.why ? `**Why this procedure:** ${g.why}` : '',\n  steps.map((s, i) => `${i + 1}. ${s.text}${s.link ? ` [Open](${s.link})` : ''}`).join('\\n'),\n  g.check_draft ? `**Check the draft:** ${g.check_draft}` : '',\n  g.escalate ? `**Escalate when:** ${g.escalate}` : '',\n  flags.length ? `> Note: ${flags.join('; ')}` : '',\n].filter(Boolean).join('\\n\\n');\nreturn [{ json: {\n  id: $('Guide Saved?').first(1).json.id, guide_steps: md,\n  guide_links: [...new Set(steps.map(s => s.link).filter(Boolean))].join('\\n'),\n  guide_sources: `${p.procedure.procedure_id} · ${p.procedure.source_pdf}`, guide_score: p.score,\n} }];\n"
+        "jsCode": "// Links only from the retrieved procedure (allowlist). The code writes the guide text, so a link can never be invented.\nconst p = $('Pick Procedure').first().json;\nconst g = $json.output || {};\nconst allowed = new Set(p.procedure.text.match(/https:\\/\\/ops\\.spreekorb\\.example\\/[\\w\\/-]+/g) || []);\nconst flags = [];\nconst steps = (g.steps || []).slice(0, 8).map((s, i) => {\n  let link = String(s.link || '').trim();\n  if (link && !allowed.has(link)) { flags.push(`link removed in step ${i + 1}`); link = ''; }\n  return { text: String(s.text || '').replace(/\\u2014/g, ',').trim(), link };\n}).filter(s => s.text);\nif (!steps.length) flags.push('no steps returned, open the procedure in the PDF');\nconst md = [\n  `### ${p.procedure.procedure_id} ${p.procedure.title}`,\n  `${p.procedure.department} · ${Math.round(p.score * 100)}% match`,\n  g.why ? `**Why this procedure:** ${g.why}` : '',\n  steps.map((s, i) => `${i + 1}. ${s.text}${s.link ? ` [Open](${s.link})` : ''}`).join('\\n'),\n  g.check_draft ? `**Check the draft:** ${g.check_draft}` : '',\n  g.escalate ? `**Escalate when:** ${g.escalate}` : '',\n  flags.length ? `> Note: ${flags.join('; ')}` : '',\n].filter(Boolean).join('\\n\\n');\nreturn [{ json: {\n  id: $('Guide Saved?').first(1).json.id, guide_steps: md,\n  guide_links: [...new Set(steps.map(s => s.link).filter(Boolean))].join('\\n'),\n  guide_sources: `${p.procedure.procedure_id} · ${p.procedure.source_pdf}`, guide_score: p.score,\n} }];"
       },
       "id": "490e24c3-9800-4add-be02-28925832df6a",
       "name": "Check Links",
@@ -1319,7 +1319,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "5tn9F83jYZstPPDI",
-          "name": "Spreekorb webhook secret"
+          "name": "X-Spreekorb-Secret"
         }
       }
     },
@@ -1575,14 +1575,14 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
-        -2912,
-        1328
+        -992,
+        832
       ],
       "webhookId": "1fab90a6-b7d2-4bc2-b419-f74183a85ffc",
       "credentials": {
         "httpHeaderAuth": {
           "id": "5tn9F83jYZstPPDI",
-          "name": "Spreekorb webhook secret"
+          "name": "X-Spreekorb-Secret"
         }
       }
     },
@@ -1635,8 +1635,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -2688,
-        1328
+        -768,
+        832
       ]
     },
     {
@@ -1659,8 +1659,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        -2464,
-        1328
+        -544,
+        832
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1681,8 +1681,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2256,
-        1328
+        -336,
+        832
       ]
     },
     {
@@ -1807,8 +1807,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        -2032,
-        1328
+        -112,
+        832
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1831,8 +1831,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        -1808,
-        1328
+        112,
+        832
       ]
     },
     {
@@ -2064,7 +2064,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "5tn9F83jYZstPPDI",
-          "name": "Spreekorb webhook secret"
+          "name": "X-Spreekorb-Secret"
         }
       }
     },
@@ -2257,8 +2257,8 @@
       "waitBetweenTries": 2000,
       "credentials": {
         "openAiApi": {
-          "id": "mTPrW5zI037tiOyC",
-          "name": "OpenAi - Fix My Process"
+          "id": "gG2AaRJazeJKe9cH",
+          "name": "OpenAi_API_Key_ayhandemir"
         }
       }
     },
@@ -3050,7 +3050,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "b307132f-6c5b-4e3d-ab9f-531a7dda5ef0",
+  "versionId": "95a81e9a-6778-4547-a400-b56b9c297375",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
