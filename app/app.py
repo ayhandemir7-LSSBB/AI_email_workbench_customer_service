@@ -310,8 +310,12 @@ def build_app():
         gr.HTML(header_html())
 
         with gr.Tab("Email queue"):
-            q_dept = gr.Dropdown(DEPARTMENTS, value=DEPARTMENTS[0], label="Department")
-            q_bring = gr.Button("Bring new email", variant="primary")
+            with gr.Row(elem_classes="sk-intro"):  # inputs left, how-to panel right (R2-06b step 2d)
+                with gr.Column(elem_classes="sk-intro-inputs"):
+                    q_dept = gr.Dropdown(DEPARTMENTS, value=DEPARTMENTS[0], label="Department")
+                    q_bring = gr.Button("Bring new email", variant="primary")
+                with gr.Column(elem_classes="sk-intro-guide"):
+                    gr.HTML(ui_style.GUIDE_QUEUE)
             q = build_workbench()
 
             def bring_new_email(dept):
@@ -321,11 +325,15 @@ def build_app():
             wire_workbench(q, "queue", q_dept)
 
         with gr.Tab("Write or paste"):
-            p_dept = gr.Dropdown(DEPARTMENTS, value=DEPARTMENTS[0], label="Department")
-            gr.HTML(msg("Synthetic test emails only. No real personal data, and no names in notes."))  # GDPR before-test item (R2-12)
-            p_subject = gr.Textbox(label="Subject")
-            p_body = gr.Textbox(label="Email text", lines=8)
-            p_get = gr.Button("Get draft", variant="primary")
+            with gr.Row(elem_classes="sk-intro"):  # inputs left, how-to panel right (R2-06b step 2d)
+                with gr.Column(elem_classes="sk-intro-inputs"):
+                    p_dept = gr.Dropdown(DEPARTMENTS, value=DEPARTMENTS[0], label="Department")
+                    gr.HTML(msg("Synthetic test emails only. No real personal data, and no names in notes."))  # GDPR before-test item (R2-12)
+                    p_subject = gr.Textbox(label="Subject")
+                    p_body = gr.Textbox(label="Email text", lines=8)
+                    p_get = gr.Button("Get draft", variant="primary")
+                with gr.Column(elem_classes="sk-intro-guide"):
+                    gr.HTML(ui_style.GUIDE_PASTE)
             p = build_workbench()
 
             def get_draft(dept, subject, body):
@@ -346,8 +354,12 @@ def build_app():
                 r_unlock = gr.Button("Unlock", variant="primary")
                 r_lock_msg = gr.HTML()
             with gr.Group(visible=False) as r_content:
-                r_scope = gr.Dropdown(SCOPES, value="All", label="Scope")
-                r_create = gr.Button("Create report", variant="primary")
+                with gr.Row(elem_classes="sk-intro"):  # inputs left, how-to panel right (R2-06b step 2d)
+                    with gr.Column(elem_classes="sk-intro-inputs"):
+                        r_scope = gr.Dropdown(SCOPES, value="All", label="Scope")
+                        r_create = gr.Button("Create report", variant="primary")
+                    with gr.Column(elem_classes="sk-intro-guide"):
+                        gr.HTML(ui_style.GUIDE_REVIEW)
                 r_loading = gr.HTML()
                 r_status = gr.HTML()
                 r_report = gr.Markdown()

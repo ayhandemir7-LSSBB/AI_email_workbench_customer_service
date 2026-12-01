@@ -3,6 +3,7 @@
 # R2-06b step 2 "Look": Spreekorb brand colours (brand/SPREEKORB_ASSETS_README.txt).
 # R2-06b step 2b "Fixes": inputs keep their width, button captions, readable Business review.
 # R2-06b step 2c: decision buttons aligned (same width, height, border), header logo without the white pill.
+# R2-06b step 2d: "How to use" panels next to the inputs of each tab (guide_html, GUIDE_* texts, .sk-intro row).
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -114,7 +115,7 @@ THEME = gr.themes.Soft(
 # The CSS is an f-string: {{ and }} are real CSS braces, {c['...']} inserts a colour token.
 CSS = f"""
 /* =====================================================================
-   WORKBENCH SELECTORS (Gradio 6 DOM, no elem_classes in app.py)
+   WORKBENCH SELECTORS (Gradio 6 DOM; app.py sets only the classes business-tab and sk-intro*)
    If Gradio changes its HTML, only this block needs a look.
    - workbench row   = .row:has(.gr-accordion)   (the only row with the guide feedback accordion)
    - left column     = .row:has(.gr-accordion) > .column:nth-child(1 of .column)   (email + draft + buttons)
@@ -129,12 +130,12 @@ CSS = f"""
    - tab 1 Email queue    = .tabitem:nth-child(1 of .tabitem)
    - tab 2 Write or paste = .tabitem:nth-child(2 of .tabitem):not(.business-tab)
    - tab 3 Business review = .business-tab   (elem_classes in app.py)
-   INPUTS (step 2b: same width and place before and after a result)
-   - tab 1 and 2: tab > .column > .form (Department; Subject + Email text) and > button (Bring new email, Get draft)
-   - tab 2 synthetic-data note = tab > .column > .form + .block   (the HTML block right after Department)
+   INPUTS (step 2d: same width and place before and after a result)
+   - every tab: .sk-intro row (elem_classes in app.py) = .sk-intro-inputs column (inputs) + .sk-intro-guide column (guide)
+     tab 1: Department + Bring new email; tab 2: Department, synthetic-data note, Subject, Email text, Get draft;
+     Business review: Scope + Create report (inside the content group)
    - Business review lock group    = .business-tab > .column > .gr-group:has(input[type="password"])
    - Business review content group = .business-tab > .column > .gr-group:not(:has(input[type="password"]))
-     Scope = its .styler > .form, Create report = its .styler > button.primary
    - report markdown = content group .md; a chart = .md > p:has(> img:only-child)
    ===================================================================== */
 
@@ -172,18 +173,30 @@ button[role="tab"][aria-selected="true"], .tab-container button.selected {{
   border-bottom: 3px solid var(--sk-primary) !important; }}
 button[role="tab"] {{ color: var(--sk-muted); }}
 
-/* ---------- Inputs: same width and place before and after a result (step 2b) ---------- */
-/* Only the input blocks. Not the workbench row, status, loading, report or Notion button. */
-.tabitem:nth-child(1 of .tabitem) > .column > .form,
-.tabitem:nth-child(1 of .tabitem) > .column > button,
-.tabitem:nth-child(2 of .tabitem):not(.business-tab) > .column > .form,
-.tabitem:nth-child(2 of .tabitem):not(.business-tab) > .column > .form + .block,
-.tabitem:nth-child(2 of .tabitem):not(.business-tab) > .column > button {{
-  width: 100% !important; max-width: var(--sk-input-width) !important; margin-inline: auto !important; }}
-.business-tab > .column > .gr-group:has(input[type="password"]),
-.business-tab > .column > .gr-group:not(:has(input[type="password"])) .styler > .form,
-.business-tab > .column > .gr-group:not(:has(input[type="password"])) .styler > button.primary {{
+/* ---------- Inputs + how-to panel: same width and place before and after a result (step 2d) ---------- */
+/* One centred row per tab: inputs left, guide right, 390px each. It replaces the step 2b width rules.
+   The workbench, status, loading, report and Notion button stay below it, full width. */
+.sk-intro {{ width: 100% !important; max-width: 820px !important; margin-inline: auto !important;
+  gap: 24px !important; align-items: flex-start !important; justify-content: center !important;
+  flex-wrap: nowrap !important; }}
+.sk-intro > .column {{ flex: 0 1 var(--sk-input-width) !important; width: var(--sk-input-width) !important;
+  min-width: 0 !important; }}
+/* Business review lock group (password + Unlock): as in step 2b */
+.business-tab > .column > .gr-group:has(input[type="password"]) {{
   width: 100% !important; max-width: var(--sk-input-width-review) !important; margin-inline: auto !important; }}
+
+/* How-to panel card (guide_html below): light info card, compact */
+.sk-guide {{ background: var(--sk-info-bg); border: 1px solid var(--sk-mint); border-radius: 14px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.4; color: var(--sk-text); }}
+.sk-guide-title {{ font-weight: 800; color: var(--sk-primary); margin: 0 0 6px 0; }}
+.sk-guide-steps {{ list-style: none; margin: 0 !important; padding: 0 !important; }}
+.sk-guide-steps li {{ display: flex; align-items: flex-start; gap: 8px; margin: 0 0 4px 0 !important;
+  padding: 0 !important; color: var(--sk-text); }}
+.sk-guide-steps li::marker {{ content: none; }}
+.sk-guide-icon {{ flex: 0 0 auto; font-size: 18px; line-height: 1.1; }}
+.sk-guide-num {{ font-weight: 700; color: var(--sk-primary); }}
+.sk-guide b {{ font-weight: 700; color: var(--sk-text); }}
+.sk-guide-tip {{ margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--sk-mint); color: var(--sk-muted); }}
 
 /* ---------- Gradio's own loading overlay (our loader is .loading-box) ---------- */
 /* no timer, no ETA bar, no pulsing border, no grey shimmer. Error toasts stay as they are. */
@@ -384,6 +397,9 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 .business-tab > .column > .gr-group .loading-box {{ background: var(--sk-info-bg); color: var(--sk-primary);
   border-color: var(--sk-secondary); }}
 .business-tab > .column > .gr-group .loading-count {{ color: var(--sk-muted); }}
+/* how-to panel inside the paper card: the same light card as in tab 1 and 2 */
+.business-tab > .column > .gr-group .sk-guide {{ background: var(--sk-info-bg); color: var(--sk-text);
+  border: 1px solid var(--sk-mint); }}
 /* report: dark text, h2 in primary with a mint underline */
 .business-tab > .column > .gr-group .md {{ color: var(--sk-text); }}
 .business-tab > .column > .gr-group h2 {{ color: var(--sk-primary); border-bottom: 2px solid var(--sk-mint); }}
@@ -426,8 +442,46 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   .app-header h1 {{ font-size: 20px; }}
   .hitl-label {{ font-size: 0.8rem; }}
   .business-tab {{ padding: 10px; }}
+  /* how-to panels (step 2d): inputs first, then the guide, full width */
+  .sk-intro {{ flex-direction: column !important; flex-wrap: wrap !important; gap: 12px !important; }}
+  .sk-intro > .column {{ flex: 1 1 auto !important; width: 100% !important; }}
   /* decision buttons stack, full width, still equal (step 2c) */
   .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row {{ flex-wrap: wrap !important; }}
   .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button {{ flex: 1 1 100% !important; }}
 }}
 """
+
+
+# --- How-to panels (R2-06b step 2d): a small card next to the inputs of each tab ---
+# Display only. app.py shows them with gr.HTML(ui_style.GUIDE_QUEUE) and so on.
+def guide_html(title, steps, tip):
+    # title row, numbered steps (icon + text), one tip line. steps = [(icon, text), ...]
+    # The texts are fixed in this file (no user input), so <b> is allowed in them.
+    items = "".join(f'<li><span class="sk-guide-icon">{icon}</span>'
+                    f'<span><span class="sk-guide-num">{i}.</span> {text}</span></li>'
+                    for i, (icon, text) in enumerate(steps, 1))
+    return (f'<div class="sk-guide"><div class="sk-guide-title">{title}</div>'
+            f'<ol class="sk-guide-steps">{items}</ol>'
+            f'<div class="sk-guide-tip">{tip}</div></div>')
+
+
+GUIDE_QUEUE = guide_html("👉 How to use the email queue", [
+    ("📂", "Pick your <b>department</b>."),
+    ("📬", "Click <b>Bring new email</b>: the oldest open email is reserved for you for 30 min."),
+    ("📖", "Read the <b>email</b>, the <b>AI draft</b> and the <b>how-to guide</b>."),
+    ("✅", "<b>Edit with AI</b> or type yourself, then <b>Approve</b> or <b>Reject</b>. The next email loads.")],
+    "🔒 Nothing is sent automatically. A person decides.")
+
+GUIDE_PASTE = guide_html("👉 How to test with your own email", [
+    ("📂", "Pick the <b>department</b> the email belongs to."),
+    ("📝", "Write or paste a <b>synthetic</b> email: subject and text, no real names."),
+    ("⚡", "Click <b>Get draft</b> and wait about 15 seconds."),
+    ("✅", "Check the draft and the guide, then <b>Approve</b> or <b>Reject</b>. The form clears.")],
+    "🧪 For testing: it is saved to the review queue like a queue email.")
+
+GUIDE_REVIEW = guide_html("👉 How to create a department review", [
+    ("🎯", "Choose a <b>scope</b>: all departments or one."),
+    ("📊", "Click <b>Create report</b>: the numbers come from code, the summary from AI."),
+    ("📖", "Read the KPIs, contact reasons and charts here."),
+    ("🔗", "Click <b>Open in Notion</b> to share the one-pager.")],
+    "🛡️ Department level only. No agent names.")
