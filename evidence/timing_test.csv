@@ -1,0 +1,31 @@
+test_date,tester,tester_profile,order,block,email_id,language,mode,seconds,minutes,outcome,reply_ok,notes
+2026-12-01,T1,"volunteer neighbour, no customer service experience",1,first,S05,de,manual,348,5.8,Manual reply,Yes,"reading email, checking policy, finding the correct process, then logging in, finding order and checking data. Only then i could write email in multiple screen passes"
+2026-12-01,T1,"volunteer neighbour, no customer service experience",2,first,S11,de,manual,611,10.2,Manual reply,Yes,"it is a complicated case, needed multiple tools to be able to write the correct answer"
+2026-12-01,T1,"volunteer neighbour, no customer service experience",3,first,S20,en,manual,439,7.3,Manual reply,Yes,"producct pages, and details consume lots of time"
+2026-12-01,T1,"volunteer neighbour, no customer service experience",4,first,S24,en,manual,843,14.1,Manual reply,Yes,"had 3 operational steps, so it took time"
+2026-12-01,T1,"volunteer neighbour, no customer service experience",5,first,S40,en,manual,961,16.0,Manual reply,Yes,needed a few tools and correct email writing
+2026-12-01,T1,"volunteer neighbour, no customer service experience",6,second,S44,en,ai,223,3.7,Approved,Yes,easy
+2026-12-01,T1,"volunteer neighbour, no customer service experience",7,second,S47,de,ai,207,3.5,Edited,Yes,structure fixed
+2026-12-01,T1,"volunteer neighbour, no customer service experience",8,second,S52,en,ai,344,5.7,Edited,Yes,added instructions and receive a notification after
+2026-12-01,T1,"volunteer neighbour, no customer service experience",9,second,S57,de,ai,380,6.3,Approved,Yes,had to create a form for legal because of risky email
+2026-12-01,T1,"volunteer neighbour, no customer service experience",10,second,S60,en,ai,108,1.8,Approved,Yes,easy feedback
+2026-12-01,T2,"volunteer neighbour, no customer service experience",1,first,S05,de,ai,114,1.9,Approved,Yes,easy workflow
+2026-12-01,T2,"volunteer neighbour, no customer service experience",2,first,S11,de,ai,184,3.1,Edited,Yes,added details
+2026-12-01,T2,"volunteer neighbour, no customer service experience",3,first,S20,en,ai,203,3.4,Approved,Yes,"needed some additional checks, easy access"
+2026-12-01,T2,"volunteer neighbour, no customer service experience",4,first,S24,en,ai,281,4.7,Approved,Yes,easy access to 3 internal tools
+2026-12-01,T2,"volunteer neighbour, no customer service experience",5,first,S40,en,ai,305,5.1,Edited,Yes,needed details
+2026-12-01,T2,"volunteer neighbour, no customer service experience",6,second,S44,en,manual,318,5.3,Manual reply,Yes,easy wf
+2026-12-01,T2,"volunteer neighbour, no customer service experience",7,second,S47,de,manual,324,5.4,Manual reply,Yes,easy wf
+2026-12-01,T2,"volunteer neighbour, no customer service experience",8,second,S52,en,manual,712,11.9,Manual reply,Yes,had to find isntructions online
+2026-12-01,T2,"volunteer neighbour, no customer service experience",9,second,S57,de,manual,968,16.1,Manual reply,Yes,"legal case, had to trigger few tickets"
+2026-12-01,T2,"volunteer neighbour, no customer service experience",10,second,S60,en,manual,253,4.2,Manual reply,Yes,simple case
+2026-12-01,T3,"volunteer neighbour, no customer service experience",1,first,S44,en,manual,344,5.7,Manual reply,Yes,simple case
+2026-12-01,T3,"volunteer neighbour, no customer service experience",2,first,S47,de,manual,313,5.2,Manual reply,Yes,simple case
+2026-12-01,T3,"volunteer neighbour, no customer service experience",3,first,S52,en,manual,541,9.0,Manual reply,Yes,googled isntructions
+2026-12-01,T3,"volunteer neighbour, no customer service experience",4,first,S57,de,manual,793,13.2,Manual reply,Yes,"legal case, risky to answer"
+2026-12-01,T3,"volunteer neighbour, no customer service experience",5,first,S60,en,manual,186,3.1,Manual reply,Yes,simple case
+2026-12-01,T3,"volunteer neighbour, no customer service experience",6,second,S05,de,ai,128,2.1,Approved,Yes,easy acces to the portal that i can check the data
+2026-12-01,T3,"volunteer neighbour, no customer service experience",7,second,S11,de,ai,162,2.7,Edited,Yes,had to edit the email to give more details after reserarch
+2026-12-01,T3,"volunteer neighbour, no customer service experience",8,second,S20,en,ai,197,3.3,Approved,Yes,good how to guide
+2026-12-01,T3,"volunteer neighbour, no customer service experience",9,second,S24,en,ai,315,5.2,Approved,Yes,easy routing to the tools
+2026-12-01,T3,"volunteer neighbour, no customer service experience",10,second,S40,en,ai,277,4.6,Edited,Yes,had to add estiamte details to email
