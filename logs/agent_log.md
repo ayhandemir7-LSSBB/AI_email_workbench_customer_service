@@ -979,3 +979,71 @@ impo |
 | 2026-12-01 10:20 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/en |
 | 2026-12-01 10:20 | Bash | cat "/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfact |
 | 2026-12-01 10:20 | Bash | cd "/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfacti |
+| 2026-12-01 10:24 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat specs/R2-07_e |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat evidence/timi |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat board.md / he |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat decisions/dec |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls -a; ls .venv/b |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -rl "Product |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat dashboard/dat |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n -i -E "qu |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 8,40p n8n/ |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 30,42p kno |
+| 2026-12-01 10:25 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-12-01 10:26 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-12-01 10:26 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat evidence/test |
+| 2026-12-01 10:28 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat .gitignore; g |
+| 2026-12-01 10:34 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 10:34 | Bash | cat "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/.claude/hooks/guard. |
+| 2026-12-01 10:35 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:35 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:35 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-12-01 10:35 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-12-01 10:35 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:35 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git diff --stat;  |
+| 2026-12-01 10:35 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat evidence/stre |
+| 2026-12-01 10:36 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:36 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:36 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git diff board.md |
+| 2026-12-01 10:36 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:36 | Edit | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |
+| 2026-12-01 10:36 | Bash | cd "/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfacti |
+| 2026-12-01 10:44 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:44 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:44 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:45 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 10:45 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:49 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-12-01 10:49 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls -l evidence/ti |
+| 2026-12-01 10:49 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && /opt/anaconda3/bi |
+| 2026-12-01 10:50 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:51 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 24,31p kno |
+| 2026-12-01 10:52 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 10:52 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:52 | Edit | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 10:52 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:52 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 1,6p evide |
+| 2026-12-01 10:54 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:54 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:55 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat -n evidence/t |
+| 2026-12-01 10:55 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 38p compli |
+| 2026-12-01 10:56 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 10:56 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:56 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:57 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -rn -i "clas |
+| 2026-12-01 10:57 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 222p compl |
+| 2026-12-01 10:58 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 10:58 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 10:58 | Bash | cd "/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfacti |
+| 2026-12-01 10:59 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 145,153p c |
+| 2026-12-01 10:59 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 182p compl |
+| 2026-12-01 11:00 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 11:00 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 11:02 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n "One real |
+| 2026-12-01 11:02 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 205,212p c |
+| 2026-12-01 11:02 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && for n in 73 81 17 |
+| 2026-12-01 11:02 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/4 |
+| 2026-12-01 11:02 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |
+| 2026-12-01 11:03 | Bash | SP="/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadopti |

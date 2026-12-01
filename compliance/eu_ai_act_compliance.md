@@ -70,7 +70,7 @@ Our assessment finds no high-risk use case, so the high-risk duties do not apply
 
 | Obligation | Applies to us? | Why (our assessment) | How we meet it |
 |---|---|---|---|
-| Art. 4 AI literacy | Yes | Spreekorb is provider and deployer (Annex A1); applies since 2 Feb 2025 (White & Case) | Team guide R2-14 and training before use (works agreement section 6); planned, not done (Annex A2, A3) |
+| Art. 4 AI literacy | Yes | Spreekorb is provider and deployer (Annex A1); applies since 2 Feb 2025 (White & Case) | Team guide R2-14 done (knowledgebase/09_how_to_review_an_ai_draft.pdf, 1 Dec 2026); training before use (works agreement section 6) planned, not done (Annex A2, A3) |
 | Art. 5 prohibited practices | No | None of the use cases does a listed practice (step 2) | Red lines in the classification table |
 | Art. 50 transparency | Yes, as a precaution | Customers do not interact with the AI directly; Art. 50(2) marking of AI-drafted text is open | App label on every draft, review page label, optional reply line (section Art. 50 transparency below) |
 | Art. 6(4) documentation of the Art. 6(3) assessment, and registration | Documentation: voluntary now. Registration: open point for counsel | Lewis Silkin: providers document their Art. 6(3) assessment before placing on the market, and registration remains. Both apply only if a use case counts as Annex III (the article number 6(4) is our reading). Our reading: UC1 is outside Annex III, UC2 and UC3 outside point 4 | This file is the documented assessment (Risk classification). Exact registration duty: open point for legal counsel |
@@ -78,7 +78,7 @@ Our assessment finds no high-risk use case, so the high-risk duties do not apply
 | Art. 10 data and data governance | No, voluntary | Not high-risk | Synthetic test sets with a tuning and held-out split (data/README.md, langsmith/monitoring_note.md) |
 | Art. 11 technical documentation | No, voluntary | Not high-risk | Technical Documentation Outline below |
 | Art. 12 record-keeping (logs) | No, voluntary | Not high-risk | Logging section below |
-| Art. 13 transparency and instructions for use | No, voluntary | Not high-risk | n8n/round2/workflow_documentation.md, app/mvp_documentation.md; team guide R2-14 to write |
+| Art. 13 transparency and instructions for use | No, voluntary | Not high-risk | n8n/round2/workflow_documentation.md, app/mvp_documentation.md; team guide R2-14 (knowledgebase/09_how_to_review_an_ai_draft.pdf, done 1 Dec 2026) |
 | Art. 14 human oversight | No, voluntary | Not high-risk | Human oversight section below: a person decides every email |
 | Art. 15 accuracy, robustness, cybersecurity | No, voluntary | Not high-risk | Code checks, threshold 0.55, stress test, error handler, header auth; app login missing (Annex A3) |
 | Art. 26 deployer duties for high-risk systems | No, voluntary | Not high-risk | Planned: training before use (Annex A2), logs 90 days proposed (voluntary; a high-risk duty would ask for longer, our reading), works council informed in the draft only (works agreement section 4) |
@@ -146,9 +146,9 @@ Art. 50 transparency obligations apply since 2 August 2026 (Goodwin, see Legal b
 | Held-out test (Round 1, prompt v5) | 20 held-out synthetic emails: queue 85%, priority within one level 95% (measured) | langsmith/monitoring_note.md, strategy/use_case_definition.md | Done |
 | Smoke test (Workbench) | 4 test emails (T1 to T4; T1b is a re-run): AI queue and guide procedure right in all 4 (measured) | evidence/workbench_smoke_test.csv | Done |
 | Stress test (8 hard emails) | AI queue right in 6 of 8; v5 draft missed 2 critical escalations (H6, H7), the guide caught both | evidence/hard_emails.csv, evidence/stress_test_results.csv | Done; fix in prompt v6 (D5) |
-| Threshold calibration | 0.55 separates the off-topic case (0.503) from the lowest correct match (0.615); n = 12, provisional | n8n/round2/workflow_documentation.md | Done, re-check with R2-07 |
+| Threshold calibration | 0.55 separates the off-topic case (0.503) from the lowest correct match (0.615); n = 12, provisional | n8n/round2/workflow_documentation.md; evidence/stress_test.md | Done; re-checked on 16 held-out app runs (R2-07): lowest correct 0.689, no false no-match; still provisional (one off-topic case) |
 | Render smoke test | Email queue, Write or paste and Business review worked end to end | app/mvp_documentation.md (30 Nov 2026) | Done |
-| Timing test (2 to 3 testers, with and without the AI draft) | Handling time per mode and language | specs/R2-07_evidence.md, evidence/tester_briefing_privacy.md | To do (briefing ready) |
+| Timing test (3 volunteer lay testers, with and without the AI draft) | manual 8.8 vs app 3.8 min per email (mean, n = 15 runs per mode): 5.0 min saved per email (57%) (measured, self-timed, synthetic emails) | evidence/timing_test.md, evidence/timing_test.csv, evidence/tester_briefing_privacy.md | Done (1 Dec 2026); test evidence only, below the group of 5 (D6) |
 | Code checks on every draft and rewrite | Length, sign-off, em dash, banned phrases, placeholders; link allowlist | Draft Checks, Rewrite Checks, Check Links (n8n) | In place |
 | Human approval | A person approves, edits or rejects every email; nothing is sent automatically | Human oversight section | In place |
 
@@ -173,13 +173,13 @@ The Annex IV text of Regulation (EU) 2024/1689 could not be opened from EUR-Lex 
 
 1. **General description and intended purpose:** strategy/use_case_definition.md; app/mvp_documentation.md
    1.1 Provider, deployer and version: Annex A1; model and prompt version in the Airtable field model (gpt-4o-mini, prompt v5)
-   1.2 User interface and instructions for use: app/app.py, app/mvp_documentation.md; team guide R2-14 (to write before rollout)
+   1.2 User interface and instructions for use: app/app.py, app/mvp_documentation.md; team guide R2-14 (knowledgebase/09_how_to_review_an_ai_draft.pdf, done 1 Dec 2026)
 2. **System design and architecture:** n8n/round2/workflow_documentation.md; n8n/round2/spreekorb_email_workbench.json
    2.1 Prompt and knowledge base: n8n/triage_prompt.md (prompt v5, frozen); knowledgebase/kb_compiled.md
    2.2 Retrieval (how-to guide): knowledgebase/howto_index.csv; workflow_documentation.md, How-to upload and Pick Procedure threshold
    2.3 Data flow and third parties: compliance/gdpr_documentation.md, Data flow map
 3. **Data and test sets:** data/README.md; data/processed/spreekorb_emails_60.csv (synthetic, tuning and held-out split); langsmith/heldout_labels_v2.csv
-4. **Testing, validation and performance metrics:** langsmith/monitoring_note.md; langsmith/trace_summary.csv; evidence/workbench_smoke_test.csv; evidence/stress_test_results.csv; strategy/use_case_definition.md section 6; timing test (R2-07, to write before rollout)
+4. **Testing, validation and performance metrics:** langsmith/monitoring_note.md; langsmith/trace_summary.csv; evidence/workbench_smoke_test.csv; evidence/stress_test_results.csv; strategy/use_case_definition.md section 6; evidence/timing_test.md, evidence/stress_test.md and evidence/product_support_analysis.md (R2-07, 1 Dec 2026)
 5. **Human oversight:** this file, Mandatory requirements summary, Human oversight
 6. **Risk management:** this file, Annex A3; compliance/dpia_draft.md
 7. **Logging and monitoring in use:** this file, Logging; workflow_documentation.md, Errors; post-deployment monitoring plan for the pilot (to write before rollout)
@@ -207,7 +207,7 @@ Since 2 February 2025, providers and deployers take measures to support sufficie
 
 | Measure | What it covers | Source and status |
 |---|---|---|
-| Team guide "How to review an AI draft" | One page: what to check (facts, placeholders, tone, promises, links never in the reply), when to edit or reject, guide feedback | R2-14, knowledgebase/source/09_how_to_review_an_ai_draft.md (to do) |
+| Team guide "How to review an AI draft" | One page: what to check (facts, placeholders, tone, promises, links never in the reply), when to edit or reject, guide feedback | R2-14, knowledgebase/09_how_to_review_an_ai_draft.pdf (source: knowledgebase/source/09_how_to_review_an_ai_draft.md); done 1 Dec 2026 |
 | Training before use | What the assistant does, its limits, how to spot wrong drafts | Works agreement section 6 (04_works_agreement_ai.md) |
 | The guide's escalation steps | When in doubt, do not send: set "Needs team lead". No match: "No matching procedure. Ask your team lead before you act." | 03_reply_guardrails.md section 5; workflow_documentation.md |
 
@@ -227,7 +227,7 @@ Why it matters: "need training" was the top reason against an AI draft assistant
 | Logged fields go beyond works agreement section 5 (edit_prompts, edit_count, handling_seconds, reviewer_note, guide_score) | Logging the works council has not agreed | Extend section 5 or drop the fields | Spreekorb management and works council | Before rollout |
 | No deletion job for the 90-day retention (Airtable rows, n8n executions) | Logs kept longer than agreed | Scheduled deletion or anonymisation after the agreed period | Ayhan | With R2-12, before real data |
 | No-names rule in free text and the Errors table relies on an admin spot-check; an LLM error text can quote email content | Names or customer data stay in logs and reach OpenAI via agent notes | Remove names and email addresses by code before storing and before the review LLM call; keep the spot-check | Ayhan | Before real data |
-| Art. 4 measures planned, not done (team guide R2-14 to do, no training yet) | Agents use drafts without knowing the limits | Finish R2-14; training before use (works agreement section 6) | Ayhan; Spreekorb team leads | Before the pilot |
+| Art. 4 measures partly in place (team guide R2-14 done 1 Dec 2026; no training yet) | Agents use drafts without knowing the limits | Training before use (works agreement section 6), with the team guide R2-14 | Ayhan; Spreekorb team leads | Before the pilot |
 | Over-reliance on drafts (automation bias); pressure to use the tool | Agents approve without reading | Guide and training: read every draft; watch Approved % per department (UC2); opt-in pilot, 8 weeks, one team (works agreement sections 6, 7) | Spreekorb management and team leads | Pilot |
 | Use changes | Any per-agent reporting = new classification, toward Annex III point 4 | Re-run this assessment; works council first | Spreekorb management | Before any change of purpose |
 | Registration duty for self-assessed systems unclear (Omnibus) | A registration or documentation duty is missed if counsel reads UC2 or UC3 as inside Annex III | Legal check (Conformity Assessment Summary, registration note) | Spreekorb legal counsel | Before rollout |

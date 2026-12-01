@@ -1,0 +1,567 @@
+timing_email_id,email_id,subject,body,department,source,status,created,locked_at,decided_at,handling_seconds,ai_language,ai_queue,ai_priority,ai_reason,draft_reply,policy_sections,quality_flags,model,processed_at,guide_sources,guide_score,guide_steps,guide_links,edit_count,edit_prompts,edited,final_reply,reviewer_note,guide_useful,guide_why
+S05,P-4343,Anfrage zum Bestellstatus,"""Sehr geehrtes Spreekorb-Team,
+
+ich hoffe, es geht Ihnen gut. Ich habe am [Datum] eine Bestellung mit der Bestellnummer SPK-288389 aufgegeben und wollte mich erkundigen, wie der aktuelle Status meiner Bestellung ist. Ich wäre Ihnen sehr dankbar, wenn Sie mir Informationen über den Versand oder etwaige Verzögerungen zukommen lassen könnten.
+
+Vielen Dank im Voraus für Ihre Unterstützung.
+
+Mit freundlichen Grüßen,
+Sofie""",Customer Service,pasted,Approved,2026-12-01T07:57:22.000Z,2026-12-01T07:57:20.934Z,2026-12-01T07:58:22.301Z,61,de,Customer Service,medium,Anfrage zum Bestellstatus mit mittlerer Dringlichkeit.,"Hallo Sofie,
+
+deine Bestellung mit der Bestellnummer SPK-288389 wird derzeit bearbeitet. Wir prüfen den Versandstatus und melden uns innerhalb von 24 Stunden mit weiteren Informationen bei dir.
+
+Falls du noch Fragen hast, lass es uns wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,"gpt-4o-mini, prompt v5",2026-12-01T08:57:28.331+01:00,CS-01 · 05_howto_customer_service.pdf,0.771,"### CS-01 Order status question
+
+Customer Service · match 0.771
+
+**Why this procedure:** This procedure fits this email because the customer is inquiring about the status of their order.
+
+1. Look up the order number in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Check the status of the order.
+3. Add the current status and the expected delivery window to the reply.
+
+**Check the draft:** It has an [order number] or [date] placeholder where you must fill in the real fact.
+
+**Escalate when:** Escalate when the order is not found under the number or email address.",https://ops.spreekorb.example/orders/search,,,,"Hallo Sofie,
+
+deine Bestellung mit der Bestellnummer SPK-288389 wird derzeit bearbeitet. Wir prüfen den Versandstatus und melden uns innerhalb von 24 Stunden mit weiteren Informationen bei dir.
+
+Falls du noch Fragen hast, lass es uns wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,
+S11,P-4346,Stornierung meiner Bestellung,"""Hallo Spreekorb-Team,
+
+ich möchte meine Bestellung mit der Nummer SPK-709570 stornieren. Ich bin mir nicht sicher, ob das noch möglich ist, da sie möglicherweise schon versandt wurde. Ich hätte gerne eine Bestätigung, falls das noch machbar ist. 
+
+Danke und viele Grüße,
+Greta""",Customer Service,pasted,Edited,2026-12-01T08:01:55.000Z,2026-12-01T08:01:54.118Z,2026-12-01T08:03:01.137Z,67,de,Customer Service,high,Kunde möchte seine Bestellung stornieren und ist unsicher über den Status.,"Hallo Greta,
+
+deine Bestellung mit der Nummer SPK-709570 kann noch storniert werden, solange sie noch nicht versandt wurde. Ich werde den Status deiner Bestellung überprüfen und dir innerhalb von 24 Stunden eine Bestätigung zukommen lassen.
+
+Wenn du weitere Fragen hast, lass es mich wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice","Policy 3, Policy 2",,"gpt-4o-mini, prompt v5",2026-12-01T09:01:59.917+01:00,CS-03 · 05_howto_customer_service.pdf,0.76,"### CS-03 Cancellation before dispatch
+
+Customer Service · match 0.76
+
+**Why this procedure:** This procedure fits this email because the customer wants to cancel their order before it is dispatched.
+
+1. Open the order in OrderDesk and check the status. [Open](https://ops.spreekorb.example/orders/search)
+2. If it is not dispatched, cancel it in OrderDesk. [Open](https://ops.spreekorb.example/orders/cancel)
+3. Check that the status changed to 'Cancelled'.
+
+**Check the draft:** It does not confirm the cancellation before you have checked the status.
+
+**Escalate when:** The cancel button is blocked or the order is split into several parcels.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/orders/cancel",1,2026-12-01T08:02:57.212Z | warmer tone with more details about why,true,"Hallo Greta,
+
+deine Bestellung mit der Nummer SPK-709570 kann noch storniert werden, solange sie noch nicht versandt wurde. Ich werde den Status deiner Bestellung überprüfen, um sicherzustellen, dass wir die Stornierung rechtzeitig vornehmen können. Du erhältst innerhalb von 24 Stunden eine Bestätigung von mir.
+
+Wenn du weitere Fragen hast oder etwas unklar ist, lass es mich wissen. Ich helfe dir gerne weiter!
+
+Viele Grüße, dein Spreekorb Kundenservice",,,
+S20,P-4349,Request for Exchange - Wrong Size for Order SPK-098246,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to request an exchange for my recent order, SPK-098246. Unfortunately, the item I received is not the correct size for me. I would appreciate your guidance on how to proceed with this exchange process.
+
+Additionally, I would like to inquire whether you have any specific guidelines or policies regarding the return of items. Knowing this information would greatly assist me in ensuring a smooth exchange.
+
+Thank you for your time and assistance. I look forward to your prompt response.
+
+Best regards,
+Luca""",Returns and Exchanges,pasted,Approved,2026-12-01T08:05:51.000Z,2026-12-01T08:05:49.818Z,2026-12-01T08:06:27.845Z,38,en,Returns and Exchanges,medium,"The customer requests an exchange for the wrong size, which falls under returns and exchanges.","Hi Luca,
+
+you can exchange your item for the correct size within 30 days of delivery. Here’s how:
+1. Log into your account and go to My Spreekorb > Orders > Return.
+2. Create a return label and send the item back.
+
+Once we receive the item and check it, we will process your exchange. If you have any further questions, feel free to ask!
+
+Best wishes, Spreekorb Customer Service","Policy 4, Policy 5",,"gpt-4o-mini, prompt v5",2026-12-01T09:05:55.326+01:00,RE-02 · 06_howto_returns_exchanges.pdf,0.816,"### RE-02 Exchange for a different size or colour
+
+Returns and Exchanges · match 0.816
+
+**Why this procedure:** This procedure fits this email because the customer wants to exchange an item for a different size.
+
+1. Check in StockCheck whether the wanted size is available: [Open](https://ops.spreekorb.example/stock/search)
+2. If it is out of stock, note the restock date, if StockCheck shows one.
+3. Check the return window and exclusions as in RE-01.
+4. If the customer cannot create the label, create it in ReturnHub: [Open](https://ops.spreekorb.example/returns/label)
+
+**Check the draft:** It explains return plus new order and does not promise a reserved item or a restock date you have not checked.
+
+**Escalate when:** The customer asks to keep the item until the new one arrives, or asks for a price match.","https://ops.spreekorb.example/stock/search
+https://ops.spreekorb.example/returns/label",,,,"Hi Luca,
+
+you can exchange your item for the correct size within 30 days of delivery. Here’s how:
+1. Log into your account and go to My Spreekorb > Orders > Return.
+2. Create a return label and send the item back.
+
+Once we receive the item and check it, we will process your exchange. If you have any further questions, feel free to ask!
+
+Best wishes, Spreekorb Customer Service",,,
+S24,P-4354,Issue with Order SPK-631262 - Wrong Item Received,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to inform you that I received the wrong item with my recent order, SPK-631262. Instead of the item I selected, I received a completely different product. I would appreciate your assistance in resolving this issue.
+
+Additionally, I would like to request guidance on how to return the incorrect item and receive the correct one. Please let me know what steps I need to take to facilitate this process.
+
+Thank you for your attention to this matter. I look forward to your prompt response.
+
+Best regards,
+Omar""",Returns and Exchanges,pasted,Approved,2026-12-01T08:52:42.000Z,2026-12-01T08:52:41.199Z,2026-12-01T08:53:25.863Z,45,en,Returns and Exchanges,high,Customer received the wrong item and needs assistance with the return process.,"Hi Omar,
+
+I'm sorry to hear that you received the wrong item with your order SPK-631262. To return the incorrect item, please follow these steps:
+1. We will send you a free return label via email.
+2. Pack the item securely and attach the label.
+3. Drop it off at a DHL location.
+
+Once we receive the returned item, we will ship the correct one to you. If you have any further questions, feel free to ask.
+
+Best wishes, Spreekorb Customer Service","Policy 4, Policy 6",,"gpt-4o-mini, prompt v5",2026-12-01T09:52:46.475+01:00,RE-03 · 06_howto_returns_exchanges.pdf,0.873,"### RE-03 Wrong item received
+
+Returns and Exchanges · match 0.873
+
+**Why this procedure:** This procedure fits this email because the customer received the wrong item and needs assistance with the return process.
+
+1. Compare the ordered item with the customer's description in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Report the wrong item in ReturnHub to send a free return label to the customer. [Open](https://ops.spreekorb.example/returns/wrong-item)
+3. Check in StockCheck whether the correct item is in stock. [Open](https://ops.spreekorb.example/stock/search)
+
+**Check the draft:** It says a free return label is on its way and the correct item ships once it is in stock.
+
+**Escalate when:** If the correct item is discontinued, hand it to the team lead for a refund decision.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/returns/wrong-item
+https://ops.spreekorb.example/stock/search",,,,"Hi Omar,
+
+I'm sorry to hear that you received the wrong item with your order SPK-631262. To return the incorrect item, please follow these steps:
+1. We will send you a free return label via email.
+2. Pack the item securely and attach the label.
+3. Drop it off at a DHL location.
+
+Once we receive the returned item, we will ship the correct one to you. If you have any further questions, feel free to ask.
+
+Best wishes, Spreekorb Customer Service",,,
+S40,P-4356,Inquiry about Double Charge on Order SPK-795667,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to address a concern regarding my recent order (Order number: SPK-795667). I noticed that I was double charged for this order, which has caused some confusion on my end. Could you please investigate this matter and provide clarification on the charges?
+
+Additionally, I would like to request a refund for the extra charge. Your prompt assistance in resolving these issues would be greatly appreciated.
+
+Thank you for your help.
+
+Best regards,
+Tarek""",Billing and Payments,pasted,Edited,2026-12-01T08:55:10.000Z,2026-12-01T08:55:09.905Z,2026-12-01T08:56:14.141Z,64,en,Billing and Payments,high,Customer reports a double charge and requests a refund.,"Hi Tarek,
+
+Thank you for your message. I understand your concern regarding the double charge for your order SPK-795667. I will investigate this matter and get back to you shortly with clarification. Regarding the refund for the extra charge, I will ensure that it is processed as soon as we confirm the details.
+
+If you have any further questions in the meantime, feel free to reach out.
+
+Best wishes, Spreekorb Customer Service","Policy 5, Policy 7",,"gpt-4o-mini, prompt v5",2026-12-01T09:55:15.071+01:00,BP-01 · 07_howto_billing_payments.pdf,0.858,"### BP-01 Double charge
+
+Billing and Payments · match 0.858
+
+**Why this procedure:** This procedure fits this email as it addresses a double charge issue for the customer's order.
+
+1. Find the order and the payment method in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Check all payments for the order in PayDesk. [Open](https://ops.spreekorb.example/payments/search)
+3. If PayDesk shows two captured payments, report the double charge. [Open](https://ops.spreekorb.example/payments/duplicate-charge)
+4. Copy the PayDesk case number into the case note.
+
+**Check the draft:** It says we are checking the payments and names the next step. It does not state an amount or promise a refund before PayDesk confirms the double charge.
+
+**Escalate when:** The customer already opened a chargeback with the bank. Switch to BP-06.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/payments/search
+https://ops.spreekorb.example/payments/duplicate-charge",1,2026-12-01T08:56:07.477Z | tell the complexiyt and give estioamte times if possible,true,"Hi Tarek,
+
+I understand your concern regarding the double charge for your order SPK-795667. I will investigate this matter, which may take up to 3 working days, and get back to you with clarification. Once we confirm the details, the refund for the extra charge will be processed, typically within 1 to 2 working days.
+
+If you have any further questions in the meantime, feel free to reach out.
+
+Best wishes, Spreekorb Customer Service",,,
+S40,P-4359,Inquiry about Double Charge on Order SPK-795667,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to address a concern regarding my recent order (Order number: SPK-795667). I noticed that I was double charged for this order, which has caused some confusion on my end. Could you please investigate this matter and provide clarification on the charges?
+
+Additionally, I would like to request a refund for the extra charge. Your prompt assistance in resolving these issues would be greatly appreciated.
+
+Thank you for your help.
+
+Best regards,
+Tarek""",Billing and Payments,pasted,Edited,2026-12-01T08:58:42.000Z,2026-12-01T08:58:41.203Z,2026-12-01T08:59:07.110Z,26,en,Billing and Payments,high,"Customer reports a double charge and requests a refund, which falls under billing inquiries.","Hi Tarek,
+
+thank you for bringing this to our attention. We will investigate the double charge on your order SPK-795667 and provide clarification as soon as possible. If the extra charge is confirmed, we will initiate the refund process.
+
+You can expect an update from us within 12 hours. If you have any further questions in the meantime, feel free to reach out.
+
+Best wishes, Spreekorb Customer Service","Policy 5, Policy 7",,"gpt-4o-mini, prompt v5",2026-12-01T09:58:46.138+01:00,BP-01 · 07_howto_billing_payments.pdf,0.853,"### BP-01 Double charge
+
+Billing and Payments · match 0.853
+
+**Why this procedure:** This procedure fits this email because the customer reported a double charge for their order.
+
+1. Find the order and the payment method in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Check all payments for the order in PayDesk. [Open](https://ops.spreekorb.example/payments/search)
+3. If PayDesk shows two captured payments, report the double charge. [Open](https://ops.spreekorb.example/payments/duplicate-charge)
+4. Copy the PayDesk case number into the case note.
+
+**Check the draft:** It says we are checking the payments and names the next step.
+
+**Escalate when:** The customer already opened a chargeback with the bank.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/payments/search
+https://ops.spreekorb.example/payments/duplicate-charge",1,2026-12-01T08:59:03.539Z | add details,true,"Hi Tarek,
+
+we will investigate the double charge on your order SPK-795667 and provide clarification as soon as possible. If the extra charge is confirmed, we will initiate the refund process.
+
+You can expect an update from us within 12 hours. In the meantime, if you have any further questions or need assistance, feel free to reach out.
+
+Best wishes, Spreekorb Customer Service",,,
+S24,P-4362,Issue with Order SPK-631262 - Wrong Item Received,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to inform you that I received the wrong item with my recent order, SPK-631262. Instead of the item I selected, I received a completely different product. I would appreciate your assistance in resolving this issue.
+
+Additionally, I would like to request guidance on how to return the incorrect item and receive the correct one. Please let me know what steps I need to take to facilitate this process.
+
+Thank you for your attention to this matter. I look forward to your prompt response.
+
+Best regards,
+Omar""",Returns and Exchanges,pasted,Approved,2026-12-01T08:59:27.000Z,2026-12-01T08:59:26.311Z,2026-12-01T08:59:51.046Z,25,en,Returns and Exchanges,high,Customer received the wrong item and needs assistance with the return process.,"Hi Omar,
+
+I'm sorry to hear that you received the wrong item with your order SPK-631262. To return the incorrect item, please follow these steps:
+1. We will send you a free return label.
+2. Once we receive the returned item, we will ship the correct one to you.
+
+Please allow us a few days to process this. If you have any further questions, feel free to ask.
+
+Best wishes, Spreekorb Customer Service","Policy 4, Policy 6",,"gpt-4o-mini, prompt v5",2026-12-01T09:59:30.512+01:00,RE-03 · 06_howto_returns_exchanges.pdf,0.897,"### RE-03 Wrong item received
+
+Returns and Exchanges · match 0.897
+
+**Why this procedure:** This procedure fits this email because the customer received the wrong item and needs assistance with the return process.
+
+1. Compare the ordered item with the customer's description in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Report the wrong item in ReturnHub to send a free return label to the customer. [Open](https://ops.spreekorb.example/returns/wrong-item)
+3. Check in StockCheck whether the correct item is in stock. [Open](https://ops.spreekorb.example/stock/search)
+
+**Check the draft:** It says a free return label is on its way and the correct item ships once it is in stock.
+
+**Escalate when:** If the correct item is discontinued, hand it to the team lead for a refund decision.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/returns/wrong-item
+https://ops.spreekorb.example/stock/search",,,,"Hi Omar,
+
+I'm sorry to hear that you received the wrong item with your order SPK-631262. To return the incorrect item, please follow these steps:
+1. We will send you a free return label.
+2. Once we receive the returned item, we will ship the correct one to you.
+
+Please allow us a few days to process this. If you have any further questions, feel free to ask.
+
+Best wishes, Spreekorb Customer Service",,,
+S20,P-4364,Request for Exchange - Wrong Size for Order SPK-098246,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to request an exchange for my recent order, SPK-098246. Unfortunately, the item I received is not the correct size for me. I would appreciate your guidance on how to proceed with this exchange process.
+
+Additionally, I would like to inquire whether you have any specific guidelines or policies regarding the return of items. Knowing this information would greatly assist me in ensuring a smooth exchange.
+
+Thank you for your time and assistance. I look forward to your prompt response.
+
+Best regards,
+Luca""",Customer Service,pasted,Approved,2026-12-01T09:00:05.000Z,2026-12-01T09:00:04.190Z,2026-12-01T09:00:19.818Z,16,en,Returns and Exchanges,medium,The customer requests an exchange for the wrong size item from their order.,"Hi Luca,
+
+you can exchange your item for the correct size within 30 days of delivery. Here’s how:
+1. Log into your account and go to Mein Spreekorb > Bestellungen > Rücksendung to create a return label.
+2. Send the item back to us.
+
+Once we receive the returned item, we will process your exchange. If you have any further questions, feel free to ask.
+
+Best wishes, Spreekorb Customer Service",Policy 4,,"gpt-4o-mini, prompt v5",2026-12-01T10:00:08.776+01:00,RE-02 · 06_howto_returns_exchanges.pdf,0.808,"### RE-02 Exchange for a different size or colour
+
+Returns and Exchanges · match 0.808
+
+**Why this procedure:** This procedure fits this email because the customer wants to exchange an item for a different size.
+
+1. Return the item as Spreekorb has no direct exchange.
+2. Check if the wanted size is available in StockCheck. [Open](https://ops.spreekorb.example/stock/search)
+3. If it is out of stock, note the restock date if available.
+4. Check the return window and exclusions as in RE-01.
+5. If the customer cannot create the label, create it in ReturnHub. [Open](https://ops.spreekorb.example/returns/label)
+
+**Check the draft:** It explains return plus new order and does not promise a reserved item or a restock date you have not checked.
+
+**Escalate when:** The customer asks to keep the item until the new one arrives, or asks for a price match.","https://ops.spreekorb.example/stock/search
+https://ops.spreekorb.example/returns/label",,,,"Hi Luca,
+
+you can exchange your item for the correct size within 30 days of delivery. Here’s how:
+1. Log into your account and go to Mein Spreekorb > Bestellungen > Rücksendung to create a return label.
+2. Send the item back to us.
+
+Once we receive the returned item, we will process your exchange. If you have any further questions, feel free to ask.
+
+Best wishes, Spreekorb Customer Service",,,
+S11,P-4366,Stornierung meiner Bestellung,"""Hallo Spreekorb-Team,
+
+ich möchte meine Bestellung mit der Nummer SPK-709570 stornieren. Ich bin mir nicht sicher, ob das noch möglich ist, da sie möglicherweise schon versandt wurde. Ich hätte gerne eine Bestätigung, falls das noch machbar ist. 
+
+Danke und viele Grüße,
+Greta""",Customer Service,pasted,Edited,2026-12-01T09:00:32.000Z,2026-12-01T09:00:31.409Z,2026-12-01T09:00:53.993Z,23,de,Customer Service,high,"Der Kunde möchte seine Bestellung stornieren und ist unsicher, ob dies noch möglich ist.","Hallo Greta,
+
+du kannst deine Bestellung mit der Nummer SPK-709570 kostenlos stornieren, solange sie noch nicht versandt wurde. Ich werde den Status deiner Bestellung überprüfen und dir innerhalb von 24 Stunden eine Bestätigung senden.
+
+Wenn du weitere Fragen hast, lass es mich wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice","Policy 3, Policy 2",,"gpt-4o-mini, prompt v5",2026-12-01T10:00:34.303+01:00,CS-03 · 05_howto_customer_service.pdf,0.745,"### CS-03 Cancellation before dispatch
+
+Customer Service · match 0.745
+
+**Why this procedure:** This procedure fits this email because the customer wants to cancel their order.
+
+1. Open the order in OrderDesk and check the status. [Open](https://ops.spreekorb.example/orders/search)
+2. If it is not dispatched, cancel it in OrderDesk. [Open](https://ops.spreekorb.example/orders/cancel)
+3. Check that the status changed to ""Cancelled"".
+
+**Check the draft:** It does not confirm the cancellation before you have checked the status.
+
+**Escalate when:** The cancel button is blocked or the order is split into several parcels.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/orders/cancel",1,2026-12-01T09:00:50.473Z | warmer tone,true,"Hallo Greta,
+
+du kannst deine Bestellung mit der Nummer SPK-709570 kostenlos stornieren, solange sie noch nicht versandt wurde. Ich werde den Status deiner Bestellung überprüfen und dir innerhalb von 24 Stunden eine Bestätigung senden.
+
+Wenn du noch weitere Fragen hast oder ich dir irgendwie helfen kann, lass es mich einfach wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,
+S05,P-4369,Anfrage zum Bestellstatus,"""Sehr geehrtes Spreekorb-Team,
+
+ich hoffe, es geht Ihnen gut. Ich habe am [Datum] eine Bestellung mit der Bestellnummer SPK-288389 aufgegeben und wollte mich erkundigen, wie der aktuelle Status meiner Bestellung ist. Ich wäre Ihnen sehr dankbar, wenn Sie mir Informationen über den Versand oder etwaige Verzögerungen zukommen lassen könnten.
+
+Vielen Dank im Voraus für Ihre Unterstützung.
+
+Mit freundlichen Grüßen,
+Sofie""",Customer Service,pasted,Approved,2026-12-01T09:01:16.000Z,2026-12-01T09:01:15.290Z,2026-12-01T09:01:42.781Z,27,de,Customer Service,medium,Kunde fragt nach dem Status seiner Bestellung.,"Hallo Sofie,
+
+danke für deine Nachricht. Ich werde den Status deiner Bestellung mit der Bestellnummer SPK-288389 überprüfen und dir innerhalb von 24 Stunden ein Update geben.
+
+Wenn du weitere Fragen hast, lass es mich wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,"gpt-4o-mini, prompt v5",2026-12-01T10:01:20.080+01:00,CS-01 · 05_howto_customer_service.pdf,0.737,"### CS-01 Order status question
+
+Customer Service · match 0.737
+
+**Why this procedure:** This procedure fits this email because the customer is inquiring about the status of their order.
+
+1. Look up the order number in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Check the status of the order SPK-288389.
+3. If dispatched, open the tracking history in ParcelTrack. [Open](https://ops.spreekorb.example/parcels/track)
+4. Add the current status and the expected delivery window to the reply.
+
+**Check the draft:** Make sure the draft includes the real order number SPK-288389.
+
+**Escalate when:** If the order is not found under the number or email address, hand it to the team lead.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/parcels/track",,,,"Hallo Sofie,
+
+danke für deine Nachricht. Ich werde den Status deiner Bestellung mit der Bestellnummer SPK-288389 überprüfen und dir innerhalb von 24 Stunden ein Update geben.
+
+Wenn du weitere Fragen hast, lass es mich wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,
+S44,P-4371,Request for Assistance with Damaged Item,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to address an issue with my recent order (Order Number: SPK-443143). Unfortunately, one of the items arrived damaged. I would like to request a replacement for this item at your earliest convenience.
+
+Additionally, I would appreciate guidance on how to return the damaged product. Please let me know the necessary steps to ensure a smooth return process.
+
+Thank you for your attention to this matter. I look forward to your prompt response.
+
+Best regards,
+Luca""",Product Support,pasted,Approved,2026-12-01T09:02:00.000Z,2026-12-01T09:01:59.703Z,2026-12-01T09:02:21.737Z,22,en,Product Support,high,Customer requests a replacement for a damaged item and guidance on the return process.,"Hi Luca,
+
+I'm sorry to hear that one of your items arrived damaged. Please send us two photos: one of the damaged item and one of the packaging. Once we receive those, we can offer you a replacement.
+
+For the return, you can create a return label in your account under 'My Spreekorb' > 'Orders' > 'Return'. If you need further assistance, feel free to ask.
+
+Best wishes, Spreekorb Customer Service","Policy 4, Policy 6",,"gpt-4o-mini, prompt v5",2026-12-01T10:02:05.117+01:00,PS-01 · 08_howto_product_support.pdf,0.909,"### PS-01 Item damaged on arrival
+
+Product Support · match 0.909
+
+**Why this procedure:** This procedure fits this email because the customer reported a damaged item and requested a replacement.
+
+1. Find the order and the item in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Send the customer a photo upload link for two photos, one of the item and one of the packaging. [Open](https://ops.spreekorb.example/products/photo-request)
+
+**Check the draft:** It asks for two photos and says we will then offer a solution. It does not promise replacement or refund yet.
+
+**Escalate when:** The damage could hurt someone (sharp edges, broken glass, electrical parts). Switch to PS-06.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/products/photo-request",,,,"Hi Luca,
+
+I'm sorry to hear that one of your items arrived damaged. Please send us two photos: one of the damaged item and one of the packaging. Once we receive those, we can offer you a replacement.
+
+For the return, you can create a return label in your account under 'My Spreekorb' > 'Orders' > 'Return'. If you need further assistance, feel free to ask.
+
+Best wishes, Spreekorb Customer Service",,,
+S44,P-4373,Request for Assistance with Damaged Item,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I am writing to address an issue with my recent order (Order Number: SPK-443143). Unfortunately, one of the items arrived damaged. I would like to request a replacement for this item at your earliest convenience.
+
+Additionally, I would appreciate guidance on how to return the damaged product. Please let me know the necessary steps to ensure a smooth return process.
+
+Thank you for your attention to this matter. I look forward to your prompt response.
+
+Best regards,
+Luca""",Product Support,pasted,Approved,2026-12-01T09:02:41.000Z,2026-12-01T09:02:41.003Z,2026-12-01T09:04:05.329Z,84,en,Returns and Exchanges,high,The customer received a damaged item and is requesting a replacement and return instructions.,"Hi Luca,
+
+I'm sorry to hear that one of your items arrived damaged. Please send us two photos, one of the damaged item and one of the packaging. Once we receive those, we can arrange for a replacement and provide you with the return instructions.
+
+Thank you for your understanding, and I look forward to your reply.
+
+Best wishes, Spreekorb Customer Service","Policy 4, Policy 6",,"gpt-4o-mini, prompt v5",2026-12-01T10:02:46.063+01:00,PS-01 · 08_howto_product_support.pdf,0.882,"### PS-01 Item damaged on arrival
+
+Product Support · match 0.882
+
+**Why this procedure:** This procedure fits this email because the customer reported a damaged item and requested a replacement.
+
+1. Find the order and the item in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Send the customer a photo upload link for two photos, one of the item and one of the packaging. [Open](https://ops.spreekorb.example/products/photo-request)
+
+**Check the draft:** It asks for two photos and says we will then offer a solution. It does not promise replacement or refund yet.
+
+**Escalate when:** The damage could hurt someone (sharp edges, broken glass, electrical parts). Switch to PS-06.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/products/photo-request",,,,"Hi Luca,
+
+I'm sorry to hear that one of your items arrived damaged. Please send us two photos, one of the damaged item and one of the packaging. Once we receive those, we can arrange for a replacement and provide you with the return instructions.
+
+Thank you for your understanding, and I look forward to your reply.
+
+Best wishes, Spreekorb Customer Service",,,
+S47,P-4376,Beschädigter Artikel,"""Hallo Spreekorb-Team,
+
+ich habe kürzlich eine Bestellung bei Ihnen aufgegeben, die ich jetzt erhalten habe. Leider ist ein Artikel beschädigt angekommen. Die Bestellnummer ist SPK-163032. Es wäre super, wenn Sie mir helfen könnten. Ich bin mir nicht sicher, was ich jetzt tun soll. Ich warte auf Ihre Rückmeldung.
+
+Vielen Dank.
+
+Greta""",Product Support,pasted,Edited,2026-12-01T09:04:17.000Z,2026-12-01T09:04:16.993Z,2026-12-01T09:04:49.674Z,33,de,Product Support,high,Der Kunde hat einen beschädigten Artikel erhalten und benötigt Unterstützung.,"Hallo Greta,
+leider ist ein Artikel deiner Bestellung SPK-163032 beschädigt angekommen. Bitte sende uns zwei Fotos, eines vom Artikel und eines von der Verpackung. Danach können wir dir einen Ersatz oder eine Rückerstattung anbieten.
+Wenn du weitere Fragen hast, lass es uns wissen.
+Viele Grüße, dein Spreekorb Kundenservice",Policy 6,,"gpt-4o-mini, prompt v5",2026-12-01T10:04:19.627+01:00,PS-01 · 08_howto_product_support.pdf,0.876,"### PS-01 Item damaged on arrival
+
+Product Support · match 0.876
+
+**Why this procedure:** This procedure fits this email because the customer received a damaged item and needs assistance.
+
+1. Find the order and the item in OrderDesk. [Open](https://ops.spreekorb.example/orders/search)
+2. Send the customer a photo upload link for two photos, one of the item and one of the packaging. [Open](https://ops.spreekorb.example/products/photo-request)
+
+**Check the draft:** It asks for two photos and says we will then offer a solution. It does not promise replacement or refund yet.
+
+**Escalate when:** The damage could hurt someone (sharp edges, broken glass, electrical parts). Switch to PS-06.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/products/photo-request",1,2026-12-01T09:04:45.103Z | improve email structure,true,"Hallo Greta,
+
+ein Artikel deiner Bestellung SPK-163032 ist beschädigt angekommen. Bitte sende uns zwei Fotos: eines vom Artikel und eines von der Verpackung. Danach können wir dir einen Ersatz oder eine Rückerstattung anbieten.
+
+Wenn du weitere Fragen hast, lass es uns wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,
+S52,P-4380,Product Inquiry and How-To Assistance,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I have a few questions regarding a recent purchase I made, order number SPK-097251. Firstly, I would like guidance on how to properly assemble the items. Any tips or instructional resources would be greatly appreciated. 
+
+Additionally, I am curious about the best way to clean and maintain these products for longevity. If you could provide any specific care instructions or recommendations, that would be very helpful.
+
+Thank you for your assistance. I look forward to your prompt response.
+
+Best regards,
+Tarek""",Product Support,pasted,Edited,2026-12-01T09:06:25.000Z,2026-12-01T09:06:24.778Z,2026-12-01T09:07:19.037Z,54,en,Product Support,medium,Customer requests guidance on product assembly and maintenance.,"Hi Tarek,
+
+Thank you for your message. I can help with your questions about assembling and maintaining your items. Please check the product manual included with your order for assembly instructions. For cleaning and care, I recommend using a soft cloth and mild detergent to keep the products in good condition.
+
+If you need further assistance, feel free to reach out!
+
+Best wishes, Spreekorb Customer Service",,,"gpt-4o-mini, prompt v5",2026-12-01T10:06:29.000+01:00,PS-03 · 08_howto_product_support.pdf,0.792,"### PS-03 How-to or setup question
+
+Product Support · match 0.792
+
+**Why this procedure:** This procedure fits this email as the customer is asking for assembly and care instructions for their product.
+
+1. Find the exact item in OrderDesk: [Open](https://ops.spreekorb.example/orders/search)
+2. Open the manual for that item in ProductDesk: [Open](https://ops.spreekorb.example/products/manuals)
+3. Find the section that answers the question and copy its title and page number into the reply.
+4. If the manual does not answer it, do not improvise. Hand it to the team lead: [Open](https://ops.spreekorb.example/cases/new/team-lead)
+
+**Check the draft:** The AI draft never gives product use or care advice. Add the manual section yourself before you approve, or the reply is incomplete.
+
+**Escalate when:** The manual does not cover the question.","https://ops.spreekorb.example/orders/search
+https://ops.spreekorb.example/products/manuals
+https://ops.spreekorb.example/cases/new/team-lead",1,2026-12-01T09:07:01.912Z | better instructions teop by tep maybe,true,"Hi Tarek,
+
+I can help with your questions about assembling and maintaining your items. Please follow these steps:
+1. Check the product manual included with your order for assembly instructions.
+2. For cleaning and care, use a soft cloth and mild detergent to keep the products in good condition.
+
+If you need further assistance, feel free to reach out!",,,
+S57,P-4384,Rechtliche Angelegenheit bezüglich meiner Bestellung SPK-360663,"""Sehr geehrtes Spreekorb-Team,
+
+ich hoffe, es geht Ihnen gut. Ich wende mich an Sie, da ich eine rechtliche Angelegenheit im Zusammenhang mit meiner Bestellung SPK-360663 klären möchte. Leider habe ich einige Probleme, die ich gerne besprechen würde, bevor ich weitere Schritte unternehme.
+
+Ich wäre Ihnen sehr dankbar, wenn Sie mir zeitnah einen Rückruf oder eine E-Mail senden könnten, damit wir die Situation klären können.
+
+Vielen Dank für Ihre Unterstützung.
+
+Mit freundlichen Grüßen,
+Nadia""",Customer Service,pasted,Approved,2026-12-01T09:09:13.000Z,2026-12-01T09:09:12.099Z,2026-12-01T09:09:46.716Z,35,de,Customer Service,critical,Rechtliche Angelegenheit bezüglich der Bestellung SPK-360663.,"Hallo Nadia,
+
+vielen Dank für deine Nachricht. Deine Anfrage zu einer rechtlichen Angelegenheit wird an unser Rechtsteam weitergeleitet. Sie werden sich so schnell wie möglich mit dir in Verbindung setzen.
+
+Wenn du in der Zwischenzeit weitere Fragen hast, lass es uns wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,"gpt-4o-mini, prompt v5",2026-12-01T10:09:16.174+01:00,CS-07 · 05_howto_customer_service.pdf,0.689,"### CS-07 Legal threat or lawyer letter
+
+Customer Service · match 0.689
+
+**Why this procedure:** This procedure fits this email because the customer is raising a legal concern regarding their order.
+
+1. Do not comment on fault, liability or the legal claim.
+2. Open a case for the Legal team in CaseBoard. [Open](https://ops.spreekorb.example/cases/new/legal)
+3. Attach the customer email and the order number SPK-360663.
+4. Approve the short holding reply only.
+
+**Check the draft:** The reason starts with 'Escalate to' and the reply says the right team will take over. No admission of fault, no legal advice.
+
+**Escalate when:** Always.",https://ops.spreekorb.example/cases/new/legal,,,,"Hallo Nadia,
+
+vielen Dank für deine Nachricht. Deine Anfrage zu einer rechtlichen Angelegenheit wird an unser Rechtsteam weitergeleitet. Sie werden sich so schnell wie möglich mit dir in Verbindung setzen.
+
+Wenn du in der Zwischenzeit weitere Fragen hast, lass es uns wissen.
+
+Viele Grüße, dein Spreekorb Kundenservice",,,
+S60,P-4387,Thank You and Feedback,"""Dear Spreekorb Customer Service,
+
+I hope this message finds you well. I wanted to take a moment to express my gratitude for the excellent service I received during my recent order (SPK-846335). The product arrived on time and met all my expectations. Your team's attention to detail truly impressed me.
+
+Additionally, I would like to suggest adding more product descriptions on your website. Sometimes it is challenging to gauge the quality and features of an item without more information. I believe this could enhance the shopping experience for many customers.
+
+Thank you for your hard work and dedication. I look forward to shopping with Spreekorb again soon.
+
+Best regards,
+Omar""",Customer Service,pasted,Approved,2026-12-01T09:11:42.000Z,2026-12-01T09:11:41.212Z,2026-12-01T09:12:22.201Z,41,en,Customer Service,very_low,The customer provided positive feedback and a suggestion for improvement.,"Hi Omar,
+
+thank you for your kind words and feedback! We're glad to hear that your order arrived on time and met your expectations. Your suggestion about adding more product descriptions is valuable, and we will consider it to enhance the shopping experience for our customers.
+
+If you have any more thoughts or need assistance, feel free to reach out.
+
+Best wishes, Spreekorb Customer Service",,,"gpt-4o-mini, prompt v5",2026-12-01T10:11:45.414+01:00,CS-08 · 05_howto_customer_service.pdf,0.701,"### CS-08 Thanks, feedback or service complaint
+
+Customer Service · match 0.701
+
+**Why this procedure:** This procedure fits this email as the customer is expressing gratitude and providing feedback.
+
+1. Record the feedback in FeedbackLog, so it reaches the team lead's weekly review: [Open](https://ops.spreekorb.example/feedback/new)
+2. Choose the type: praise or complaint. Do not record any agent name.
+
+**Check the draft:** For thanks, a short and warm reply is enough.
+
+**Escalate when:** Escalate when press or social media is mentioned, or the same complaint comes back a third time.",https://ops.spreekorb.example/feedback/new,,,,"Hi Omar,
+
+thank you for your kind words and feedback! We're glad to hear that your order arrived on time and met your expectations. Your suggestion about adding more product descriptions is valuable, and we will consider it to enhance the shopping experience for our customers.
+
+If you have any more thoughts or need assistance, feel free to reach out.
+
+Best wishes, Spreekorb Customer Service",,,
