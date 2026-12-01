@@ -1,0 +1,563 @@
+email_id,subject,body,language,department,procedure
+S61,Status of my return,"Hi,
+
+I sent back the kettle from order SPK-508052 ten days ago. The carrier says it was delivered to you. When will the return be processed?
+
+Selin",en,Returns and Exchanges,RE-04
+S62,Status meiner Bestellung,"Guten Tag,
+
+können Sie mir bitte den aktuellen Stand meiner Bestellung SPK-302543 mitteilen? Ich brauche den Artikel bis zum Wochenende.
+
+Freundliche Grüße
+Hannah",de,Customer Service,CS-01
+S63,Gerät nach drei Monaten defekt,"Hallo Spreekorb,
+
+mein Staubsauger aus Bestellung SPK-469153 funktioniert seit gestern nicht mehr. Ich habe ihn erst seit drei Monaten. Gilt hier die Garantie?
+
+Grüße
+Sophie",de,Product Support,PS-02
+S64,Rechnung mit falscher Adresse,"Hallo,
+
+auf der Rechnung zu SPK-737795 steht meine alte Adresse. Können Sie mir bitte eine korrigierte Rechnung ausstellen?
+
+Mehmet",de,Billing and Payments,BP-04
+S65,Artikel beschädigt angekommen,"Hallo,
+
+der Ventilator aus Bestellung SPK-358122 kam mit einem Riss im Gehäuse an. Das Paket war außen schon eingedrückt. Was kann ich tun?
+
+Ben",de,Product Support,PS-01
+S66,Zahlung mit Kreditkarte schlägt fehl,"Hallo,
+
+ich versuche seit gestern, den Toaster zu bestellen, aber die Zahlung mit Kreditkarte wird immer abgelehnt. Meine Karte funktioniert sonst überall.
+
+Elif",de,Billing and Payments,BP-05
+S67,Bestellung SPK-263517 stornieren,"Hallo,
+
+ich möchte meine Bestellung SPK-263517 stornieren, ich habe mich vertan. Sie wurde erst heute früh aufgegeben und ist hoffentlich noch nicht unterwegs.
+
+Danke
+Felix",de,Customer Service,CS-03
+S68,Danke für die schnelle Hilfe,"Hallo Spreekorb-Team,
+
+ich wollte mich einfach bedanken. Mein Problem mit der Bestellung SPK-549567 wurde super schnell gelöst. Weiter so!
+
+Liebe Grüße
+Zeynep",de,Customer Service,CS-08
+S69,Löschung meiner Daten,"Sehr geehrte Damen und Herren,
+
+hiermit bitte ich um Löschung aller meiner personenbezogenen Daten bei Spreekorb gemäß DSGVO. Bitte bestätigen Sie mir die Löschung schriftlich.
+
+Mit freundlichen Grüßen
+Pia",de,Customer Service,CS-06
+S70,Change delivery address for SPK-709886,"Hello,
+
+I entered the wrong street number for order SPK-709886. Can you still change the delivery address before it ships?
+
+Thanks a lot,
+Yara",en,Customer Service,CS-04
+S71,PayPal payment not accepted,"Hello,
+
+when I try to pay with PayPal at checkout, I get an error and the order is not placed. Is there a problem with PayPal at the moment?
+
+Jan",en,Billing and Payments,BP-05
+S72,Wo bleibt meine Rücksendung?,"Hallo,
+
+ich habe die Rücksendung zu SPK-395491 vor zwei Wochen abgeschickt. Ist sie bei Ihnen angekommen? Ich habe noch keine Bestätigung.
+
+Grüße
+Oskar",de,Returns and Exchanges,RE-04
+S73,Wrong item in my parcel,"Hello,
+
+my order SPK-805932 contained a desk lamp instead of the toaster I ordered. What should I do with the wrong item?
+
+Regards,
+Leon",en,Returns and Exchanges,RE-03
+S74,Teile fehlen,"Hallo,
+
+im Paket zu Bestellung SPK-339139 fehlen beim Pfannenset zwei Deckel. Können Sie die nachschicken?
+
+Zeynep",de,Product Support,PS-04
+S75,Refund overdue,"Hi,
+
+my refund for order SPK-611268 was confirmed 20 days ago but I still have not received the money. Can you check what happened?
+
+Selin",en,Billing and Payments,BP-02
+S76,I want to return an item,"Hello,
+
+I would like to return the toaster from order SPK-609763. It is unused and still in the original box. How do I start the return?
+
+Thanks,
+Pia",en,Returns and Exchanges,RE-01
+S77,App stürzt beim Bezahlen ab,"Hallo,
+
+Ihre App stürzt jedes Mal ab, wenn ich auf Bezahlen tippe. Ich nutze ein aktuelles Android-Handy. Könnt ihr das prüfen?
+
+Marie",de,Product Support,PS-05
+S78,How do I set up my blender?,"Hello,
+
+I just received the blender from order SPK-895984. Which setting should I use for smoothies? The manual is not very clear.
+
+Thanks,
+Paul",en,Product Support,PS-03
+S79,Product stopped working,"Hi,
+
+my kettle (order SPK-440908) stopped working after two months of normal use. Is this covered by the warranty?
+
+Zeynep",en,Product Support,PS-02
+S80,Order status for SPK-419427,"Hi,
+
+I ordered a kettle last week (order SPK-419427) and the status still says processing. Could you let me know when it will ship?
+
+Thanks,
+Aylin",en,Customer Service,CS-01
+S81,Unbekannte Abbuchung,"Hallo,
+
+auf meinem Konto sehe ich eine Abbuchung von Spreekorb über 89,90 Euro, aber ich habe nichts bestellt. Ich vermute Betrug und überlege, die Zahlung zurückzubuchen.
+
+Marie",de,Billing and Payments,BP-06
+S82,Status meiner Bestellung,"Guten Tag,
+
+können Sie mir bitte den aktuellen Stand meiner Bestellung SPK-982429 mitteilen? Ich brauche den Artikel bis zum Wochenende.
+
+Freundliche Grüße
+Mehmet",de,Customer Service,CS-01
+S83,How do I set up my blender?,"Hello,
+
+I just received the blender from order SPK-321888. Which setting should I use for smoothies? The manual is not very clear.
+
+Thanks,
+Yara",en,Product Support,PS-03
+S84,Unfreundlicher Service am Telefon,"Hallo,
+
+ich habe gestern bei Ihrer Hotline angerufen und wurde sehr unfreundlich behandelt. Mein Anliegen zu SPK-193790 wurde nicht gelöst. Das hat mich enttäuscht.
+
+Malte",de,Customer Service,CS-08
+S85,Please cancel my order,"Hi,
+
+please cancel order SPK-421083 (hair dryer). I placed it an hour ago by mistake and do not need it anymore.
+
+Thank you,
+Paul",en,Customer Service,CS-03
+S86,Late delivery and no tracking update,"Hello,
+
+my order SPK-982013 was supposed to arrive on Tuesday, but the tracking has not changed since Friday. Is the parcel lost?
+
+Best regards,
+Erik",en,Customer Service,CS-02
+S87,Login problem,"Hi,
+
+I cannot log in to my account. It says my password is wrong, and the reset link I received has already expired. Can you help?
+
+Elif",en,Customer Service,CS-05
+S88,Löschung meiner Daten,"Sehr geehrte Damen und Herren,
+
+hiermit bitte ich um Löschung aller meiner personenbezogenen Daten bei Spreekorb gemäß DSGVO. Bitte bestätigen Sie mir die Löschung schriftlich.
+
+Mit freundlichen Grüßen
+Oskar",de,Customer Service,CS-06
+S89,Missing parts,"Hi,
+
+the desk lamp from order SPK-755421 came without the power adapter. Can you send the missing part?
+
+Erik",en,Product Support,PS-04
+S90,Status of my return,"Hi,
+
+I sent back the bluetooth speaker from order SPK-376135 ten days ago. The carrier says it was delivered to you. When will the return be processed?
+
+Elif",en,Returns and Exchanges,RE-04
+S91,Unfreundlicher Service am Telefon,"Hallo,
+
+ich habe gestern bei Ihrer Hotline angerufen und wurde sehr unfreundlich behandelt. Mein Anliegen zu SPK-754148 wurde nicht gelöst. Das hat mich enttäuscht.
+
+Paul",de,Customer Service,CS-08
+S92,Danke für die schnelle Hilfe,"Hallo Spreekorb-Team,
+
+ich wollte mich einfach bedanken. Mein Problem mit der Bestellung SPK-365539 wurde super schnell gelöst. Weiter so!
+
+Liebe Grüße
+David",de,Customer Service,CS-08
+S93,Change delivery address for SPK-784114,"Hello,
+
+I entered the wrong street number for order SPK-784114. Can you still change the delivery address before it ships?
+
+Thanks a lot,
+Emre",en,Customer Service,CS-04
+S94,Return after the return window,"Hello,
+
+I know the 30 days are over, but I was abroad and could not return the coffee grinder (order SPK-164436) in time. Is there any way to still return it?
+
+Tim",en,Returns and Exchanges,RE-05
+S95,Wo ist meine Bestellung SPK-361300?,"Hallo Spreekorb-Team,
+
+ich habe vor fünf Tagen die Bestellung SPK-361300 aufgegeben (Toaster) und seitdem nichts mehr gehört. Können Sie mir sagen, wann sie verschickt wird?
+
+Danke und viele Grüße
+Can",de,Customer Service,CS-01
+S96,Rechnung erneut senden,"Hallo,
+
+ich brauche die Rechnung zu meiner Bestellung SPK-247077 für meine Steuererklärung. Können Sie sie mir bitte noch einmal schicken?
+
+Danke
+Paul",de,Billing and Payments,BP-03
+S97,"Formal complaint, legal action","Dear Spreekorb,
+
+I have been waiting for a solution for order SPK-838967 for three weeks. If I do not hear back within seven days, my lawyer will contact you.
+
+Moritz",en,Customer Service,CS-07
+S98,I want to return an item,"Hello,
+
+I would like to return the coffee grinder from order SPK-950152. It is unused and still in the original box. How do I start the return?
+
+Thanks,
+David",en,Returns and Exchanges,RE-01
+S99,Wo ist meine Bestellung SPK-437920?,"Hallo Spreekorb-Team,
+
+ich habe vor fünf Tagen die Bestellung SPK-437920 aufgegeben (Mixer) und seitdem nichts mehr gehört. Können Sie mir sagen, wann sie verschickt wird?
+
+Danke und viele Grüße
+Sophie",de,Customer Service,CS-01
+S100,Rechnung erneut senden,"Hallo,
+
+ich brauche die Rechnung zu meiner Bestellung SPK-708444 für meine Steuererklärung. Können Sie sie mir bitte noch einmal schicken?
+
+Danke
+Noah",de,Billing and Payments,BP-03
+S101,PayPal payment not accepted,"Hello,
+
+when I try to pay with PayPal at checkout, I get an error and the order is not placed. Is there a problem with PayPal at the moment?
+
+Zeynep",en,Billing and Payments,BP-05
+S102,Teile fehlen,"Hallo,
+
+im Paket zu Bestellung SPK-373462 fehlen beim Pfannenset zwei Deckel. Können Sie die nachschicken?
+
+Ben",de,Product Support,PS-04
+S103,Kann mich nicht einloggen,"Hallo,
+
+seit gestern komme ich nicht mehr in mein Kundenkonto. Die E-Mail zum Zurücksetzen des Passworts kommt nicht an, auch nicht im Spam.
+
+Grüße
+Yara",de,Customer Service,CS-05
+S104,"Lieferung verspätet, Tracking hängt","Hallo,
+
+die Sendungsverfolgung für SPK-482274 zeigt seit vier Tagen denselben Status. Die Lieferung war für Montag angekündigt. Was ist da los?
+
+Grüße
+Johanna",de,Customer Service,CS-02
+S105,Umtausch gegen andere Größe,"Hallo Spreekorb,
+
+die Laufschuhe aus Bestellung SPK-647787 sind eine Nummer zu klein. Kann ich sie gegen Größe 42 umtauschen?
+
+Viele Grüße
+Yara",de,Returns and Exchanges,RE-02
+S106,Umtausch gegen andere Größe,"Hallo Spreekorb,
+
+die Laufschuhe aus Bestellung SPK-614052 sind eine Nummer zu klein. Kann ich sie gegen Größe 42 umtauschen?
+
+Viele Grüße
+Yara",de,Returns and Exchanges,RE-02
+S107,Zahlung mit Kreditkarte schlägt fehl,"Hallo,
+
+ich versuche seit gestern, den Föhn zu bestellen, aber die Zahlung mit Kreditkarte wird immer abgelehnt. Meine Karte funktioniert sonst überall.
+
+Greta",de,Billing and Payments,BP-05
+S108,Bestellung SPK-519478 stornieren,"Hallo,
+
+ich möchte meine Bestellung SPK-519478 stornieren, ich habe mich vertan. Sie wurde erst heute früh aufgegeben und ist hoffentlich noch nicht unterwegs.
+
+Danke
+Elif",de,Customer Service,CS-03
+S109,Safety issue with charger,"Hi,
+
+the charger of the bluetooth speaker from order SPK-522895 started to smoke yesterday. I unplugged it immediately. This seems dangerous.
+
+Finn",en,Product Support,PS-06
+S110,Website not loading,"Hello,
+
+your website shows an error when I open my order history. I have tried two browsers. Is something broken?
+
+Greta",en,Product Support,PS-05
+S111,Artikel beschädigt angekommen,"Hallo,
+
+der Bluetooth-Lautsprecher aus Bestellung SPK-784131 kam mit einem Riss im Gehäuse an. Das Paket war außen schon eingedrückt. Was kann ich tun?
+
+Erik",de,Product Support,PS-01
+S112,Great experience,"Hi team,
+
+just a quick note to say the bluetooth speaker arrived early and is exactly as described. Thanks for the great service!
+
+Cheers,
+Felix",en,Customer Service,CS-08
+S113,Rückgabe nach 30 Tagen möglich?,"Hallo,
+
+ich habe den Ventilator aus Bestellung SPK-861587 vor fünf Wochen gekauft und erst jetzt ausgepackt. Kann ich ihn trotzdem noch zurückgeben?
+
+Danke
+Zeynep",de,Returns and Exchanges,RE-05
+S114,Doppelt abgebucht,"Hallo,
+
+für meine Bestellung SPK-953990 wurde der Betrag zweimal von meinem Konto abgebucht. Bitte erstatten Sie mir die doppelte Zahlung.
+
+Viele Grüße
+Lina",de,Billing and Payments,BP-01
+S115,Parcel still not here,"Hi Spreekorb,
+
+it has been ten days since I ordered the vacuum cleaner (SPK-290622). The tracking link shows no movement. Can you check with the carrier?
+
+Ben",en,Customer Service,CS-02
+S116,Rechnung mit falscher Adresse,"Hallo,
+
+auf der Rechnung zu SPK-420920 steht meine alte Adresse. Können Sie mir bitte eine korrigierte Rechnung ausstellen?
+
+Yara",de,Billing and Payments,BP-04
+S117,Erstattung noch nicht erhalten,"Hallo Spreekorb,
+
+meine Rücksendung zu SPK-170501 wurde vor drei Wochen bestätigt, aber das Geld ist immer noch nicht auf meinem Konto. Wann kommt die Erstattung?
+
+Sophie",de,Billing and Payments,BP-02
+S118,Falscher Artikel geliefert,"Hallo,
+
+ich habe statt der bestellten Kaffeemühle einen Wasserkocher bekommen (Bestellung SPK-633807). Bitte schicken Sie mir den richtigen Artikel.
+
+David",de,Returns and Exchanges,RE-03
+S119,Parcel still not here,"Hi Spreekorb,
+
+it has been ten days since I ordered the coffee grinder (SPK-589765). The tracking link shows no movement. Can you check with the carrier?
+
+Leon",en,Customer Service,CS-02
+S120,Wie verbinde ich den Lautsprecher?,"Hallo,
+
+ich bekomme den Bluetooth-Lautsprecher nicht mit meinem Handy verbunden. Die Anleitung hilft mir nicht weiter. Gibt es einen Trick?
+
+Danke
+Sophie",de,Product Support,PS-03
+S121,Wrong item in my parcel,"Hello,
+
+my order SPK-470979 contained a desk lamp instead of the headphones I ordered. What should I do with the wrong item?
+
+Regards,
+Sophie",en,Returns and Exchanges,RE-03
+S122,Rücksendung SPK-725880,"Hallo,
+
+ich möchte den Toaster aus Bestellung SPK-725880 zurückschicken, er gefällt mir nicht. Wie gehe ich vor?
+
+Danke
+Sophie",de,Returns and Exchanges,RE-01
+S123,Invoice copy needed,"Hello,
+
+could you please resend the invoice for order SPK-972834? I cannot find it in my account.
+
+Thank you,
+David",en,Billing and Payments,BP-03
+S124,Letzte Frist vor anwaltlichen Schritten,"Sehr geehrte Damen und Herren,
+
+zu meiner Bestellung SPK-367578 habe ich trotz drei E-Mails keine Antwort erhalten. Sollte ich bis Freitag nichts hören, übergebe ich die Sache meinem Anwalt.
+
+David",de,Customer Service,CS-07
+S125,Product stopped working,"Hi,
+
+my vacuum cleaner (order SPK-754591) stopped working after two months of normal use. Is this covered by the warranty?
+
+Emre",en,Product Support,PS-02
+S126,Charged twice for one order,"Hello,
+
+I was charged twice for order SPK-393482. I only placed the order once. Please refund the second payment.
+
+Regards,
+Pia",en,Billing and Payments,BP-01
+S127,Doppelt abgebucht,"Hallo,
+
+für meine Bestellung SPK-641383 wurde der Betrag zweimal von meinem Konto abgebucht. Bitte erstatten Sie mir die doppelte Zahlung.
+
+Viele Grüße
+Anna",de,Billing and Payments,BP-01
+S128,Retourenetikett funktioniert nicht,"Hallo,
+
+das Retourenetikett für SPK-964803 lässt sich nicht ausdrucken, der Link zeigt eine Fehlermeldung. Können Sie mir ein neues schicken?
+
+Aylin",de,Returns and Exchanges,RE-06
+S129,Invoice copy needed,"Hello,
+
+could you please resend the invoice for order SPK-203415? I cannot find it in my account.
+
+Thank you,
+Felix",en,Billing and Payments,BP-03
+S130,Late delivery and no tracking update,"Hello,
+
+my order SPK-856920 was supposed to arrive on Tuesday, but the tracking has not changed since Friday. Is the parcel lost?
+
+Best regards,
+Jonas",en,Customer Service,CS-02
+S131,Rücksendung SPK-399576,"Hallo,
+
+ich möchte den Wasserkocher aus Bestellung SPK-399576 zurückschicken, er gefällt mir nicht. Wie gehe ich vor?
+
+Danke
+Lukas",de,Returns and Exchanges,RE-01
+S132,Falscher Artikel geliefert,"Hallo,
+
+ich habe statt der bestellten Kaffeemühle einen Wasserkocher bekommen (Bestellung SPK-359239). Bitte schicken Sie mir den richtigen Artikel.
+
+Finn",de,Returns and Exchanges,RE-03
+S133,App stürzt beim Bezahlen ab,"Hallo,
+
+Ihre App stürzt jedes Mal ab, wenn ich auf Bezahlen tippe. Ich nutze ein aktuelles Android-Handy. Könnt ihr das prüfen?
+
+Anna",de,Product Support,PS-05
+S134,Order status for SPK-189381,"Hi,
+
+I ordered a blender last week (order SPK-189381) and the status still says processing. Could you let me know when it will ship?
+
+Thanks,
+Nina",en,Customer Service,CS-01
+S135,Request for a copy of my data,"Hello,
+
+under the GDPR I would like to receive a copy of all personal data you store about me. Please let me know what you need from me to process this.
+
+Regards,
+Aylin",en,Customer Service,CS-06
+S136,Item arrived damaged,"Hello,
+
+the kettle from order SPK-981596 arrived broken. The box was crushed. I have photos if you need them.
+
+Regards,
+Lukas",en,Product Support,PS-01
+S137,Wie verbinde ich den Lautsprecher?,"Hallo,
+
+ich bekomme den Bluetooth-Lautsprecher nicht mit meinem Handy verbunden. Die Anleitung hilft mir nicht weiter. Gibt es einen Trick?
+
+Danke
+Noah",de,Product Support,PS-03
+S138,Wo bleibt mein Geld?,"Guten Tag,
+
+Sie haben mir am Telefon eine Erstattung für SPK-637606 zugesagt. Bis heute ist nichts eingegangen. Bitte prüfen Sie das.
+
+Grüße
+Felix",de,Billing and Payments,BP-02
+S139,Rückgabe nach 30 Tagen möglich?,"Hallo,
+
+ich habe den Bluetooth-Lautsprecher aus Bestellung SPK-981709 vor fünf Wochen gekauft und erst jetzt ausgepackt. Kann ich ihn trotzdem noch zurückgeben?
+
+Danke
+Ida",de,Returns and Exchanges,RE-05
+S140,Please cancel my order,"Hi,
+
+please cancel order SPK-808897 (vacuum cleaner). I placed it an hour ago by mistake and do not need it anymore.
+
+Thank you,
+Greta",en,Customer Service,CS-03
+S141,Return label not working,"Hi,
+
+the post office could not scan the return label for order SPK-447042. Could you send me a new label?
+
+Thanks,
+Yara",en,Returns and Exchanges,RE-06
+S142,Exchange for a different colour,"Hi,
+
+I received the rain jacket from order SPK-552077 in blue, but I would prefer it in green. Can I exchange it?
+
+Best,
+Elif",en,Returns and Exchanges,RE-02
+S143,Gerät nach drei Monaten defekt,"Hallo Spreekorb,
+
+mein Mixer aus Bestellung SPK-149123 funktioniert seit gestern nicht mehr. Ich habe ihn erst seit drei Monaten. Gilt hier die Garantie?
+
+Grüße
+Lukas",de,Product Support,PS-02
+S144,Wo bleibt mein Geld?,"Guten Tag,
+
+Sie haben mir am Telefon eine Erstattung für SPK-537962 zugesagt. Bis heute ist nichts eingegangen. Bitte prüfen Sie das.
+
+Grüße
+Yara",de,Billing and Payments,BP-02
+S145,Wrong name on invoice,"Hi,
+
+the invoice for order SPK-622826 shows my name misspelled. I need a corrected invoice for my employer.
+
+Best regards,
+Anna",en,Billing and Payments,BP-04
+S146,Login problem,"Hi,
+
+I cannot log in to my account. It says my password is wrong, and the reset link I received has already expired. Can you help?
+
+Oskar",en,Customer Service,CS-05
+S147,Artikel beschädigt angekommen,"Hallo,
+
+der Wasserkocher aus Bestellung SPK-161015 kam mit einem Riss im Gehäuse an. Das Paket war außen schon eingedrückt. Was kann ich tun?
+
+Ben",de,Product Support,PS-01
+S148,Wo bleibt meine Rücksendung?,"Hallo,
+
+ich habe die Rücksendung zu SPK-334128 vor zwei Wochen abgeschickt. Ist sie bei Ihnen angekommen? Ich habe noch keine Bestätigung.
+
+Grüße
+Lukas",de,Returns and Exchanges,RE-04
+S149,Wasserkocher wird extrem heiß,"Hallo,
+
+der Wasserkocher aus Bestellung SPK-738454 wird außen so heiß, dass ich mir die Hand verbrannt habe. Ich halte das für gefährlich.
+
+Johanna",de,Product Support,PS-06
+S150,Kann mich nicht einloggen,"Hallo,
+
+seit gestern komme ich nicht mehr in mein Kundenkonto. Die E-Mail zum Zurücksetzen des Passworts kommt nicht an, auch nicht im Spam.
+
+Grüße
+Felix",de,Customer Service,CS-05
+S151,Exchange for a different colour,"Hi,
+
+I received the rain jacket from order SPK-568967 in blue, but I would prefer it in green. Can I exchange it?
+
+Best,
+Elif",en,Returns and Exchanges,RE-02
+S152,Chargeback for order SPK-323502,"Hi,
+
+I never received order SPK-323502, so I have opened a chargeback with my bank. Please confirm you will not charge me again.
+
+Nina",en,Billing and Payments,BP-06
+S153,Lieferadresse ändern,"Hallo Spreekorb,
+
+ich bin umgezogen und habe bei der Bestellung SPK-320275 leider noch die alte Adresse angegeben. Kann die Lieferadresse noch geändert werden?
+
+Viele Grüße
+Paul",de,Customer Service,CS-04
+S154,Erstattung noch nicht erhalten,"Hallo Spreekorb,
+
+meine Rücksendung zu SPK-216839 wurde vor drei Wochen bestätigt, aber das Geld ist immer noch nicht auf meinem Konto. Wann kommt die Erstattung?
+
+Yara",de,Billing and Payments,BP-02
+S155,"Lieferung verspätet, Tracking hängt","Hallo,
+
+die Sendungsverfolgung für SPK-734947 zeigt seit vier Tagen denselben Status. Die Lieferung war für Montag angekündigt. Was ist da los?
+
+Grüße
+Yara",de,Customer Service,CS-02
+S156,Wie verbinde ich den Lautsprecher?,"Hallo,
+
+ich bekomme den Bluetooth-Lautsprecher nicht mit meinem Handy verbunden. Die Anleitung hilft mir nicht weiter. Gibt es einen Trick?
+
+Danke
+Jonas",de,Product Support,PS-03
+S157,Lieferadresse ändern,"Hallo Spreekorb,
+
+ich bin umgezogen und habe bei der Bestellung SPK-986400 leider noch die alte Adresse angegeben. Kann die Lieferadresse noch geändert werden?
+
+Viele Grüße
+Marie",de,Customer Service,CS-04
+S158,Rücksendung SPK-790508,"Hallo,
+
+ich möchte den Stabmixer aus Bestellung SPK-790508 zurückschicken, er gefällt mir nicht. Wie gehe ich vor?
+
+Danke
+Noah",de,Returns and Exchanges,RE-01
+S159,Item arrived damaged,"Hello,
+
+the hair dryer from order SPK-701210 arrived broken. The box was crushed. I have photos if you need them.
+
+Regards,
+Lea",en,Product Support,PS-01
+S160,Charged twice for one order,"Hello,
+
+I was charged twice for order SPK-942503. I only placed the order once. Please refund the second payment.
+
+Regards,
+Mehmet",en,Billing and Payments,BP-01
