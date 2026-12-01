@@ -1,6 +1,7 @@
 # ui_style.py: ALL visual settings of the Spreekorb Email Workbench in one place.
 # Colour tokens, fonts, the Gradio theme and the CSS. No colours anywhere else in the code.
 # R2-06b step 2 "Look": Spreekorb brand colours (brand/SPREEKORB_ASSETS_README.txt).
+# R2-06b step 2b "Fixes": inputs keep their width, button captions, readable Business review.
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -115,14 +116,31 @@ CSS = f"""
    WORKBENCH SELECTORS (Gradio 6 DOM, no elem_classes in app.py)
    If Gradio changes its HTML, only this block needs a look.
    - workbench row   = .row:has(.gr-accordion)   (the only row with the guide feedback accordion)
-   - left column     = .row:has(.gr-accordion) > .column:first-child   (email + draft + buttons)
+   - left column     = .row:has(.gr-accordion) > .column:nth-child(1 of .column)   (email + draft + buttons)
+                       (not :first-child: the row's first child is Gradio's hidden status div)
    - right column    = .row:has(.gr-accordion) > .column:last-child    (how-to guide)
    - customer email  = the disabled textarea in the left column (interactive=False)
    - draft and edit  = the editable textareas in the left column
-   - Edit and Reject boxes = .gr-group in the left column
+   - Edit and Reject boxes = left column > .gr-group
+   - decision row    = left column > .row   (Edit = button.secondary, Approve = button.primary,
+                       Reject = button.stop; Rewrite and Confirm reject sit in the boxes, not here)
+   TABS (Gradio 6 adds a .tabitem when a tab is first opened, always in tab order; tab 1 is open at start)
+   - tab 1 Email queue    = .tabitem:nth-child(1 of .tabitem)
+   - tab 2 Write or paste = .tabitem:nth-child(2 of .tabitem):not(.business-tab)
+   - tab 3 Business review = .business-tab   (elem_classes in app.py)
+   INPUTS (step 2b: same width and place before and after a result)
+   - tab 1 and 2: tab > .column > .form (Department; Subject + Email text) and > button (Bring new email, Get draft)
+   - tab 2 synthetic-data note = tab > .column > .form + .block   (the HTML block right after Department)
+   - Business review lock group    = .business-tab > .column > .gr-group:has(input[type="password"])
+   - Business review content group = .business-tab > .column > .gr-group:not(:has(input[type="password"]))
+     Scope = its .styler > .form, Create report = its .styler > button.primary
+   - report markdown = content group .md; a chart = .md > p:has(> img:only-child)
    ===================================================================== */
 
 :root {{
+  /* input widths: tune here (step 2b) */
+  --sk-input-width: 390px;
+  --sk-input-width-review: 460px;
   --sk-primary: {c['primary']};
   --sk-primary-dark: {c['primary_dark']};
   --sk-secondary: {c['secondary']};
@@ -153,6 +171,19 @@ button[role="tab"][aria-selected="true"], .tab-container button.selected {{
   border-bottom: 3px solid var(--sk-primary) !important; }}
 button[role="tab"] {{ color: var(--sk-muted); }}
 
+/* ---------- Inputs: same width and place before and after a result (step 2b) ---------- */
+/* Only the input blocks. Not the workbench row, status, loading, report or Notion button. */
+.tabitem:nth-child(1 of .tabitem) > .column > .form,
+.tabitem:nth-child(1 of .tabitem) > .column > button,
+.tabitem:nth-child(2 of .tabitem):not(.business-tab) > .column > .form,
+.tabitem:nth-child(2 of .tabitem):not(.business-tab) > .column > .form + .block,
+.tabitem:nth-child(2 of .tabitem):not(.business-tab) > .column > button {{
+  width: 100% !important; max-width: var(--sk-input-width) !important; margin-inline: auto !important; }}
+.business-tab > .column > .gr-group:has(input[type="password"]),
+.business-tab > .column > .gr-group:not(:has(input[type="password"])) .styler > .form,
+.business-tab > .column > .gr-group:not(:has(input[type="password"])) .styler > button.primary {{
+  width: 100% !important; max-width: var(--sk-input-width-review) !important; margin-inline: auto !important; }}
+
 /* ---------- Gradio's own loading overlay (our loader is .loading-box) ---------- */
 /* no timer, no ETA bar, no pulsing border, no grey shimmer. Error toasts stay as they are. */
 .eta-bar, .progress-text, .meta-text, .meta-text-center {{ display: none !important; }}
@@ -173,7 +204,7 @@ button[role="tab"] {{ color: var(--sk-muted); }}
 
 /* ---------- Workbench zones ---------- */
 /* 1. Customer email (read only): warm paper with a teal edge, normal text colour (not grey) */
-.row:has(.gr-accordion) > .column:first-child textarea:disabled {{
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) textarea:disabled {{
   background: var(--sk-warm) !important; border-left: 4px solid var(--sk-secondary) !important;
   color: var(--sk-text) !important; -webkit-text-fill-color: var(--sk-text); opacity: 1; }}
 
@@ -193,8 +224,8 @@ button[role="tab"] {{ color: var(--sk-muted); }}
 .flag-banner::before {{ content: "⚠ "; font-weight: 700; }}
 
 /* 2. AI draft and edit fields: white, 2px primary border on focus */
-.row:has(.gr-accordion) > .column:first-child textarea:not(:disabled) {{ background: var(--sk-surface) !important; }}
-.row:has(.gr-accordion) > .column:first-child textarea:not(:disabled):focus {{
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) textarea:not(:disabled) {{ background: var(--sk-surface) !important; }}
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) textarea:not(:disabled):focus {{
   border: 2px solid var(--sk-primary) !important; outline: none; }}
 
 /* Decision bar: Approve solid, Edit outlined, Reject outlined red (filled red on hover) */
@@ -208,8 +239,35 @@ button.stop {{ background: var(--sk-surface) !important; color: var(--sk-error) 
 button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface']} !important; }}
 
 /* Edit and Reject boxes */
-.row:has(.gr-accordion) > .column:first-child .gr-group {{ background: var(--sk-info-bg) !important;
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .gr-group {{ background: var(--sk-info-bg) !important;
   border-radius: 12px; padding: 10px; }}
+
+/* Captions under Edit / Approve / Reject (step 2b). Text comes from CSS, app.py keeps the short labels.
+   The buttons stack label and caption and get room for 2 caption lines.
+   Caption colour: muted on the white buttons, white on solid teal (Approve) and on red (Reject hover). */
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button {{
+  flex-direction: column !important; height: auto !important; min-height: 4.8em; white-space: normal;
+  line-height: 1.25; }}
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button::after {{
+  display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.3;
+  color: var(--sk-muted); }}
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.primary::after,
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.stop:hover::after {{
+  color: var(--sk-surface); }}
+/* Tab 1 Email queue: after a decision the next email loads */
+.tabitem:nth-child(1 of .tabitem) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.secondary::after {{
+  content: "Tone, structure, format"; }}
+.tabitem:nth-child(1 of .tabitem) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.primary::after {{
+  content: "Saves your reply. Next email loads."; }}
+.tabitem:nth-child(1 of .tabitem) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.stop::after {{
+  content: "Not sent. Saved as rejected with your reason. Next email loads."; }}
+/* Tab 2 Write or paste: after a decision the form clears */
+.tabitem:nth-child(2 of .tabitem):not(.business-tab) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.secondary::after {{
+  content: "Tone, structure, format"; }}
+.tabitem:nth-child(2 of .tabitem):not(.business-tab) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.primary::after {{
+  content: "Saves your reply. Done."; }}
+.tabitem:nth-child(2 of .tabitem):not(.business-tab) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.stop::after {{
+  content: "Not sent. Saved as rejected with your reason."; }}
 
 /* 3. Right column: the how-to guide card */
 .row:has(.gr-accordion) > .column:last-child {{ background: var(--sk-info-bg); border-radius: 16px;
@@ -278,7 +336,74 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   border-color: {c['business_accent']}; }}
 .business-tab .loading-count {{ color: {c['business_text']}; }}
 
+/* White "paper" cards inside the dark frame (step 2b): the lock group and the content group.
+   The dark variables above are reset to the light ones, so labels, inputs and text are dark on white. */
+.business-tab > .column > .gr-group {{
+  background: var(--sk-surface) !important; color: var(--sk-text); border-radius: 14px; padding: 16px;
+  --body-text-color: {c['text']};
+  --body-text-color-subdued: {c['muted']};
+  --block-background-fill: {c['surface']};
+  --block-border-color: {c['mint']};
+  --block-label-text-color: {c['primary']};
+  --block-title-text-color: {c['primary']};
+  --block-info-text-color: {c['muted']};
+  --input-background-fill: {c['surface']};
+  --input-border-color: {c['mint']};
+  --background-fill-primary: {c['surface']};
+  --background-fill-secondary: {c['background']};
+  --border-color-primary: {c['mint']};
+  --link-text-color: {c['primary']};
+  --link-text-color-hover: {c['primary_dark']};
+  --link-text-color-visited: {c['primary']};
+}}
+/* Gradio paints the inside of a group with the border colour: keep it white */
+.business-tab > .column > .gr-group > .gr-group,
+.business-tab > .column > .gr-group .styler {{ background: var(--sk-surface) !important; }}
+/* labels (Password, Scope): primary text on an info_bg chip */
+.business-tab > .column > .gr-group [data-testid="block-info"] {{
+  display: inline-block; background: var(--sk-info-bg); color: var(--sk-primary) !important;
+  padding: 2px 10px; border-radius: 999px; font-weight: 600; }}
+/* Unlock and Create report: primary with white text. Open in Notion: white with a primary outline */
+.business-tab > .column > .gr-group button.primary {{ background: var(--sk-primary) !important;
+  color: var(--sk-surface) !important; border-color: var(--sk-primary) !important; }}
+.business-tab > .column > .gr-group button.primary:hover {{ background: var(--sk-primary-dark) !important; }}
+.business-tab > .column > .gr-group a.secondary {{ background: var(--sk-surface) !important;
+  color: var(--sk-primary) !important; border: 1px solid var(--sk-primary) !important; }}
+/* notification and loading cards inside the paper: the light variants again */
+.business-tab > .column > .gr-group .msg-ok {{ background: var(--sk-success-bg); color: var(--sk-success); }}
+.business-tab > .column > .gr-group .msg-info {{ background: var(--sk-info-bg); color: var(--sk-text); }}
+.business-tab > .column > .gr-group .msg-error {{ background: var(--sk-error-bg); color: var(--sk-error); }}
+.business-tab > .column > .gr-group .loading-box {{ background: var(--sk-info-bg); color: var(--sk-primary);
+  border-color: var(--sk-secondary); }}
+.business-tab > .column > .gr-group .loading-count {{ color: var(--sk-muted); }}
+/* report: dark text, h2 in primary with a mint underline */
+.business-tab > .column > .gr-group .md {{ color: var(--sk-text); }}
+.business-tab > .column > .gr-group h2 {{ color: var(--sk-primary); border-bottom: 2px solid var(--sk-mint); }}
+.business-tab > .column > .gr-group a {{ color: var(--sk-primary); }}
+/* report table: header on info_bg, light borders, scrolls sideways on small screens */
+.business-tab > .column > .gr-group table {{ display: block; width: max-content; max-width: 100%;
+  overflow-x: auto; border-collapse: collapse; border: 1px solid var(--sk-mint) !important; border-radius: 0; }}
+.business-tab > .column > .gr-group th {{ background: var(--sk-info-bg); color: var(--sk-text); }}
+.business-tab > .column > .gr-group th,
+.business-tab > .column > .gr-group td {{ border: 1px solid var(--sk-mint); padding: 6px 10px; }}
+/* charts side by side: the report markdown is a grid; every block spans the full width,
+   only the chart paragraphs (a paragraph with just one image) take one cell.
+   1 per row on a phone, 2 from 640px, 3 from 900px (see Mobile) */
+.business-tab > .column > .gr-group .md {{ display: grid; grid-template-columns: minmax(0, 1fr);
+  column-gap: 14px; }}
+.business-tab > .column > .gr-group .md > * {{ grid-column: 1 / -1; min-width: 0; }}
+.business-tab > .column > .gr-group .md > p:has(> img:only-child) {{ grid-column: auto; margin: 6px 0;
+  padding: 8px; background: var(--sk-surface); border: 1px solid var(--sk-mint); border-radius: 12px; }}
+.business-tab > .column > .gr-group .md > p:has(> img:only-child) > img {{ display: block; width: 100%;
+  max-height: 260px; object-fit: contain; margin: 0 auto; }}
+
 /* ---------- Mobile ---------- */
+@media (min-width: 640px) {{
+  .business-tab > .column > .gr-group .md {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+}}
+@media (min-width: 900px) {{
+  .business-tab > .column > .gr-group .md {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+}}
 @media (min-width: 901px) {{
   /* guide stays in view while the agent scrolls the email and the draft */
   .row:has(.gr-accordion) > .column:last-child {{ position: sticky; top: 12px; align-self: flex-start; }}

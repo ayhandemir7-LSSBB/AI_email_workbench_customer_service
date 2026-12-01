@@ -141,11 +141,11 @@ def flags_update(a):
 def guide_meta(a):
     score = a.get("guide_score")
     try:
-        score = f"{float(score):.2f}"
+        score = f"{float(score):.0%}"
     except (TypeError, ValueError):
         score = "n/a"
     source = a.get("guide_sources") or "n/a"
-    return f"Match score: **{score}** · Source: {source}"
+    return f"Match: **{score}** · Source: {source}"
 
 
 # =====================================================================
@@ -164,23 +164,23 @@ def build_workbench():
             w["flags"] = gr.Markdown(visible=False, elem_classes="flag-banner")
             w["draft"] = gr.Textbox(label="AI draft (you can edit it)", lines=10, max_lines=24, interactive=True)
             with gr.Row():
-                w["edit"] = gr.Button("Edit", interactive=False)
-                w["approve"] = gr.Button("Approve", variant="primary", interactive=False)
-                w["reject"] = gr.Button("Reject", variant="stop", interactive=False)
+                w["edit"] = gr.Button("✏️ Edit with AI", interactive=False)
+                w["approve"] = gr.Button("✅ Approve", variant="primary", interactive=False)
+                w["reject"] = gr.Button("⛔ Reject", variant="stop", interactive=False)
             with gr.Group(visible=False) as w["edit_box"]:
                 w["instruction"] = gr.Textbox(label="How should the draft change?",
-                                              placeholder="e.g. Make it warmer and shorter")
+                                              placeholder="e.g. Warmer tone, shorter, use bullet points")
                 w["rewrite"] = gr.Button("Rewrite", interactive=False)
             with gr.Group(visible=False) as w["reject_box"]:
-                w["reason"] = gr.Textbox(label="Reason for rejecting (optional)")
-                w["confirm_reject"] = gr.Button("Confirm reject", variant="stop", interactive=False)
+                w["reason"] = gr.Textbox(label="Reason for rejecting")
+                w["confirm_reject"] = gr.Button("⛔ Confirm reject", variant="stop", interactive=False)
         with gr.Column(scale=1):  # right: how-to guide
             gr.Markdown("### How-to guide")
             w["guide"] = gr.Markdown()
             w["guide_meta"] = gr.Markdown()
-            with gr.Accordion("Guide feedback (optional)", open=True):
+            with gr.Accordion("Guide feedback", open=True):
                 w["guide_useful"] = gr.Radio(["Yes", "No"], label="Was the guide useful?")
-                w["guide_why"] = gr.Textbox(label="Why? (optional)")
+                w["guide_why"] = gr.Textbox(label="Why?")
     return w
 
 
