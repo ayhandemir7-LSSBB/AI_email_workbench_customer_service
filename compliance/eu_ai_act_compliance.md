@@ -4,7 +4,11 @@ Our assessment for an invented company (Spreekorb). Not legal advice; to be conf
 
 Scope: UC1 and UC2 as built, UC3 as pitched (strategy/use_case_definition.md). Synthetic data only today. No claim of compliance.
 
-## Legal basis used
+Structure: the four top-level sections follow the official deliverable list (EU AI Act Compliance Documentation). Content from the first version that fits no deliverable item is in the Annex. Old section numbers: see Annex A4.
+
+## Risk classification + step-by-step reasoning
+
+### Legal basis used
 
 | Legal fact | Applies | Source |
 |---|---|---|
@@ -12,33 +16,74 @@ Scope: UC1 and UC2 as built, UC3 as pitched (strategy/use_case_definition.md). S
 | Annex III high-risk obligations (incl. employment) apply from 2 December 2027, not 2 August 2026 | From 2 December 2027 | Orrick, Jul 2026: https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes |
 | Art. 50 transparency obligations apply | Since 2 August 2026 | Goodwin, Aug 2026: https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force |
 | Art. 4 AI literacy: providers and deployers take measures to support sufficient AI literacy, not ensure a level per person | Since 2 February 2025 | White & Case: https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act |
+| Registration information simplified for self-assessed non-high-risk systems under Art. 6(3): the duty to register remains, the Annex VIII information is simplified, and providers must document the Art. 6(3) assessment before placing the system on the market | Since 27 July 2026 (Omnibus in force) | Lewis Silkin, 27 Jul 2026: https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo |
 
 Works council rules come from the Spreekorb works agreement draft (knowledgebase/source/04_works_agreement_ai.md), not from the AI Act.
 
-## 1. Provider and deployer roles
+The Art. 5, Annex I, Annex III, Art. 6(3), Art. 6(4), Art. 9 to 15, Art. 26 and Art. 50 readings below, and what we say about CE marking and the declaration of conformity, are our reading of the Regulation, not a cited source; to be confirmed by counsel. The EUR-Lex text could not be opened on 1 Dec 2026 (empty page), so no article is quoted word for word here.
 
-| Party | Role (our assessment) | Why |
-|---|---|---|
-| Spreekorb | Provider of this AI system AND deployer | Builds the workbench on gpt-4o-mini and puts it into service under its own name, for its own staff |
-| OpenAI | Provider of the general-purpose AI model (gpt-4o-mini) | Model behind the draft, the guide, the rewrite and the review insights |
-| Cohere, Pinecone, n8n, Airtable, Notion, Render | Components and services | Rerank, how-to search, workflow, log store, review pages, app hosting. Their data protection side is R2-12 |
-| Ayhan | Consultant who builds it for Spreekorb | Spreekorb owns the system and the decisions here |
+### Step by step per use case
 
-Roles are our reading of Regulation (EU) 2024/1689 (EUR-Lex, see Legal basis), to be confirmed by counsel.
+**UC1 Agent workbench** (email > AI draft > how-to guide; approve, edit by prompt, reject)
 
-## 2. Classification (our assessment, not legal advice)
+1. **AI system?** Yes. gpt-4o-mini infers a queue, a priority, a reason and a draft reply from the email text, and writes the how-to guide from retrieved procedures (n8n/round2/workflow_documentation.md).
+2. **Art. 5 prohibited practice?** No. It does not manipulate, exploit vulnerabilities, score people socially or recognise emotions; it drafts text for a person who decides.
+3. **Annex I product?** No. The workbench is office software, not a product or a safety component of a product under the Annex I legislation.
+4. **Annex III area?** No. Answering customer emails is not one of the Annex III areas. Point 4 (employment) is not touched: the logs hold no agent name or ID and are not used to assess agents (works agreement section 4).
+5. **Art. 6(3) exception check:** not needed, because step 4 finds no Annex III area.
+6. **Art. 50 transparency:** customers do not interact with the AI directly; they get a reply that an agent reviewed and sent as their own text. Agents see the label "AI draft, a person decides." Open: whether Art. 50(2) machine-readable marking applies to AI-drafted text that a person reviews and sends (details: Mandatory requirements summary, Art. 50 transparency).
+7. **Result (our assessment):** not high-risk. Treated as limited risk (Art. 50 transparency) as a precaution while Art. 50(2) is open.
 
-The Art. 5 and Annex III readings below are our reading of the Regulation, not a cited source; to be confirmed by counsel.
+**UC2 Department review** (KPIs counted in code; AI writes summary, themes and 3 recommendations from aggregates and agent notes)
+
+1. **AI system?** Yes. gpt-4o-mini writes the summary, the themes and the recommendations (Write Insights node).
+2. **Art. 5 prohibited practice?** No.
+3. **Annex I product?** No.
+4. **Annex III area?** Point 4 (employment) is the area to check, because the input comes from agents' work (decisions, edits, handling time). Our reading: point 4 covers AI used to make decisions about workers or to monitor and evaluate their performance and behaviour. Our use stays outside it: figures per department only, no agent name or ID stored, business leads read it, and the works agreement (section 4) bans per-agent statistics and any use for appraisal, pay, warnings or dismissal. Not yet in place: the minimum group of 5 in the flow (D6); see Annex A3.
+5. **Art. 6(3) exception check:** not needed on our reading of step 4. If counsel reads UC2 as inside point 4, Spreekorb would need the Art. 6(3) self-assessment, document it before use and register the system (the duty remains; the Annex VIII information is simplified; Lewis Silkin, see Legal basis). Any profiling of individual agents would rule the exception out (our reading of Art. 6(3)).
+6. **Art. 50 transparency:** the review page says the recommendations are AI-written and a person decides. Business leads read it; it is not sent to customers.
+7. **Result (our assessment):** not high-risk while the red line holds (no per-agent use). Transparency label kept.
+
+**UC3 Team view** (pitched only; CSAT, response time and AI adoption intent per team)
+
+1. **AI system?** Only if AI writes text or scores for it; as pitched it reuses the UC2 approach.
+2. **Art. 5 prohibited practice?** No, as long as no emotion recognition at work and no per-person scoring is added.
+3. **Annex I product?** No.
+4. **Annex III area?** Point 4 is the area to check, closer than UC2 because team leads read it. Our use stays outside only with team level only, minimum group of 5 agents (works agreement section 4) and works council agreement before any build.
+5. **Art. 6(3) exception check:** same as UC2; required if counsel reads UC3 as inside point 4.
+6. **Art. 50 transparency:** same label as UC2.
+7. **Result (our assessment):** not high-risk only while the red line holds; no build before the works council agrees.
+
+### Classification (our assessment, not legal advice)
 
 | Use case | What AI does | Who is affected | Risk class (our assessment) | Why | Red line |
 |---|---|---|---|---|---|
-| UC1 Agent workbench | Drafts a reply and a how-to guide; the agent approves, edits or rejects; nothing is sent automatically | Support agents (users); customers (get the agent's reply) | Not prohibited (Art. 5); not Annex III; transparency see section 3 | A drafting aid for a person who decides. Customers do not interact with the AI directly; agents know (app label "AI draft, a person decides") | Auto-send; any use of the logs to assess agents |
-| UC2 Department review | Counts KPIs in code; AI writes a summary, themes and 3 recommendations from aggregates and agent notes | Business leads (readers); agents as a group | Not Annex III point 4 (employment) | Aggregates per department, minimum group of 5 decided emails (D6), business leads only. Not used to evaluate individual workers | Any per-agent use (ranking, appraisal, monitoring) moves it toward Annex III point 4 and needs works council consent (BetrVG section 87(1) no. 6, 04_works_agreement_ai.md) |
+| UC1 Agent workbench | Drafts a reply and a how-to guide; the agent approves, edits or rejects; nothing is sent automatically | Support agents (users); customers (get the agent's reply) | Not prohibited (Art. 5); not Annex III; transparency see Mandatory requirements summary | A drafting aid for a person who decides. Customers do not interact with the AI directly; agents know (app label "AI draft, a person decides") | Auto-send; any use of the logs to assess agents |
+| UC2 Department review | Counts KPIs in code; AI writes a summary, themes and 3 recommendations from aggregates and agent notes | Business leads (readers); agents as a group | Not Annex III point 4 (employment) | Aggregates per department, minimum group of 5 decided emails (planned, D6), business leads only. Not used to evaluate individual workers | Any per-agent use (ranking, appraisal, monitoring) moves it toward Annex III point 4 and needs works council consent (BetrVG section 87(1) no. 6, 04_works_agreement_ai.md) |
 | UC3 Team view (pitched only) | CSAT, response time and AI adoption intent per team | Team leads; agents as a team | Same as UC2, only while the red line holds | Team level only, never per person | Same red line, stronger: team level only, minimum group of 5 agents (works agreement section 4), works council agreement first, no build before it |
 
-Note on UC2: the minimum group of 5 decided emails is not yet in the n8n flow (decision D6, deferred to GTM). Acceptable only while the data is synthetic; it must be in the flow before real agent data is used. The works agreement draft (section 4) asks for 5 agents; the flow stores no agent IDs, so it cannot count agents (gap in section 7).
+Note on UC2: the minimum group of 5 decided emails is not yet in the n8n flow (decision D6, deferred to GTM). Acceptable only while the data is synthetic; it must be in the flow before real agent data is used. The works agreement draft (section 4) asks for 5 agents; the flow stores no agent IDs, so it cannot count agents (gap in Annex A3).
 
-## 3. Art. 50 transparency
+## Mandatory requirements summary
+
+Our assessment finds no high-risk use case, so the high-risk duties do not apply. What applies is Art. 4 and, as a precaution, Art. 50. Where we already do what a high-risk duty asks, it is listed as voluntary good practice.
+
+| Obligation | Applies to us? | Why (our assessment) | How we meet it |
+|---|---|---|---|
+| Art. 4 AI literacy | Yes | Spreekorb is provider and deployer (Annex A1); applies since 2 Feb 2025 (White & Case) | Team guide R2-14 and training before use (works agreement section 6); planned, not done (Annex A2, A3) |
+| Art. 5 prohibited practices | No | None of the use cases does a listed practice (step 2) | Red lines in the classification table |
+| Art. 50 transparency | Yes, as a precaution | Customers do not interact with the AI directly; Art. 50(2) marking of AI-drafted text is open | App label on every draft, review page label, optional reply line (section Art. 50 transparency below) |
+| Art. 6(4) documentation of the Art. 6(3) assessment, and registration | Documentation: voluntary now. Registration: open point for counsel | Lewis Silkin: providers document their Art. 6(3) assessment before placing on the market, and registration remains. Both apply only if a use case counts as Annex III (the article number 6(4) is our reading). Our reading: UC1 is outside Annex III, UC2 and UC3 outside point 4 | This file is the documented assessment (Risk classification). Exact registration duty: open point for legal counsel |
+| Art. 9 risk management | No, voluntary | Not high-risk | Gaps table (Annex A3) and DPIA risk register (compliance/dpia_draft.md) |
+| Art. 10 data and data governance | No, voluntary | Not high-risk | Synthetic test sets with a tuning and held-out split (data/README.md, langsmith/monitoring_note.md) |
+| Art. 11 technical documentation | No, voluntary | Not high-risk | Technical Documentation Outline below |
+| Art. 12 record-keeping (logs) | No, voluntary | Not high-risk | Logging section below |
+| Art. 13 transparency and instructions for use | No, voluntary | Not high-risk | n8n/round2/workflow_documentation.md, app/mvp_documentation.md; team guide R2-14 to write |
+| Art. 14 human oversight | No, voluntary | Not high-risk | Human oversight section below: a person decides every email |
+| Art. 15 accuracy, robustness, cybersecurity | No, voluntary | Not high-risk | Code checks, threshold 0.55, stress test, error handler, header auth; app login missing (Annex A3) |
+| Art. 26 deployer duties for high-risk systems | No, voluntary | Not high-risk | Planned: training before use (Annex A2), logs 90 days proposed (voluntary; a high-risk duty would ask for longer, our reading), works council informed in the draft only (works agreement section 4) |
+
+### Art. 50 transparency
 
 Art. 50 transparency obligations apply since 2 August 2026 (Goodwin, see Legal basis).
 
@@ -55,19 +100,7 @@ Art. 50 transparency obligations apply since 2 August 2026 (Goodwin, see Legal b
 - The label in the app stays on every draft.
 - The team guide (R2-14) tells agents that they send the reply and are responsible for it.
 
-## 4. Art. 4 AI literacy
-
-Since 2 February 2025, providers and deployers take measures to support sufficient AI literacy (White & Case, see Legal basis). Spreekorb is both.
-
-| Measure | What it covers | Source and status |
-|---|---|---|
-| Team guide "How to review an AI draft" | One page: what to check (facts, placeholders, tone, promises, links never in the reply), when to edit or reject, guide feedback | R2-14, knowledgebase/source/09_how_to_review_an_ai_draft.md (to do) |
-| Training before use | What the assistant does, its limits, how to spot wrong drafts | Works agreement section 6 (04_works_agreement_ai.md) |
-| The guide's escalation steps | When in doubt, do not send: set "Needs team lead". No match: "No matching procedure. Ask your team lead before you act." | 03_reply_guardrails.md section 5; workflow_documentation.md |
-
-Why it matters: "need training" was the top reason against an AI draft assistant in the team pulse (synthetic, strategy/use_case_definition.md). Status: planned, nothing delivered yet (gap in section 7).
-
-## 5. Human oversight
+### Human oversight (voluntary good practice, Art. 14 style)
 
 | Control | How it works | Where |
 |---|---|---|
@@ -80,7 +113,7 @@ Why it matters: "need training" was the top reason against an AI draft assistant
 
 **Known limit (stress test, evidence/stress_test_results.csv):** in H6 (safety) and H7 (legal + status) the prompt v5 draft did not escalate. H6 gave safety advice and a refund hint; H7 promised an update by Friday. The guide picked PS-06 (0.675) and CS-07 (0.635) and caught both. This is why the human stays in the loop: the guide is a second safety net and the agent decides. The draft fix is prompt v6 (GTM next sprint, decision D5); v5 stays frozen. With 8 hard emails this shows a risk, not a rate.
 
-## 6. Logging
+### Logging (voluntary good practice, Art. 12 style)
 
 | What | Where | Content |
 |---|---|---|
@@ -90,15 +123,102 @@ Why it matters: "need training" was the top reason against an AI draft assistant
 
 - **No agent names or IDs.** No field stores who handled an email. Free-text fields (edit_prompts, reviewer_note) must hold no names; this is a rule, not a technical block, so the admin spot-checks them.
 - **Use:** aggregated department reporting only. Never ranking, appraisal or monitoring of individual agents (works agreement section 4).
-- **Works agreement:** section 5 lists queue, priority, draft, final reply, status and time stamps. edit_prompts, edit_count, handling_seconds, reviewer_note and guide_score go beyond it (gap in section 7).
+- **Works agreement:** section 5 lists queue, priority, draft, final reply, status and time stamps. edit_prompts, edit_count, handling_seconds, reviewer_note and guide_score go beyond it (gap in Annex A3).
 - **Retention:** 90 days in the works agreement draft (section 5); the final period, also for n8n executions, is set in R2-12 with the data protection officer and the works council.
 
-## 7. Gaps and next steps
+## Conformity Assessment Summary
+
+**What the law asks.** A formal conformity assessment, CE marking and an EU declaration of conformity are required only for high-risk AI systems (our reading of Regulation (EU) 2024/1689; EUR-Lex could not be opened on 1 Dec 2026, counsel confirms). Our assessment finds no high-risk use case (Risk classification, step 7 per use case), so they do not apply. Nothing here is a CE marking or a declaration of conformity.
+
+**What we do instead.**
+
+| Item | What | Where |
+|---|---|---|
+| Documented self-assessment | Classification per use case in 7 steps, obligations table, gaps | This file |
+| Data protection side | Processors, data flow, register, short DPIA, rights | compliance/gdpr_documentation.md, compliance/dpia_draft.md |
+| Owner | Spreekorb management as provider and deployer; counsel confirms | Annex A1 |
+| Status | Draft for a synthetic MVP; counsel review open | Line 1 of this file |
+
+**Internal checks we ran** (synthetic data; labels as in the source files)
+
+| Check | What it showed | Evidence | Status |
+|---|---|---|---|
+| Held-out test (Round 1, prompt v5) | 20 held-out synthetic emails: queue 85%, priority within one level 95% (measured) | langsmith/monitoring_note.md, strategy/use_case_definition.md | Done |
+| Smoke test (Workbench) | 4 test emails (T1 to T4; T1b is a re-run): AI queue and guide procedure right in all 4 (measured) | evidence/workbench_smoke_test.csv | Done |
+| Stress test (8 hard emails) | AI queue right in 6 of 8; v5 draft missed 2 critical escalations (H6, H7), the guide caught both | evidence/hard_emails.csv, evidence/stress_test_results.csv | Done; fix in prompt v6 (D5) |
+| Threshold calibration | 0.55 separates the off-topic case (0.503) from the lowest correct match (0.615); n = 12, provisional | n8n/round2/workflow_documentation.md | Done, re-check with R2-07 |
+| Render smoke test | Email queue, Write or paste and Business review worked end to end | app/mvp_documentation.md (30 Nov 2026) | Done |
+| Timing test (2 to 3 testers, with and without the AI draft) | Handling time per mode and language | specs/R2-07_evidence.md, evidence/tester_briefing_privacy.md | To do (briefing ready) |
+| Code checks on every draft and rewrite | Length, sign-off, em dash, banned phrases, placeholders; link allowlist | Draft Checks, Rewrite Checks, Check Links (n8n) | In place |
+| Human approval | A person approves, edits or rejects every email; nothing is sent automatically | Human oversight section | In place |
+
+**Conditions that trigger a re-assessment** (re-run this file before the change; works council first where agents are affected, works agreement section 7)
+
+| Trigger | Why |
+|---|---|
+| Per-agent reporting of any kind (ranking, speed, quality per person) | Moves UC2 or UC3 toward Annex III point 4 |
+| Auto-send of any reply | Removes the human decision that the classification rests on |
+| A new use case or a new user group | New purpose, new classification |
+| A new model or prompt version (e.g. prompt v6) | Behaviour and test results change |
+| Real customer or agent data | GDPR measures and the minimum group of 5 must be in place first |
+| A change in the AI Act or new guidance | The readings above may change |
+
+**Registration note.** The Digital Omnibus relaxed registration for self-assessed non-high-risk systems under Art. 6(3): registration remains, with simplified Annex VIII information, and the Art. 6(3) assessment must be documented before placing on the market (Lewis Silkin, see Legal basis). On our reading no use case falls within Annex III (UC2 and UC3 stay outside point 4, counsel confirms), so Art. 6(3) would not be used. **Open point for legal counsel:** the exact registration duty for UC2 and UC3.
+
+## Technical Documentation Outline
+
+Voluntary: technical documentation under Art. 11 is a duty for high-risk systems only (our reading of Regulation (EU) 2024/1689; EUR-Lex could not be opened on 1 Dec 2026, counsel confirms), and none is high-risk in our assessment. We keep this outline as good practice and as a ready start if a use case changes class.
+
+The Annex IV text of Regulation (EU) 2024/1689 could not be opened from EUR-Lex (https://eur-lex.europa.eu/eli/reg/2024/1689/oj) on 1 Dec 2026. The headings below are plain generic headings, not the Annex IV wording; align them with Annex IV before any formal use.
+
+1. **General description and intended purpose:** strategy/use_case_definition.md; app/mvp_documentation.md
+   1.1 Provider, deployer and version: Annex A1; model and prompt version in the Airtable field model (gpt-4o-mini, prompt v5)
+   1.2 User interface and instructions for use: app/app.py, app/mvp_documentation.md; team guide R2-14 (to write before rollout)
+2. **System design and architecture:** n8n/round2/workflow_documentation.md; n8n/round2/spreekorb_email_workbench.json
+   2.1 Prompt and knowledge base: n8n/triage_prompt.md (prompt v5, frozen); knowledgebase/kb_compiled.md
+   2.2 Retrieval (how-to guide): knowledgebase/howto_index.csv; workflow_documentation.md, How-to upload and Pick Procedure threshold
+   2.3 Data flow and third parties: compliance/gdpr_documentation.md, Data flow map
+3. **Data and test sets:** data/README.md; data/processed/spreekorb_emails_60.csv (synthetic, tuning and held-out split); langsmith/heldout_labels_v2.csv
+4. **Testing, validation and performance metrics:** langsmith/monitoring_note.md; langsmith/trace_summary.csv; evidence/workbench_smoke_test.csv; evidence/stress_test_results.csv; strategy/use_case_definition.md section 6; timing test (R2-07, to write before rollout)
+5. **Human oversight:** this file, Mandatory requirements summary, Human oversight
+6. **Risk management:** this file, Annex A3; compliance/dpia_draft.md
+7. **Logging and monitoring in use:** this file, Logging; workflow_documentation.md, Errors; post-deployment monitoring plan for the pilot (to write before rollout)
+8. **Security and access:** app/mvp_documentation.md (header auth, review password); login and SSO (to write before rollout)
+9. **Changes over the lifecycle:** decisions/decision_log.md
+10. **Standards applied:** none; to write before rollout if any are used
+11. **EU declaration of conformity:** not applicable (not high-risk; our reading, counsel confirms)
+
+## Annex
+
+### A1. Provider and deployer roles
+
+| Party | Role (our assessment) | Why |
+|---|---|---|
+| Spreekorb | Provider of this AI system AND deployer | Builds the workbench on gpt-4o-mini and puts it into service under its own name, for its own staff |
+| OpenAI | Provider of the general-purpose AI model (gpt-4o-mini) | Model behind the draft, the guide, the rewrite and the review insights |
+| Cohere, Pinecone, n8n, Airtable, Notion, Render | Components and services | Rerank, how-to search, workflow, log store, review pages, app hosting. Their data protection side is R2-12 |
+| Ayhan | Consultant who builds it for Spreekorb | Spreekorb owns the system and the decisions here |
+
+Roles are our reading of Regulation (EU) 2024/1689 (EUR-Lex, see Legal basis), to be confirmed by counsel.
+
+### A2. Art. 4 AI literacy
+
+Since 2 February 2025, providers and deployers take measures to support sufficient AI literacy (White & Case, see Legal basis). Spreekorb is both.
+
+| Measure | What it covers | Source and status |
+|---|---|---|
+| Team guide "How to review an AI draft" | One page: what to check (facts, placeholders, tone, promises, links never in the reply), when to edit or reject, guide feedback | R2-14, knowledgebase/source/09_how_to_review_an_ai_draft.md (to do) |
+| Training before use | What the assistant does, its limits, how to spot wrong drafts | Works agreement section 6 (04_works_agreement_ai.md) |
+| The guide's escalation steps | When in doubt, do not send: set "Needs team lead". No match: "No matching procedure. Ask your team lead before you act." | 03_reply_guardrails.md section 5; workflow_documentation.md |
+
+Why it matters: "need training" was the top reason against an AI draft assistant in the team pulse (synthetic, strategy/use_case_definition.md). Status: planned, nothing delivered yet (gap in Annex A3).
+
+### A3. Gaps and next steps
 
 | Gap | Risk | Fix | Owner | When |
 |---|---|---|---|---|
 | No app login yet: the Render URL is open; Email queue and Write or paste can be used by anyone with the link, the Business review tab needs one shared password (`REVIEW_PASSWORD`, demo level, since 30 Nov 2026). The two n8n test forms (no header auth) stay active until the project ends: known, accepted | Anyone can trigger LLM, Airtable and Notion calls; department reviews only with the shared password | Login before any real use (Gradio auth or SSO), separate card (moved out of R2-11) | Ayhan with Spreekorb IT | Before any real use; accepted risk while synthetic (D7) |
-| Art. 50(2) marking unclear | A transparency duty is missed | Legal check (section 3); meanwhile app label and the optional reply line | Spreekorb legal counsel; Chleo decides on the line | Before rollout |
+| Art. 50(2) marking unclear | A transparency duty is missed | Legal check (Mandatory requirements summary, Art. 50 transparency); meanwhile app label and the optional reply line | Spreekorb legal counsel; Chleo decides on the line | Before rollout |
 | DPAs and hosting | Personal data reaches services without a DPA, region or transfer basis | GDPR documentation | Ayhan, Spreekorb data protection officer | R2-12, before real data |
 | Works agreement not signed (draft 0.3) | Co-determination not met; logs cannot be used | Negotiate and sign 04_works_agreement_ai.md | Spreekorb management and works council | Before rollout |
 | v5 draft misses critical escalations (H6, H7) | An unsafe draft reaches the agent | Prompt v6 escalation fix; the guide stays as safety net | Ayhan | GTM next sprint (D5) |
@@ -110,3 +230,20 @@ Why it matters: "need training" was the top reason against an AI draft assistant
 | Art. 4 measures planned, not done (team guide R2-14 to do, no training yet) | Agents use drafts without knowing the limits | Finish R2-14; training before use (works agreement section 6) | Ayhan; Spreekorb team leads | Before the pilot |
 | Over-reliance on drafts (automation bias); pressure to use the tool | Agents approve without reading | Guide and training: read every draft; watch Approved % per department (UC2); opt-in pilot, 8 weeks, one team (works agreement sections 6, 7) | Spreekorb management and team leads | Pilot |
 | Use changes | Any per-agent reporting = new classification, toward Annex III point 4 | Re-run this assessment; works council first | Spreekorb management | Before any change of purpose |
+| Registration duty for self-assessed systems unclear (Omnibus) | A registration or documentation duty is missed if counsel reads UC2 or UC3 as inside Annex III | Legal check (Conformity Assessment Summary, registration note) | Spreekorb legal counsel | Before rollout |
+| Annex IV wording not checked (EUR-Lex not reachable on 1 Dec 2026) | The documentation outline misses an Annex IV item | Align the outline with Annex IV | Ayhan | Before any formal use |
+
+### A4. Where the first version's sections are now
+
+compliance/dpia_draft.md uses the new names since 1 Dec 2026; older notes may still use the old section numbers.
+
+| Old section | Now |
+|---|---|
+| Legal basis used | Risk classification + step-by-step reasoning, Legal basis used |
+| 1. Provider and deployer roles | Annex A1 |
+| 2. Classification | Risk classification + step-by-step reasoning, Classification (our assessment, not legal advice) |
+| 3. Art. 50 transparency | Mandatory requirements summary, Art. 50 transparency |
+| 4. Art. 4 AI literacy | Annex A2 |
+| 5. Human oversight | Mandatory requirements summary, Human oversight |
+| 6. Logging | Mandatory requirements summary, Logging |
+| 7. Gaps and next steps | Annex A3 |

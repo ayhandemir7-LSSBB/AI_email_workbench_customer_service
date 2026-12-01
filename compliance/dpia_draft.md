@@ -11,7 +11,7 @@ Our draft for an invented company (Spreekorb). Not legal advice; the DPIA is Spr
 | Controller | Spreekorb (management signs) |
 | Advice | Spreekorb DPO (Art. 35(2) GDPR) |
 | Draft | Ayhan (consultant) |
-| Why a DPIA | Screening in gdpr_documentation.md section 8: new technology, employee data, systematic processing, possible monitoring of workers. DPIA recommended before real data; DSK list check open with the DPO |
+| Why a DPIA | Screening in gdpr_documentation.md (Short DPIA for highest-risk processing, DPIA screening): new technology, employee data, systematic processing, possible monitoring of workers. DPIA recommended before real data; DSK list check open with the DPO |
 | When | Before real data; full review in GTM (D8) |
 
 ## 2. Description (Art. 35(7)(a))
@@ -22,21 +22,21 @@ Our draft for an invented company (Spreekorb). Not legal advice; the DPIA is Spr
 | Scope | Email channel, pilot: one team, 8 weeks, opt-in (works agreement section 7) |
 | People affected | Customers who write in; support agents; business leads (readers) |
 | Data | Customer email (first name, order number, free text), AI draft, final reply; per-email timestamps (locked_at, decided_at, handling_seconds), edit_count; agent free text (edit_prompts, reviewer_note, guide_why); department aggregates |
-| Recipients | OpenAI, Airtable, n8n host, Pinecone, Cohere, Notion, Render, QuickChart (gdpr_documentation.md section 1) |
-| Flow | gdpr_documentation.md section 2 |
-| Retention | 90 days proposed (gdpr_documentation.md section 5) |
+| Recipients | OpenAI, Airtable, n8n host, Pinecone, Cohere, Notion, Render, QuickChart (gdpr_documentation.md, Third-party / cross-border transfers) |
+| Flow | gdpr_documentation.md, Data flow map |
+| Retention | 90 days proposed (gdpr_documentation.md, Processing activities register, Retention) |
 
 ## 3. Necessity and proportionality (Art. 35(7)(b))
 
 | Question | Answer (our assessment) |
 |---|---|
 | Legitimate purpose? | Yes: answering the customer's own request; department quality reporting |
-| Could less data do it? | Partly. Search query cut, no names in free text, aggregates only (gdpr_documentation.md section 6) |
+| Could less data do it? | Partly. Search query cut, no names in free text, aggregates only (gdpr_documentation.md, Short DPIA, Minimisation) |
 | Alternatives considered | Reply templates without AI; more staff. AI draft with human approval was chosen (strategy/use_case_definition.md); DPO to confirm it is proportionate |
-| Legal basis | gdpr_documentation.md section 3; employee-data basis open for the DPO |
-| Rights | Data subject requests: gdpr_documentation.md section 7 |
+| Legal basis | gdpr_documentation.md, Processing activities register, Legal basis; employee-data basis open for the DPO |
+| Rights | Data subject requests: gdpr_documentation.md, Data subject rights support |
 | Transparency | Customers: privacy notice to write; whether replies must be marked as AI-assisted is open with counsel (R2-11, Art. 50(2)). Agents: works agreement, training, team guide (R2-14) |
-| Processors | DPAs and transfers: gdpr_documentation.md section 4 |
+| Processors | DPAs and transfers: gdpr_documentation.md, Third-party / cross-border transfers |
 
 ## 4. Risk register (Art. 35(7)(c))
 
@@ -51,12 +51,12 @@ Scale (our assessment): likelihood and severity low, medium or high. Level befor
 | R5 | Logs kept longer than needed | Customers, agents | High | Low | Medium | 90-day deletion or anonymisation job | Low |
 | R6 | Unauthorised use: public app URL, test forms without header auth | Customers, agents | Medium | Medium | Medium | SSO login; deactivate the n8n test forms | Low |
 | R7 | Health or other special-category data in an email reaches the LLM | Customers | Low | High | Medium | Guardrails (no comment on health); DPO rule; Zero Data Retention if eligible | Medium |
-| R8 | A data subject request cannot be fully met (provider copies, n8n executions) | Customers | Medium | Low | Medium | Request process (gdpr_documentation.md section 7); provider retention stated in the answer | Low |
+| R8 | A data subject request cannot be fully met (provider copies, n8n executions) | Customers | Medium | Low | Medium | Request process (gdpr_documentation.md, Data subject rights support); provider retention stated in the answer | Low |
 | R9 | Small groups in the department review point to one person | Agents | Medium | Medium | Medium | Minimum group of 5 in the flow (D6); headcount rule with the works council (After Low depends on that agreement) | Low |
 
 ## 5. Measures and residual risk
 
-- Most measures are in the action list of gdpr_documentation.md section 10 ("before real data"); the others (prompt v6, training and team guide, AI marking check, works agreement fields) are gaps in eu_ai_act_compliance.md section 7. None is in place today: acceptable only while the data is synthetic (D6, D7, D8).
+- Most measures are in the action list of gdpr_documentation.md (Annex A2, "before real data"); the others (prompt v6, training and team guide, AI marking check, works agreement fields) are gaps in eu_ai_act_compliance.md (Annex A3). Most are not in place today (in place: human decision on every email, code checks, no agent IDs, synthetic data only; gdpr_documentation.md, Short DPIA, Measures): acceptable only while the data is synthetic (D6, D7, D8).
 - Our assessment: with all measures in place, no residual risk stays high. R3 (monitoring), R4 (drafts) and R7 (special-category data) stay medium and need the DPO's view.
 - Decision rule: if any risk stays high after the measures, Spreekorb consults the supervisory authority before starting (Art. 36 GDPR).
 

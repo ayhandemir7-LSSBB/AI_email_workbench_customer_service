@@ -3,12 +3,12 @@
 **Outputs:** strategy/strategic_plan.md
 
 **Acceptance (each prints PASS/FAIL):**
-- POC, pilot, full deployment
-- KPIs
-- Change management
-- Works council
-- Next sprints incl. prompt v6 (priority examples per level), learning loop review cadence
-- DPIA full review with the DPO and works council, ratings and sign-off, before real data (D8; starts from compliance/dpia_draft.md)
+- Phases: POC → Pilot → Full deployment (optional: scale)
+- Timeline and milestones
+- Go-to-market (buyers, channel, pricing, differentiator)
+- Stakeholder communication plan
+- KPIs per phase (including what greenlights pilot → full deployment)
+- Commercialisation model
 
 **Checks:** reviewer
 
