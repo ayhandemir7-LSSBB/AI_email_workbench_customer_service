@@ -1219,3 +1219,16 @@ impo |
 | 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -c -i "wordm |
 | 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
 | 2026-12-01 16:42 | Bash | ls /opt/anaconda3/envs; for p in /opt/anaconda3/envs/*/bin/python /opt/anaconda3/bin/python; do echo $p; $p -c "import g |
+| 2026-12-01 16:45 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat brand/SPREEKO |
+| 2026-12-01 16:45 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n '20,60p' b |
+| 2026-12-01 16:45 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n "logo\/he |
+| 2026-12-01 16:45 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n '20,24p' b |
+| 2026-12-01 16:45 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 -c "
+impo |
+| 2026-12-01 16:46 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/b |
+| 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && SP=/private/tmp/c |
+| 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -c "—" app/u |
+| 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -o ".\{60\}— |
+| 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && SP=/private/tmp/c |
+| 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && SP=/private/tmp/c |
+| 2026-12-01 16:46 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |

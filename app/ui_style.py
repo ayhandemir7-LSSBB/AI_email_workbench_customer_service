@@ -66,7 +66,7 @@ CSS = f"""
 /* Header: logo + title + human-in-the-loop label */
 .app-header {{ display: flex; align-items: center; gap: 16px;
   border-bottom: 3px solid var(--sk-primary); padding-bottom: 8px; }}
-.app-header img.logo {{ height: 40px; }}
+.app-header img.logo {{ height: 56px; width: auto; }}
 .app-header h1 {{ margin: 0; font-size: 1.6rem; color: var(--sk-text); }}
 .hitl-label {{ display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 12px;
   background: var(--sk-primary); color: {c['surface']}; font-weight: 600; font-size: 0.9rem; }}
