@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Spreekorb favicon">
+<title>Spreekorb favicon</title>
+<rect width="64" height="64" rx="14" fill="#155B60"/>
+<g id="mark">
+  <g id="parcel" transform="rotate(-8 27 23)">
+    <rect x="21" y="17.5" width="12.5" height="11" rx="1.8" fill="#E5B875"/>
+    <rect x="26" y="17.5" width="3" height="11" fill="#F5E3B8"/>
+  </g>
+  <g id="envelope" transform="rotate(10 40 23)">
+    <rect x="34" y="18.5" width="13" height="9.5" rx="1.5" fill="#FFFFFF" stroke="#155B60" stroke-width="1.8"/>
+    <path d="M34.8 19.4 L40.5 23.6 L46.2 19.4" fill="none" stroke="#155B60" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path id="handle" d="M15.5 27 C15.5 4.5 48.5 4.5 48.5 27" fill="none" stroke="#EAF5F2" stroke-width="4.5" stroke-linecap="round"/>
+  <path id="basket" d="M10 25 H54 L49.5 45 C45 50.5 19 50.5 14.5 45 Z" fill="#EAF5F2"/>
+  <path id="wave" d="M6 56 C13 51.5 19 51.5 25 55 C31 58.5 37 58.5 43 55 C49 51.5 54 51.5 58 54" fill="none" stroke="#7FD1C3" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+</svg>
