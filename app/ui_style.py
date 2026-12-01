@@ -2,6 +2,7 @@
 # Colour tokens, fonts, the Gradio theme and the CSS. No colours anywhere else in the code.
 # R2-06b step 2 "Look": Spreekorb brand colours (brand/SPREEKORB_ASSETS_README.txt).
 # R2-06b step 2b "Fixes": inputs keep their width, button captions, readable Business review.
+# R2-06b step 2c: decision buttons aligned (same width, height, border), header logo without the white pill.
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -195,8 +196,8 @@ button[role="tab"] {{ color: var(--sk-muted); }}
   background: linear-gradient(120deg, #0F4A4F, #155B60, #1E8F8A);
   border-radius: 18px; padding: 18px 22px; border-bottom: none;
   box-shadow: 0 8px 24px rgba(21, 91, 96, 0.25); }}
-.app-header img.logo {{ height: 56px; width: auto; background: {c['surface']};
-  padding: 6px 12px; border-radius: 14px; }}
+/* logo sits directly on the teal band (step 2c): no pill, the logo's own rounded frame blends in */
+.app-header img.logo {{ height: 56px; width: auto; border-radius: 12px; }}
 .app-header h1 {{ margin: 0; color: {c['surface']}; font-size: 24px; font-weight: 800; line-height: 1.2; }}
 .hitl-label {{ display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px;
   background: var(--sk-speed); color: var(--sk-primary-dark); font-weight: 700; font-size: 0.85rem; }}
@@ -243,14 +244,21 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   border-radius: 12px; padding: 10px; }}
 
 /* Captions under Edit / Approve / Reject (step 2b). Text comes from CSS, app.py keeps the short labels.
-   The buttons stack label and caption and get room for 2 caption lines.
+   Step 2c: the 3 buttons share one row, same width, same height, same top and bottom edges,
+   the same 2px border; label and caption centred vertically. Captions show in full (no line limit,
+   Ayhan 1 Dec): the row stretches, so all 3 stay equally high. Below 640px they stack, full width.
    Caption colour: muted on the white buttons, white on solid teal (Approve) and on red (Reject hover). */
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row {{
+  display: flex !important; flex-wrap: nowrap !important; align-items: stretch !important; gap: 12px !important; }}
 .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button {{
-  flex-direction: column !important; height: auto !important; min-height: 4.8em; white-space: normal;
-  line-height: 1.25; }}
+  flex: 1 1 0 !important; min-width: 0 !important; min-height: 76px; height: auto !important; margin: 0 !important;
+  padding: 8px 10px !important; box-sizing: border-box; border-width: 2px !important;
+  display: flex !important; flex-direction: column !important; justify-content: center !important;
+  align-items: center !important; white-space: normal; line-height: 1.25; }}
+.row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.primary {{
+  border-color: var(--sk-primary) !important; }}
 .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button::after {{
-  display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.3;
-  color: var(--sk-muted); }}
+  display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--sk-muted); }}
 .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.primary::after,
 .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.stop:hover::after {{
   color: var(--sk-surface); }}
@@ -418,5 +426,8 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   .app-header h1 {{ font-size: 20px; }}
   .hitl-label {{ font-size: 0.8rem; }}
   .business-tab {{ padding: 10px; }}
+  /* decision buttons stack, full width, still equal (step 2c) */
+  .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row {{ flex-wrap: wrap !important; }}
+  .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button {{ flex: 1 1 100% !important; }}
 }}
 """
