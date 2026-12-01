@@ -113,7 +113,7 @@ Our assessment: DPIA recommended before real data. Check the German DSK list wit
 
 | Item | Why | Owner | When |
 |---|---|---|---|
-| Note "Synthetic test emails only, no real personal data" at the Write or paste text box (small app card); same line and "no names in notes" in the tester briefing; briefing also says handling time is stored per email without a name and reported as a total only | Testers type free text there | Ayhan | Before the timing test |
+| Note "Synthetic test emails only, no real personal data" at the Write or paste text box (done); same line, "no names in notes" and the data notice (evidence/tester_briefing_privacy.md) in the tester briefing; times reported per mode and language, never per tester | Testers type free text there | Ayhan | Before the timing test |
 
 **BEFORE REAL DATA / ROLLOUT**
 
