@@ -115,6 +115,7 @@ All on synthetic emails; details and limits in `evidence/`.
 | Timing test (1 Dec) | 10 held-out emails, 3 volunteer testers, each email by hand and with the app | 8.8 vs 3.8 min per email (mean): **5.0 min saved, 57% less time** (measured, self-timed); app faster on 10 of 10 emails; system-measured in-app time median 36.5 s | `evidence/timing_test.md` |
 | Threshold re-check (1 Dec) | 16 app runs of the held-out emails | All above 0.55, lowest 0.689, no false "No matching procedure" | `evidence/stress_test.md` |
 | Render smoke test (30 Nov) | All three tabs on the live URL | Pass | this file |
+| Error tests (1 Dec) | 9 failures on the live n8n workflow: one credential broken at a time, one /save with a non-existent record_id | 9 of 9 logged in Airtable Errors with a reference code; draft kept in 7 of 7 failures after Save Draft; Cohere HTTP 429 3 times (cause to confirm) | `evidence/error_test.md` |
 
 Known limits found by the tests: priority one level off on some emails, Product Support emails sometimes routed to Returns (`evidence/product_support_analysis.md`), occasional promises the policy does not allow (S40) and generic product advice (S52). All go to the prompt v6 sprint; prompt v5 stays frozen.
 
@@ -127,7 +128,7 @@ Known limits found by the tests: priority one level off on some emails, Product 
 | n8n inputs | Header auth on every webhook; department allowlist; subject max 300 and body max 6,000 characters; record_id cleaned; decision only approve or reject. |
 | n8n main line | Empty email: status Skipped, no AI call. A saved draft or guide is reused, never re-run (no double cost). An email that failed midway is released after 30 minutes. |
 | n8n AI output | Structured output parsers; code checks on every draft and rewrite (length, sign-off, banned phrases, placeholders, em dash) shown as flags; guide links only from the retrieved procedure (allowlist); below the 0.55 threshold the guide says "No matching procedure. Ask your team lead before you act." |
-| n8n failures | Error workflow Spreekorb Error Handler logs execution, node, short error message (max 300 characters) and a reference code SPK-ERR-<execution id> to Airtable Errors (admin only). As of 1 Dec 2026 the Errors table holds no rows: no failed run has been logged. |
+| n8n failures | Error workflow Spreekorb Error Handler logs execution, node, short error message (max 300 characters) and a reference code SPK-ERR-<execution id> to Airtable Errors (admin only). Tested 1 Dec 2026: 9 failures logged during deliberate failure tests (9 of 9 with a reference code; draft kept in 7 of 7 failures after Save Draft; Cohere HTTP 429 3 times, cause to confirm), see `evidence/error_test.md`. |
 
 ## Limits
 - Synthetic emails only; real emails can be longer and messier. Attachments are not read.

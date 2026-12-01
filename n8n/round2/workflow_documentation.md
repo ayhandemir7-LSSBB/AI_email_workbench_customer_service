@@ -87,6 +87,8 @@ Written by **Spreekorb Error Handler** (Error Trigger > Log Error in Airtable) w
 | `resolved` | Checkbox | Log Error in Airtable (false); admin ticks it | Fixed or not |
 | `resolution_note` | Long text | Admin, by hand | What was done (no names) |
 
+Tested 1 Dec 2026: 9 failures logged during deliberate failure tests (6 deliberate, 3 Cohere HTTP 429 during the tests), see `evidence/error_test.md`.
+
 ## How-to upload (R2-03)
 
 Admin part of **Spreekorb Email Workbench**, on its own form trigger. It loads the 4 how-to PDFs (`knowledgebase/05` to `08`, invented for the case study) into Pinecone once. The email main line only reads them (Search How-to); it never writes to Pinecone.

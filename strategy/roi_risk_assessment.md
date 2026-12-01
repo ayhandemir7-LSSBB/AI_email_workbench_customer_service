@@ -335,4 +335,5 @@ Likelihood and impact: low, medium or high (our assessment). Owners are roles, n
 | R8 Vendor price changes | medium | low | AI cost x 10 sensitivity in this file; check prices before buying; OpenAI spending limit; yearly price review | IT owner | this file, Sensitivity |
 | R9 Real emails differ from the synthetic ones (and agents from lay testers) | high | medium | Pilot re-measures time per email with agents in counterbalanced order; the 0.55 threshold stays provisional; more off-topic test emails before rollout | Project lead | evidence/timing_test.md (Limits); evidence/stress_test.md (threshold re-check) |
 | R10 App availability: the Render Free plan sleeps when idle | medium | medium | Production on Render Starter (costed, always on); login for all tabs before real use (GTM plan) | IT owner | app/mvp_documentation.md |
+| R11 Provider rate limits: Cohere answered HTTP 429 "too many requests" 3 times under test load (cause to confirm, likely the trial key limit) | medium | medium | Production Cohere key; retry with backoff on the Cohere node; OpenAI and Cohere spending and rate limits monitored | IT owner | evidence/error_test.md |
 
