@@ -178,7 +178,7 @@ def build_workbench():
             gr.Markdown("### How-to guide")
             w["guide"] = gr.Markdown()
             w["guide_meta"] = gr.Markdown()
-            with gr.Accordion("Guide feedback (optional)", open=False):
+            with gr.Accordion("Guide feedback (optional)", open=True):
                 w["guide_useful"] = gr.Radio(["Yes", "No"], label="Was the guide useful?")
                 w["guide_why"] = gr.Textbox(label="Why? (optional)")
     return w
