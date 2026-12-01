@@ -45,8 +45,8 @@ PASTE_PHASES = [
 # --- REWRITE (Edit with AI > Rewrite): about 2 s ---
 REWRITE_PHASES = [
     ("Rewrite", [
-        Step("✍️", "Rewriting the draft", "Following your instruction", 1.5),
-        Step("🚩", "Quality check again", "Same rules as the first draft", 0.6),
+        Step("✍️", "Rewriting the draft", "Following your instruction", 2.8),
+        Step("🚩", "Quality check again", "Same rules as the first draft", 1.3),
         Step("📝", "Logging the edit", "Counted in the department review", None),
     ]),
 ]
