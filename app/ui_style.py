@@ -5,6 +5,7 @@
 # R2-06b step 2c: decision buttons aligned (same width, height, border), header logo without the white pill.
 # R2-06b step 2d: "How to use" panels next to the inputs of each tab (guide_html, GUIDE_* texts, .sk-intro row).
 # R2-06b step 2e: the action button's bottom edge lines up with the guide card's bottom edge.
+# R2-06b step 3 "Loader": big + small loader (.sk-loader, markup in loading.py) replaces .loading-box.
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -138,6 +139,10 @@ CSS = f"""
    - Business review lock group    = .business-tab > .column > .gr-group:has(input[type="password"])
    - Business review content group = .business-tab > .column > .gr-group:not(:has(input[type="password"]))
    - report markdown = content group .md; a chart = .md > p:has(> img:only-child)
+   LOADER (step 3; Gradio 6 puts every tab's content in .tabitem > .column, a hidden gr.Row gets .hide)
+   - workbench open = .tabitem > .column:has(> .row:not(.hide) .gr-accordion)   -> small loader
+   - dimmed workbench = .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)
+   - mode of the running load = .sk-mode-queue / -paste / -rewrite / -review on .sk-loader
    ===================================================================== */
 
 :root {{
@@ -211,7 +216,7 @@ button[role="tab"] {{ color: var(--sk-muted); }}
 .sk-guide b {{ font-weight: 700; color: var(--sk-text); }}
 .sk-guide-tip {{ margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--sk-mint); color: var(--sk-muted); }}
 
-/* ---------- Gradio's own loading overlay (our loader is .loading-box) ---------- */
+/* ---------- Gradio's own loading overlay (our loader is .sk-loader, see Loader below) ---------- */
 /* no timer, no ETA bar, no pulsing border, no grey shimmer. Error toasts stay as they are. */
 .eta-bar, .progress-text, .meta-text, .meta-text-center {{ display: none !important; }}
 .wrap.generating {{ border: none !important; animation: none !important; }}
@@ -333,10 +338,149 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   .msg-ok, .msg-info, .msg-error {{ animation: none; }}
 }}
 
-/* ---------- Loading display (app/loading.py). Step 3 "Loader" replaces it. ---------- */
-.loading-box {{ padding: 10px 14px; border: 1px dashed var(--sk-secondary); border-radius: 12px;
-  background: var(--sk-info-bg); color: var(--sk-primary); font-weight: 600; }}
-.loading-count {{ color: var(--sk-muted); font-weight: 400; margin-left: 6px; }}
+/* ---------- Loader (app/loading.py, R2-06b step 3) ----------
+   One block .sk-loader with two sizes: .sk-big (default) and .sk-small (a workbench is open in the tab).
+   All timing is CSS: every step has --s (start), --e (end) and --c (colour) as inline variables,
+   used as animation-delay. grey > active (colour, spinner) > done (mint tint, the tick pops).
+   The last step (.sk-last) has no --e: it pulses until the answer arrives and the loader is cleared.
+   A new data-run id per load makes Gradio redraw the block, so every load restarts at step 1. */
+.sk-loader {{ color: var(--sk-text); font-size: 14px; line-height: 1.35; margin: 6px 0; }}
+.sk-loader ol {{ list-style: none; margin: 0 !important; padding: 0 !important; }}
+.sk-loader li {{ margin: 0 !important; padding: 0 !important; }}
+.sk-loader li::marker {{ content: none; }}
+.sk-small {{ display: none; }}
+/* Size switch: when the tab's workbench is visible, show the slim rail above it. Business review has
+   no workbench, so it always shows the big loader. (Gradio 6 DOM, see LOADER SELECTORS at the top.) */
+.tabitem > .column:has(> .row:not(.hide) .gr-accordion) .sk-loader .sk-big {{ display: none; }}
+.tabitem > .column:has(> .row:not(.hide) .gr-accordion) .sk-loader .sk-small {{ display: block; }}
+
+/* Big: head (orb, title, rotating caption), bar, phase grid, foot */
+.sk-big {{ background: var(--sk-surface); border: 1px solid var(--sk-mint); border-radius: 18px;
+  padding: 18px 20px; box-shadow: 0 10px 28px color-mix(in srgb, var(--sk-primary) 14%, transparent); }}
+.sk-head {{ display: flex; align-items: center; gap: 14px; }}
+.sk-head-text {{ flex: 1 1 auto; min-width: 0; }}
+.sk-orb {{ position: relative; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+  background: conic-gradient(var(--sk-primary), var(--sk-secondary), var(--sk-mint), var(--sk-speed), var(--sk-primary));
+  animation: sk-rot 1.4s linear infinite; }}
+.sk-orb::after {{ content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--sk-surface); }}
+.sk-title {{ font-size: 17px; font-weight: 800; color: var(--sk-primary); }}
+.sk-caps {{ display: grid; margin-top: 3px; min-height: 1.4em; font-size: 13px; color: var(--sk-muted); }}
+.sk-cap {{ grid-area: 1 / 1; min-width: 0; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  animation: sk-show .25s ease var(--s) forwards, sk-hide .2s ease var(--e) forwards; }}
+.sk-cap.sk-last {{ animation: sk-show .25s ease var(--s) forwards; }}
+/* progress bar: lime to teal, fills to 96% over the total time (the rest is the pulsing last step) */
+.sk-bar {{ position: relative; height: 8px; margin: 14px 0 12px; border-radius: 999px; overflow: hidden;
+  background: var(--sk-info-bg); }}
+.sk-bar-fill {{ position: absolute; inset: 0; overflow: hidden; border-radius: inherit; transform-origin: left center;
+  transform: scaleX(0); background: linear-gradient(90deg, var(--sk-speed), var(--sk-secondary));
+  animation: sk-fill var(--t) linear forwards; }}
+.sk-bar-fill::after {{ content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sk-surface) 60%, transparent), transparent);
+  animation: sk-shine 1.6s linear infinite; }}
+/* phase grid: one column per phase (4, 2 under 900px, 1 under 640px) */
+.sk-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+.sk-grid.sk-one {{ grid-template-columns: minmax(0, 1fr); }}
+.sk-phase-title {{ margin: 0 0 6px 0; font-size: 11px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--sk-primary); }}
+.sk-loader .sk-step {{ position: relative; display: flex; align-items: center; gap: 8px; margin: 0 0 6px 0 !important;
+  padding: 6px 30px 6px 8px !important; border: 1px solid var(--sk-mint); border-radius: 10px; background: var(--sk-surface);
+  opacity: .5; filter: grayscale(1);
+  animation: sk-on .3s ease var(--s) forwards, sk-off .3s ease var(--e) forwards; }}
+.sk-loader .sk-step.sk-last {{ animation: sk-on .3s ease var(--s) forwards, sk-pulse 1.4s ease-in-out var(--s) infinite; }}
+.sk-ico {{ flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; font-size: 15px;
+  background: color-mix(in srgb, var(--c) 18%, var(--sk-surface)); }}
+.sk-txt {{ flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }}
+.sk-txt b {{ font-size: 13px; font-weight: 700; color: var(--sk-text); }}
+.sk-txt small {{ font-size: 11.5px; line-height: 1.3; color: var(--sk-muted); }}
+.sk-spin, .sk-tick {{ position: absolute; right: 9px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+  box-sizing: border-box; border-radius: 50%; opacity: 0; }}
+.sk-spin {{ border: 2px solid color-mix(in srgb, var(--c) 25%, transparent); border-top-color: var(--c);
+  animation: sk-show .2s linear var(--s) forwards, sk-hide .15s linear var(--e) forwards, sk-rot .8s linear infinite; }}
+.sk-last .sk-spin {{ animation: sk-show .2s linear var(--s) forwards, sk-rot .8s linear infinite; }}
+.sk-tick {{ display: grid; place-items: center; font-size: 10px; font-weight: 800; transform: scale(0);
+  background: var(--sk-primary); color: var(--sk-surface);
+  animation: sk-pop .35s cubic-bezier(.3, 1.6, .5, 1) var(--e) forwards; }}
+.sk-last .sk-tick {{ display: none; }}
+.sk-foot {{ margin-top: 6px; font-size: 12px; color: var(--sk-muted); }}
+
+/* Small: title + one dot per step, the same bar and the same rotating caption */
+.sk-small {{ background: var(--sk-surface); border: 1px solid var(--sk-mint); border-radius: 14px; padding: 10px 14px;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--sk-primary) 12%, transparent); }}
+.sk-small-top {{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }}
+.sk-small .sk-title {{ font-size: 14px; }}
+.sk-loader .sk-rail {{ display: flex; align-items: center; gap: 4px; margin-left: auto !important; }}
+.sk-loader .sk-dot {{ position: relative; flex: 0 0 auto; width: 26px; height: 26px; box-sizing: border-box;
+  display: grid; place-items: center; border-radius: 50%; font-size: 13px; line-height: 1;
+  border: 2px solid var(--sk-mint); background: var(--sk-info-bg); opacity: .5; filter: grayscale(1);
+  animation: sk-on .3s ease var(--s) forwards, sk-off .3s ease var(--e) forwards; }}
+.sk-loader .sk-dot.sk-last {{ animation: sk-on .3s ease var(--s) forwards, sk-pulse 1.4s ease-in-out var(--s) infinite; }}
+.sk-dot::after {{ content: "✓"; position: absolute; right: -4px; bottom: -4px; width: 13px; height: 13px;
+  display: grid; place-items: center; border-radius: 50%; font-size: 8px; font-weight: 800;
+  background: var(--sk-primary); color: var(--sk-surface); opacity: 0; transform: scale(0);
+  animation: sk-pop .35s cubic-bezier(.3, 1.6, .5, 1) var(--e) forwards; }}
+.sk-dot.sk-last::after {{ display: none; }}
+.sk-small .sk-bar {{ height: 6px; margin: 8px 0 6px; }}
+.sk-small .sk-caps {{ font-size: 12.5px; }}
+
+/* Dim the old workbench while a loader runs in the same tab. The children dim, not the row itself:
+   a filter or opacity on the row would also fade the chip and pin it to the row instead of the screen. */
+.tabitem > .column > .row:has(.gr-accordion) > * {{ transition: opacity .2s, filter .2s; }}
+.tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion) {{ pointer-events: none; }}
+.tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion) > * {{ opacity: .35; filter: grayscale(.6); }}
+.tabitem > .column:has(.sk-mode-rewrite) > .row:not(.hide):has(.gr-accordion) > * {{ opacity: .6; }}
+/* chip at the bottom of the screen while the workbench is dimmed; text by mode */
+.tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)::after {{ content: "⏳ Loading";
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%);
+  max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 18px; border-radius: 999px;
+  background: var(--sk-primary); color: var(--sk-surface); font-size: 14px; font-weight: 700; text-align: center;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--sk-primary-dark) 35%, transparent);
+  opacity: 0; animation: sk-show .2s ease forwards; }}
+.tabitem > .column:has(.sk-mode-queue) > .row:not(.hide):has(.gr-accordion)::after {{
+  content: "⏳ Next email from the same queue is loading"; }}
+.tabitem > .column:has(.sk-mode-paste) > .row:not(.hide):has(.gr-accordion)::after {{ content: "⏳ New draft loading"; }}
+.tabitem > .column:has(.sk-mode-rewrite) > .row:not(.hide):has(.gr-accordion)::after {{ content: "✍️ Rewriting your draft"; }}
+
+/* Keyframes (the Fix My Process idea, prefixed sk-) */
+@keyframes sk-on {{ to {{ opacity: 1; filter: none; border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--sk-surface)); }} }}
+@keyframes sk-off {{ to {{ opacity: 1; filter: none; border-color: var(--sk-mint);
+  background: color-mix(in srgb, var(--sk-mint) 22%, var(--sk-surface)); }} }}
+@keyframes sk-pop {{ 0% {{ opacity: 0; transform: scale(0); }} 70% {{ opacity: 1; transform: scale(1.25); }}
+  100% {{ opacity: 1; transform: scale(1); }} }}
+@keyframes sk-pulse {{ 0%, 100% {{ box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); }}
+  50% {{ box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 0%, transparent); }} }}
+@keyframes sk-show {{ to {{ opacity: 1; }} }}
+@keyframes sk-hide {{ to {{ opacity: 0; }} }}
+@keyframes sk-rot {{ to {{ transform: rotate(360deg); }} }}
+@keyframes sk-fill {{ to {{ transform: scaleX(.96); }} }}
+@keyframes sk-shine {{ to {{ transform: translateX(100%); }} }}
+
+@media (max-width: 900px) {{
+  .sk-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+}}
+@media (max-width: 640px) {{
+  .sk-big {{ padding: 14px; }}
+  .sk-orb {{ width: 36px; height: 36px; }}
+  .sk-grid {{ grid-template-columns: minmax(0, 1fr); }}
+  .sk-cap {{ white-space: normal; }}
+  .sk-loader .sk-rail {{ gap: 2px; margin-left: 0 !important; }}
+  .sk-loader .sk-dot {{ width: 20px; height: 20px; font-size: 10px; border-width: 1.5px; }}
+  .sk-dot::after {{ width: 11px; height: 11px; font-size: 7px; }}
+  .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)::after {{ bottom: 16px; padding: 8px 14px;
+    font-size: 13px; }}
+}}
+/* Reduced motion: no spin, no pulse, no shine; the steps still change state (instantly) */
+@media (prefers-reduced-motion: reduce) {{
+  .sk-orb, .sk-bar-fill::after {{ animation: none !important; }}
+  .sk-loader .sk-step, .sk-loader .sk-dot, .sk-cap {{ animation-duration: 0s !important; }}
+  .sk-loader .sk-step.sk-last, .sk-loader .sk-dot.sk-last {{ animation: sk-on 0s var(--s) forwards !important; }}
+  .sk-spin {{ animation: sk-show 0s var(--s) forwards, sk-hide 0s var(--e) forwards !important; }}
+  .sk-last .sk-spin {{ animation: sk-show 0s var(--s) forwards !important; }}
+  .sk-tick, .sk-dot::after {{ transform: none; animation: sk-show 0s var(--e) forwards !important; }}
+  .sk-bar-fill {{ animation-timing-function: steps(12, end) !important; }}
+  .tabitem > .column > .row:has(.gr-accordion) > * {{ transition: none; }}
+  .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)::after {{ animation: none; opacity: 1; }}
+}}
 
 /* ---------- Tab 3 Business review: dark teal area ---------- */
 .business-tab {{
@@ -366,9 +510,6 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 /* dark variant of the msg cards: transparent, light text, the same coloured left border */
 .business-tab .msg-ok, .business-tab .msg-info, .business-tab .msg-error {{
   background: transparent; color: {c['business_text']}; }}
-.business-tab .loading-box {{ background: transparent; color: {c['business_text']};
-  border-color: {c['business_accent']}; }}
-.business-tab .loading-count {{ color: {c['business_text']}; }}
 
 /* White "paper" cards inside the dark frame (step 2b): the lock group and the content group.
    The dark variables above are reset to the light ones, so labels, inputs and text are dark on white. */
@@ -403,13 +544,10 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 .business-tab > .column > .gr-group button.primary:hover {{ background: var(--sk-primary-dark) !important; }}
 .business-tab > .column > .gr-group a.secondary {{ background: var(--sk-surface) !important;
   color: var(--sk-primary) !important; border: 1px solid var(--sk-primary) !important; }}
-/* notification and loading cards inside the paper: the light variants again */
+/* notification cards inside the paper: the light variants again (the loader is light everywhere) */
 .business-tab > .column > .gr-group .msg-ok {{ background: var(--sk-success-bg); color: var(--sk-success); }}
 .business-tab > .column > .gr-group .msg-info {{ background: var(--sk-info-bg); color: var(--sk-text); }}
 .business-tab > .column > .gr-group .msg-error {{ background: var(--sk-error-bg); color: var(--sk-error); }}
-.business-tab > .column > .gr-group .loading-box {{ background: var(--sk-info-bg); color: var(--sk-primary);
-  border-color: var(--sk-secondary); }}
-.business-tab > .column > .gr-group .loading-count {{ color: var(--sk-muted); }}
 /* how-to panel inside the paper card: the same light card as in tab 1 and 2 */
 .business-tab > .column > .gr-group .sk-guide {{ background: var(--sk-info-bg); color: var(--sk-text);
   border: 1px solid var(--sk-mint); }}
