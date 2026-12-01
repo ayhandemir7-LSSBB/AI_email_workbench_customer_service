@@ -83,7 +83,7 @@ Our assessment finds no high-risk use case, so the high-risk duties do not apply
 | Art. 12 record-keeping (logs) | No, voluntary | Not high-risk | Logging section below |
 | Art. 13 transparency and instructions for use | No, voluntary | Not high-risk | n8n/round2/workflow_documentation.md, app/mvp_documentation.md; team guide R2-14 (knowledgebase/09_how_to_review_an_ai_draft.pdf, done 1 Dec 2026) |
 | Art. 14 human oversight | No, voluntary | Not high-risk | Human oversight section below: a person decides every email |
-| Art. 15 accuracy, robustness, cybersecurity | No, voluntary | Not high-risk | Code checks, threshold 0.55, stress test, error handler, header auth; login on Business review only, all tabs in the GTM plan (Annex A3) |
+| Art. 15 accuracy, robustness, cybersecurity | No, voluntary | Not high-risk | Code checks, threshold 0.55, stress test, error handler (error tests 1 Dec 2026: 9 of 9 failures logged with a reference code, evidence/error_test.md), header auth; login on Business review only, all tabs in the GTM plan (Annex A3) |
 | Art. 26 deployer duties for high-risk systems | No, voluntary | Not high-risk | Planned: training before use (Annex A2), logs 90 days proposed (voluntary; a high-risk duty would ask for longer, our reading), works council informed in the draft only (works agreement section 4) |
 
 ### Art. 50 transparency

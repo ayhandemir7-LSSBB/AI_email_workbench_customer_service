@@ -137,6 +137,7 @@ Known limits found by the tests: priority one level off on some emails, Product 
 - Business review: the minimum group of 5 is not yet enforced in the flow (D6); fine for synthetic data only.
 - Login: Business review has a shared password; Email queue and Write or paste are open to anyone with the URL. Login for all tabs (SSO) is in the GTM plan (D9).
 - Free Render plan sleeps; production needs a paid always-on instance in an EU region.
+- Cohere answered HTTP 429 "too many requests" 3 times during the error tests (cause to confirm, likely the trial key limit): a production Cohere key and retry with backoff on the Cohere node before real use (`evidence/error_test.md`; risk R11 in `strategy/roi_risk_assessment.md`).
 - Before real data: data processing agreements, EU regions, DPIA, works council agreement, deletion job and Art. 50(2) marking (`compliance/gdpr_documentation.md`, `compliance/eu_ai_act_compliance.md`).
 - The two n8n test forms have no header auth: deactivate them before real use.
 
