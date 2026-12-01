@@ -36,17 +36,30 @@ QUEUE_PHASES = [
     ]),
 ]
 
-# --- PASTE (tab 2, Get draft): the same, but the first step saves the pasted email ---
+# --- PASTE (tab 2, Get draft): the queue steps, but the first one saves the pasted email; own seconds, about 8.7 s ---
 PASTE_PHASES = [
-    ("Intake & sorting", [Step("📝", "Saving your email", "Added to the review queue as a pasted email", 0.9)]
-     + QUEUE_PHASES[0][1][1:]),
-] + QUEUE_PHASES[1:]
+    ("Intake & sorting", [
+        Step("📝", "Saving your email", "Added to the review queue as a pasted email", 1.2),
+        Step("🏷️", "Sorting the email", "Language, 1 of 4 queues, 5 priority levels", 1.1),
+    ]),
+    ("Draft", [
+        Step("✍️", "Writing the draft", "AI reply in the customer's language", 2.5),
+        Step("🚩", "Quality and policy check", "Policy sections, length, sign-off, placeholders", 1.1),
+    ]),
+    ("How-to guide", [
+        Step("🔎", "Finding the procedure", "How-to search, match of 55% or more", 1.4),
+        Step("🧭", "Writing your guide", "Steps with checked links only", 1.4),
+    ]),
+    ("Ready", [
+        Step("💾", "Ready for your decision", "Nothing is sent automatically", None),
+    ]),
+]
 
-# --- REWRITE (Edit with AI > Rewrite): about 2 s ---
+# --- REWRITE (Edit with AI > Rewrite): about 6.1 s ---
 REWRITE_PHASES = [
     ("Rewrite", [
-        Step("✍️", "Rewriting the draft", "Following your instruction", 2.8),
-        Step("🚩", "Quality check again", "Same rules as the first draft", 1.3),
+        Step("✍️", "Rewriting the draft", "Following your instruction", 4.2),
+        Step("🚩", "Quality check again", "Same rules as the first draft", 1.9),
         Step("📝", "Logging the edit", "Counted in the department review", None),
     ]),
 ]
