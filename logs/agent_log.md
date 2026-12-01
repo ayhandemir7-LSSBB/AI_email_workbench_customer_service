@@ -1212,3 +1212,10 @@ impo |
 | 2026-12-01 16:14 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git status --shor |
 | 2026-12-01 16:14 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
 | 2026-12-01 16:14 | Edit | /Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-a |
+| 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n "R2-0\/^/ |
+| 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat brand/SPREEKO |
+| 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls -la; find . -i |
+| 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && git ls-files app/ |
+| 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -c -i "wordm |
+| 2026-12-01 16:42 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && python3 - <<'EOF' |
+| 2026-12-01 16:42 | Bash | ls /opt/anaconda3/envs; for p in /opt/anaconda3/envs/*/bin/python /opt/anaconda3/bin/python; do echo $p; $p -c "import g |
