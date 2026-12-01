@@ -329,11 +329,12 @@ def build_app():
                 with gr.Column(elem_classes="sk-intro-inputs"):
                     p_dept = gr.Dropdown(DEPARTMENTS, value=DEPARTMENTS[0], label="Department")
                     gr.HTML(msg("Synthetic test emails only. No real personal data, and no names in notes."))  # GDPR before-test item (R2-12)
-                    p_subject = gr.Textbox(label="Subject")
-                    p_body = gr.Textbox(label="Email text", lines=8)
-                    p_get = gr.Button("Get draft", variant="primary")
                 with gr.Column(elem_classes="sk-intro-guide"):
                     gr.HTML(ui_style.GUIDE_PASTE)
+            with gr.Column(elem_classes="sk-paste-full"):  # Subject, Email text, Get draft: full width (R2-06b step 2f)
+                p_subject = gr.Textbox(label="Subject")
+                p_body = gr.Textbox(label="Email text", lines=8)
+                p_get = gr.Button("Get draft", variant="primary")
             p = build_workbench()
 
             def get_draft(dept, subject, body):

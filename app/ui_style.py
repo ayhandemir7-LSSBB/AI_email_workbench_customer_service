@@ -204,6 +204,12 @@ button[role="tab"] {{ color: var(--sk-muted); }}
 @media (min-width: 641px) {{
   .sk-intro > .sk-intro-guide .html-container {{ padding-bottom: 0 !important; }}
 }}
+/* Step 2f: Write or paste: Subject, Email text and Get draft under the top row, as wide as the whole .sk-intro row
+   (Department box left edge to how-to card right edge). The row is 2 input columns + its 24px gap wide (804px,
+   inside its 820px max-width), so the same width here. The 390px input width only applies to .sk-intro > .column. */
+.sk-paste-full {{ width: 100% !important; max-width: calc(2 * var(--sk-input-width) + 24px) !important;
+  margin-inline: auto !important; gap: 24px !important; }}
+.sk-paste-full > button {{ width: 100% !important; }}
 /* Business review lock group (password + Unlock): as in step 2b */
 .business-tab > .column > .gr-group:has(input[type="password"]) {{
   width: 100% !important; max-width: var(--sk-input-width-review) !important; margin-inline: auto !important; }}
