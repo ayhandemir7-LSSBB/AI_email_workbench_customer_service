@@ -1,49 +1,143 @@
-# MVP documentation: Spreekorb Email Workbench (stub)
+# MVP documentation: Spreekorb Email Workbench
 
-Stub from R2-06. R2-09 writes the full MVP documentation.
+Spreekorb is an invented Berlin e-commerce company. The MVP runs on synthetic emails only: never enter real customer emails or personal data.
 
-## Run and deploy
+**Live demo:** https://spreekorb-cs-workbench.onrender.com/ (free plan: open it about 2 minutes before use, the first request wakes the service).
+**Demo recording (2 to 5 min):** TO ADD after the UI pass, before submission.
 
-Card R2-06 (written by `notebooks/R2-06_gradio_app.ipynb`). R2-09 completes this document.
+## What the MVP does
+One capability, end to end: an agent works one customer email at a time.
+1. The agent takes the next email of a department (tab **Email queue**) or pastes one (tab **Write or paste**).
+2. n8n returns, in one answer: the AI draft (gpt-4o-mini, prompt v5) with queue, priority, reason and code-check flags, then a step-by-step how-to guide from the department PDF, with links to the internal tools.
+3. The agent decides: **Approve**, **Edit** by prompt (tone and wording only; the guide never changes) and save, or **Reject**. Optional guide feedback.
+4. Every decision is logged in Airtable per email, without agent names or IDs.
+5. Business leads create a department review one-pager (tab **Business review**, password), saved to Notion.
 
-The app (`app/app.py`, Gradio 6) has no business logic: every button calls an n8n webhook of the workflow
-**Spreekorb Email Workbench** and shows the answer. It needs two settings, never written in the code:
+Nothing is sent to a customer automatically. Every draft carries the label "AI draft, a person decides. Nothing is sent automatically."
 
-| Variable | What | Example |
+## Process map: one email, step by step
+
+```mermaid
+flowchart TD
+  S1["1. Email arrives<br>queue or pasted"] --> S2["2. AI draft<br>queue, priority, reason<br>code checks as flags"]
+  S2 --> S3["3. How-to guide<br>steps and tool links<br>from the department PDF"]
+  S3 --> D{"4. Agent decides"}
+  D -- "Approve" --> S5["5. Saved in Airtable<br>no agent name"]
+  D -- "Edit by prompt" --> R["Draft rewritten<br>tone only, guide unchanged"] --> D
+  D -- "Reject" --> S5
+  S5 --> S6["6. Department review<br>for business leads<br>Notion one-pager"]
+
+  classDef ai fill:#e8f0fe,stroke:#4a6fa5;
+  classDef human fill:#fff4e5,stroke:#c77700;
+  classDef store fill:#eef7ee,stroke:#3c7a3c;
+  class S2,S3,R ai;
+  class D human;
+  class S5,S6 store;
+```
+
+Blue: AI suggests. Orange: a person decides. Green: logged and reported. The AI never sends; the agent's decision is the only way a reply leaves Spreekorb.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Agent / business lead<br>browser] --> A[Gradio app on Render<br>app/app.py, no business logic]
+  A -- "/queue /paste /rewrite /save /review<br>header X-Spreekorb-Secret" --> W[n8n: Spreekorb Email Workbench]
+  W -- "draft, guide, rewrite, insights" --> O[OpenAI gpt-4o-mini<br>+ embeddings]
+  W -- "search how-to" --> P[Pinecone<br>index spreekorb-howto]
+  W -- "rerank top 3" --> C[Cohere rerank]
+  W -- "read / write rows" --> T[Airtable<br>Review queue]
+  W -- "review page" --> N[Notion<br>department reviews]
+  W -. "on failure" .-> E[n8n: Spreekorb Error Handler] --> TE[Airtable<br>Errors]
+  K[Admin form: Upload How-to PDFs<br>run once] --> W
+```
+
+| Part | File | Role |
 |---|---|---|
-| `N8N_WEBHOOK_BASE_URL` | Production webhook base of the n8n instance (no `/webhook-test`) | `https://<n8n host>/webhook` |
-| `N8N_WEBHOOK_SECRET` | Value of the n8n Header Auth credential "Spreekorb webhook secret" | (secret, never in git) |
+| App | `app/app.py`, `app/ui_style.py`, `app/loading.py`, `app/assets/logo.svg` | 3 tabs; every button calls one webhook and shows the answer |
+| Workflow | `n8n/round2/spreekorb_email_workbench.json` | How-to upload (once), Email Workbench main line, Edit and Save, Business review |
+| Error workflow | `n8n/round2/spreekorb_error_handler.json` | Logs failed runs to Airtable Errors |
+| Knowledge | `n8n/triage_prompt.md` (prompt v5), `knowledgebase/01` to `03` (policy in the prompt), `knowledgebase/05` to `08` (how-to PDFs in Pinecone), `knowledgebase/09` (team guide) | What the AI may say; what the agent does |
+| Details | `n8n/round2/workflow_documentation.md`, `n8n/round2/workbench_setup.md` | Every node, field and check |
 
-The app sends the secret in the header `X-Spreekorb-Secret`. The header name in the n8n credential must be the same.
+## Setup (once)
+Follow `n8n/round2/workbench_setup.md`. In short:
+1. **Pinecone:** index `spreekorb-howto`, dense, 1536 dimensions, cosine; namespace `howto`.
+2. **Airtable:** base Spreekorb Email Triage, table Review queue (fields in `n8n/round2/workflow_documentation.md`) and table Errors; import `n8n/round2/queue_seed.csv` (60 synthetic emails, status New).
+3. **Notion:** database Spreekorb department reviews (`n8n/round2/notion_setup.md`), shared with the n8n integration and business leads only.
+4. **n8n credentials** (keys live only in n8n): OpenAI, Pinecone, Cohere, Airtable, Notion, and the Header Auth credential "Spreekorb webhook secret" (header `X-Spreekorb-Secret`).
+5. **Import** both workflow files, select the credentials, set the Error workflow of the Workbench to Spreekorb Error Handler, publish.
+6. **Load the how-to PDFs once:** open the form Upload How-to PDFs, upload `knowledgebase/05` to `08`; expect 26 records in Pinecone.
 
-### Local run
-1. `pip install -r requirements.txt` (Python 3.11 or 3.12).
-2. Copy `.env.example` to `.env` and fill in the two variables above (`.env` is in `.gitignore`).
-3. In n8n: the workflow Spreekorb Email Workbench is active (production webhooks).
-4. From the project folder: `python app/app.py`, then open http://localhost:7860.
+## Install and run the app
 
-### Render (Web Service)
+| Variable | What |
+|---|---|
+| `N8N_WEBHOOK_BASE_URL` | Production webhook base of n8n, `https://<n8n host>/webhook` (not `/webhook-test`) |
+| `N8N_WEBHOOK_SECRET` | Value of the n8n credential "Spreekorb webhook secret" |
+| `REVIEW_PASSWORD` | Shared password for the Business review tab; not set = the tab stays locked |
 
-Live: https://spreekorb-cs-workbench.onrender.com/ (synthetic data only). Deployed 30 Nov 2026.
+Names are in `.env.example`; values only in `.env` (git-ignored) or the Render dashboard.
 
+### Local
+1. Python 3.12. `pip install -r requirements.txt` (or only the app: `pip install "gradio>=6,<7" requests python-dotenv`).
+2. Copy `.env.example` to `.env` and fill in the three variables.
+3. In n8n the workflow Spreekorb Email Workbench is published (production webhooks).
+4. From the project folder: `python app/app.py`, open http://localhost:7860.
+5. If every call shows "Something went wrong": the terminal prints the reason (`HTTP 403` = secret mismatch, `HTTP 404` = workflow not published or wrong URL, `Config missing` = `.env` not loaded; restart in a new terminal after changing `.env`).
+
+### Render (live)
 | Setting | Value |
 |---|---|
-| Service | Web Service, Free plan |
-| Source | this GitHub repository, branch `main` |
-| Root directory | empty (repository root) |
-| Runtime | Python 3.12.8, pinned with the environment variable `PYTHON_VERSION=3.12.8` (Render's default for new services is 3.14.10; pinned to match the local stack) |
-| Build command | `pip install "gradio>=6,<7" requests python-dotenv` |
+| Service | Web Service, Free plan, branch `main`, root directory empty |
+| Runtime | Python 3.12.8, pinned with `PYTHON_VERSION=3.12.8` (Render's default for new services is 3.14.10) |
+| Build command | `pip install "gradio>=6,<7" requests python-dotenv` (app-only; `requirements.txt` also holds the notebook packages) |
 | Start command | `python app/app.py` |
-| Environment variables | `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET`, `REVIEW_PASSWORD`, `PYTHON_VERSION` (set in the Render dashboard only; no values in git) |
-| Port | Render sets `PORT`; the app listens on `0.0.0.0:$PORT` (default 7860 locally) |
+| Environment variables | `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET`, `REVIEW_PASSWORD`, `PYTHON_VERSION` (Render dashboard only) |
+| Port | Render sets `PORT`; the app listens on `0.0.0.0:$PORT` |
 
-Why the build does not use `requirements.txt`: that file also holds the notebook packages. The build installs only the three packages the app needs (app-only build).
+Deployed 30 Nov 2026; smoke test on Render passed for all three tabs (rows in Airtable, page in Notion).
 
-Smoke test on Render, 30 Nov 2026 (Ayhan): PASS. Email queue, Write or paste and Business review each worked end to end (rows written in Airtable, page created in Notion).
+## How to use (demo path)
+1. **Email queue:** pick a department > Bring new email > read the email, the draft with its flags, then the guide.
+2. **Edit:** type an instruction such as "warmer tone" > the draft updates (facts, language and sign-off stay) > Save.
+3. **Approve** or **Reject** (reject reason without names). The next email loads.
+4. **Write or paste:** paste one of the synthetic emails, same flow.
+5. **Business review:** password > scope (one department or All) > Create report > one-pager in the app plus the Notion link.
 
-Notes:
-- Free plan: the service sleeps when idle, so the first request after a pause is slow. Open the URL about 2 minutes before a demo.
-- The app has no login yet: anyone with the URL can open Email queue and Write or paste; Business review needs a password (next line). The URL is public (README.md); this is an accepted risk until the login for all tabs (part of the GTM plan, R2-13; decisions D7, D9). Synthetic data only: never enter real customer emails or personal data.
-- Business review password: one shared password for business leads (`REVIEW_PASSWORD`, checked again on the server before the report is created; not set = the tab stays locked). Demo level only: SSO before real use.
-- Before real data: login for all tabs (GTM plan, R2-13), a data processing agreement (DPA) with every service in the chain (Render, n8n, OpenAI, Airtable, Notion, Pinecone, Cohere), a data protection impact assessment (DPIA), a works council (Betriebsrat) agreement, the minimum group of 5 in the n8n flow (D6) and an EU hosting region on Render (EU region, per Ayhan, 1 Dec 2026). See also README.md, section Data and privacy.
-- Every call waits at most 90 s; on an error or timeout the app shows "Something went wrong, please try again".
+## Test results
+All on synthetic emails; details and limits in `evidence/`.
+
+| Test | What | Result | Source |
+|---|---|---|---|
+| Smoke test (30 Nov) | 4 emails through the full main line | Queue, procedure and escalation right in 4 of 4; priority exact 3 of 4; 8.8 to 13.9 s per email | `evidence/workbench_smoke_test.csv` |
+| Stress test (30 Nov) | 8 hard emails (angry, two requests, mixed language, attachment, off-topic, safety, legal, very short) | Procedure 7 of 8, queue 6 of 8; the v5 draft missed both critical escalations, the guide caught both; threshold raised 0.25 to 0.55 | `evidence/stress_test.md` |
+| Timing test (1 Dec) | 10 held-out emails, 3 volunteer testers, each email by hand and with the app | 8.8 vs 3.8 min per email (mean): **5.0 min saved, 57% less time** (measured, self-timed); app faster on 10 of 10 emails; system-measured in-app time median 36.5 s | `evidence/timing_test.md` |
+| Threshold re-check (1 Dec) | 16 app runs of the held-out emails | All above 0.55, lowest 0.689, no false "No matching procedure" | `evidence/stress_test.md` |
+| Render smoke test (30 Nov) | All three tabs on the live URL | Pass | this file |
+
+Known limits found by the tests: priority one level off on some emails, Product Support emails sometimes routed to Returns (`evidence/product_support_analysis.md`), occasional promises the policy does not allow (S40) and generic product advice (S52). All go to the prompt v6 sprint; prompt v5 stays frozen.
+
+## Error handling
+| Where | What happens |
+|---|---|
+| App | Every webhook call waits at most 90 s. Timeout, no connection, a non-200 answer or no JSON: the agent sees "Something went wrong, please try again."; the terminal logs only the error type or HTTP code (never the URL or the secret). Buttons unlock again. |
+| App | Empty queue and empty emails show a short info message instead of the workbench. |
+| App | Business review: wrong password shows an error; the password is checked again on the server before n8n is called; no password set = locked. |
+| n8n inputs | Header auth on every webhook; department allowlist; subject max 300 and body max 6,000 characters; record_id cleaned; decision only approve or reject. |
+| n8n main line | Empty email: status Skipped, no AI call. A saved draft or guide is reused, never re-run (no double cost). An email that failed midway is released after 30 minutes. |
+| n8n AI output | Structured output parsers; code checks on every draft and rewrite (length, sign-off, banned phrases, placeholders, em dash) shown as flags; guide links only from the retrieved procedure (allowlist); below the 0.55 threshold the guide says "No matching procedure. Ask your team lead before you act." |
+| n8n failures | Error workflow Spreekorb Error Handler logs execution, node, short error message (max 300 characters) and a reference code SPK-ERR-<execution id> to Airtable Errors (admin only). As of 1 Dec 2026 the Errors table holds no rows: no failed run has been logged. |
+
+## Limits
+- Synthetic emails only; real emails can be longer and messier. Attachments are not read.
+- One how-to procedure per email (an email with two requests gets a guide for one).
+- Prompt v5 limits: priority sometimes off by one level, Product Support vs Returns routing, missed escalation on mixed safety or legal emails (the guide is the safety net). Fixes in the prompt v6 sprint (GTM).
+- Business review: the minimum group of 5 is not yet enforced in the flow (D6); fine for synthetic data only.
+- Login: Business review has a shared password; Email queue and Write or paste are open to anyone with the URL. Login for all tabs (SSO) is in the GTM plan (D9).
+- Free Render plan sleeps; production needs a paid always-on instance in an EU region.
+- Before real data: data processing agreements, EU regions, DPIA, works council agreement, deletion job and Art. 50(2) marking (`compliance/gdpr_documentation.md`, `compliance/eu_ai_act_compliance.md`).
+- The two n8n test forms have no header auth: deactivate them before real use.
+
+## Screenshots
+TO ADD after the UI pass, before submission: Email queue with draft and guide; Edit result; Business review one-pager; Notion page.
