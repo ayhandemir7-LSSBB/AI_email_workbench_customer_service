@@ -43,6 +43,7 @@ Independent case study. Spreekorb is an invented Berlin e-commerce company (abou
 | `knowledgebase/` | Invented Spreekorb policy documents (PDF) used by the draft prompt |
 | `decisions/` | Decision log (`decisions/decision_log.md`) |
 | `compliance/` | EU AI Act: [eu_ai_act_compliance.md](compliance/eu_ai_act_compliance.md); GDPR: [gdpr_documentation.md](compliance/gdpr_documentation.md); DPIA draft (`compliance/dpia_draft.md`) |
+| `strategy/` | Strategic plan + GTM: [strategic_plan.md](strategy/strategic_plan.md) |
 | feedback | Round 1 decision (added by card R1-08) |
 | `notebooks/` | One task notebook per card (build evidence, run top to bottom) |
 | `specs/`, `board.md`, `logs/` | How the project was built: specs, board, agent log |
