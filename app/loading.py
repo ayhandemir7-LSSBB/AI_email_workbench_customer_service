@@ -17,19 +17,19 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 # One step: icon, title, subtitle, seconds (None = the last step: no end, it pulses)
 Step = namedtuple("Step", "icon title subtitle seconds")
 
-# --- QUEUE (tab 1, Bring new email and the next email after a decision): about 5 s ---
+# --- QUEUE (tab 1, Bring new email and the next email after a decision): about 7.7 s ---
 QUEUE_PHASES = [
     ("Intake & sorting", [
-        Step("📬", "Picking your email", "Oldest open one, reserved for 30 min", 0.6),
-        Step("🏷️", "Sorting the email", "Language, 1 of 4 queues, 5 priority levels", 0.7),
+        Step("📬", "Picking your email", "Oldest open one, reserved for 30 min", 0.9),
+        Step("🏷️", "Sorting the email", "Language, 1 of 4 queues, 5 priority levels", 1.0),
     ]),
     ("Draft", [
-        Step("✍️", "Writing the draft", "AI reply in the customer's language", 1.4),
-        Step("🚩", "Quality and policy check", "Policy sections, length, sign-off, placeholders", 0.7),
+        Step("✍️", "Writing the draft", "AI reply in the customer's language", 2.2),
+        Step("🚩", "Quality and policy check", "Policy sections, length, sign-off, placeholders", 1.0),
     ]),
     ("How-to guide", [
-        Step("🔎", "Finding the procedure", "How-to search, match of 55% or more", 0.9),
-        Step("🧭", "Writing your guide", "Steps with checked links only", 0.9),
+        Step("🔎", "Finding the procedure", "How-to search, match of 55% or more", 1.3),
+        Step("🧭", "Writing your guide", "Steps with checked links only", 1.3),
     ]),
     ("Ready", [
         Step("💾", "Ready for your decision", "Nothing is sent automatically", None),
@@ -38,7 +38,7 @@ QUEUE_PHASES = [
 
 # --- PASTE (tab 2, Get draft): the same, but the first step saves the pasted email ---
 PASTE_PHASES = [
-    ("Intake & sorting", [Step("📝", "Saving your email", "Added to the review queue as a pasted email", 0.6)]
+    ("Intake & sorting", [Step("📝", "Saving your email", "Added to the review queue as a pasted email", 0.9)]
      + QUEUE_PHASES[0][1][1:]),
 ] + QUEUE_PHASES[1:]
 
@@ -51,18 +51,18 @@ REWRITE_PHASES = [
     ]),
 ]
 
-# --- REVIEW (tab 3, Create report): about 5 s ---
+# --- REVIEW (tab 3, Create report): about 7.2 s ---
 REVIEW_PHASES = [
     ("Data", [
-        Step("🗂️", "Collecting emails", "Filtered by scope, department level only", 0.8),
-        Step("📈", "Calculating KPIs", "Approval rate, handling time, time saved, guide usefulness", 0.9),
+        Step("🗂️", "Collecting emails", "Filtered by scope, department level only", 1.2),
+        Step("📈", "Calculating KPIs", "Approval rate, handling time, time saved, guide usefulness", 1.4),
     ]),
     ("Insights", [
-        Step("🏷️", "Contact reasons and priority", "From the guides used and AI priority", 0.8),
-        Step("💡", "Writing insights", "AI summary from the numbers only", 1.6),
+        Step("🏷️", "Contact reasons and priority", "From the guides used and AI priority", 1.2),
+        Step("💡", "Writing insights", "AI summary from the numbers only", 2.4),
     ]),
     ("Publish", [
-        Step("📊", "Drawing the charts", "Status, reasons, priority", 0.6),
+        Step("📊", "Drawing the charts", "Status, reasons, priority", 1.0),
         Step("📤", "Publishing to Notion", "One-page report with link", None),
     ]),
 ]

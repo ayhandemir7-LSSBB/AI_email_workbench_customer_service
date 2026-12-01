@@ -7,6 +7,7 @@
 # R2-06b step 2e: the action button's bottom edge lines up with the guide card's bottom edge.
 # R2-06b step 3 "Loader": big + small loader (.sk-loader, markup in loading.py) replaces .loading-box.
 # R2-06b step 3b: shorter loader; with an open workbench the status and the loader sit under the decision buttons.
+# R2-06b step 3c: the how-to guide column is a white card like the Customer email and AI draft boxes.
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -312,9 +313,14 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 .tabitem:nth-child(2 of .tabitem):not(.business-tab) .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button.stop::after {{
   content: "Not sent. Saved as rejected with your reason."; }}
 
-/* 3. Right column: the how-to guide card */
-.row:has(.gr-accordion) > .column:last-child {{ background: var(--sk-info-bg); border-radius: 16px;
-  padding: 14px; }}
+/* 3. Right column: the how-to guide card (step 3c). On the page background an info_bg card was invisible.
+   Now a white card like the Customer email and AI draft boxes: those boxes are Gradio blocks, so the same
+   theme variables are used (white surface, border width 0 in mint, radius 6px, padding 10px 12px, no shadow).
+   It holds the "How-to guide" heading, the guide and the "Match · Source" line; Guide feedback stays inside
+   at the bottom with its own primary border. Sticky on desktop: see Mobile below. */
+.row:has(.gr-accordion) > .column:last-child {{ background: var(--block-background-fill);
+  border: var(--block-border-width) solid var(--block-border-color); border-radius: var(--block-radius);
+  padding: var(--block-padding); box-shadow: var(--block-shadow); }}
 .row:has(.gr-accordion) > .column:last-child h3 {{ color: var(--sk-primary); }}
 .row:has(.gr-accordion) > .column:last-child h3::before {{ content: "🧭 "; }}
 
