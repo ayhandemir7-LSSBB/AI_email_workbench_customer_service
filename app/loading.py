@@ -1,75 +1,68 @@
-# loading.py: the loading display, used by all tabs (R2-06b step 3 "Loader").
-# One loader block with two sizes: .sk-big (nothing on screen yet) and .sk-small (a slim rail above
-# a workbench that is already open). CSS in ui_style.py picks the size; this file only writes HTML.
-# Mechanics: run_with_steps() yields the loader HTML ONCE, then waits for n8n without new yields.
+# loading.py: the loading display, used by all tabs (R2-06b step 3 "Loader", step 3b "Shorter loader").
+# One loader block with two sizes: .sk-big (nothing on screen yet) and .sk-small (a slim rail under the
+# decision buttons of a workbench that is already open). CSS in ui_style.py picks the size and the place.
+# Mechanics: run_with_steps() yields the loader HTML once, then waits for n8n.
 # All step timing is CSS: every step carries --s / --e (start / end second) and --c (colour) as inline
 # style variables, used as animation-delay. The last step has no end: it pulses until the answer arrives.
-# The steps mirror the n8n nodes (n8n/round2/spreekorb_email_workbench.json), see the R2-06b_loader notebook.
+# Step 3b: when n8n answers before the script ends, one more HTML lets the open steps tick in a fast
+# cascade (FINISH_SECONDS), then the answer shows. Display only: the answer itself is never changed.
+# The steps mirror the n8n nodes (n8n/round2/spreekorb_email_workbench.json), see the R2-06b notebooks.
 # app.py only calls run_with_steps() and clear(), so it stays the same.
 import html
+import time
 import uuid
 from collections import namedtuple
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 
 # One step: icon, title, subtitle, seconds (None = the last step: no end, it pulses)
 Step = namedtuple("Step", "icon title subtitle seconds")
 
-# --- QUEUE (tab 1, Bring new email and the next email after a decision): about 11 s ---
+# --- QUEUE (tab 1, Bring new email and the next email after a decision): about 5 s ---
 QUEUE_PHASES = [
     ("Intake & sorting", [
-        Step("📬", "Picking the next email", "Oldest open email in your department", 0.8),
-        Step("🔒", "Reserving it for you", "Locked for 30 min, no double work", 0.6),
-        Step("🌐", "Detecting the language", "German or English reply", 0.7),
-        Step("🏷️", "Sorting the queue", "1 of 4 department queues", 0.7),
-        Step("⚡", "Ranking the priority", "5 levels, with a short reason", 0.8),
+        Step("📬", "Picking your email", "Oldest open one, reserved for 30 min", 0.6),
+        Step("🏷️", "Sorting the email", "Language, 1 of 4 queues, 5 priority levels", 0.7),
     ]),
     ("Draft", [
-        Step("✍️", "Writing the draft", "AI reply in the customer's language", 2.2),
-        Step("📜", "Matching the policy", "Which policy sections apply", 0.9),
-        Step("🚩", "Quality check", "Length, sign-off, banned phrases, placeholders", 0.8),
+        Step("✍️", "Writing the draft", "AI reply in the customer's language", 1.4),
+        Step("🚩", "Quality and policy check", "Policy sections, length, sign-off, placeholders", 0.7),
     ]),
     ("How-to guide", [
-        Step("🔎", "Searching the guides", "Internal how-to knowledge base", 1.2),
-        Step("🎯", "Checking relevance", "Only guides with match of 55% or more", 1.0),
-        Step("🧭", "Writing your guide", "Steps with checked links only", 1.6),
+        Step("🔎", "Finding the procedure", "How-to search, match of 55% or more", 0.9),
+        Step("🧭", "Writing your guide", "Steps with checked links only", 0.9),
     ]),
     ("Ready", [
-        Step("💾", "Ready for your decision", "Saved. Nothing is sent automatically", None),
+        Step("💾", "Ready for your decision", "Nothing is sent automatically", None),
     ]),
 ]
 
-# --- PASTE (tab 2, Get draft): the same, but picking + reserving become one step ---
+# --- PASTE (tab 2, Get draft): the same, but the first step saves the pasted email ---
 PASTE_PHASES = [
-    ("Intake & sorting", [Step("📝", "Saving your email", "Added to the review queue as a pasted email", 0.8)]
-     + QUEUE_PHASES[0][1][2:]),
+    ("Intake & sorting", [Step("📝", "Saving your email", "Added to the review queue as a pasted email", 0.6)]
+     + QUEUE_PHASES[0][1][1:]),
 ] + QUEUE_PHASES[1:]
 
-# --- REWRITE (Edit with AI > Rewrite): 3 steps ---
+# --- REWRITE (Edit with AI > Rewrite): about 2 s ---
 REWRITE_PHASES = [
     ("Rewrite", [
-        Step("✍️", "Rewriting the draft", "Following your instruction", 2.5),
-        Step("🚩", "Quality check again", "Same rules as the first draft", 1.0),
+        Step("✍️", "Rewriting the draft", "Following your instruction", 1.5),
+        Step("🚩", "Quality check again", "Same rules as the first draft", 0.6),
         Step("📝", "Logging the edit", "Counted in the department review", None),
     ]),
 ]
 
-# --- REVIEW (tab 3, Create report): about 12 s ---
+# --- REVIEW (tab 3, Create report): about 5 s ---
 REVIEW_PHASES = [
     ("Data", [
-        Step("🗂️", "Collecting emails", "Review queue, filtered by scope", 1.2),
-        Step("🛡️", "Department level only", "No agent names, no customer text sent to AI", 0.8),
-    ]),
-    ("Numbers", [
-        Step("✅", "Status and approval rate", "Approved, edited, rejected, pending", 1.2),
-        Step("⏱️", "Handling time and time saved", "Measured and scenario", 1.2),
-        Step("🧭", "Guide usefulness", 'Share of "useful" ratings', 0.9),
+        Step("🗂️", "Collecting emails", "Filtered by scope, department level only", 0.8),
+        Step("📈", "Calculating KPIs", "Approval rate, handling time, time saved, guide usefulness", 0.9),
     ]),
     ("Insights", [
-        Step("🏷️", "Contact reasons and priority mix", "From the guides used and AI priority", 1.2),
-        Step("💡", "Writing insights", "AI summary from the numbers only", 2.5),
+        Step("🏷️", "Contact reasons and priority", "From the guides used and AI priority", 0.8),
+        Step("💡", "Writing insights", "AI summary from the numbers only", 1.6),
     ]),
     ("Publish", [
-        Step("📊", "Drawing the charts", "Status, reasons, priority", 1.0),
+        Step("📊", "Drawing the charts", "Status, reasons, priority", 0.6),
         Step("📤", "Publishing to Notion", "One-page report with link", None),
     ]),
 ]
@@ -85,6 +78,7 @@ WORKBENCH_STEPS = flat(QUEUE_PHASES)
 REVIEW_STEPS = flat(REVIEW_PHASES)
 
 STEP_SECONDS = 2  # seconds per step for a plain list of titles (mode "plain")
+FINISH_SECONDS = 0.6  # the fast tick cascade when n8n answers before the script ends
 
 # Mode by the webhook function's name (NOT by the steps argument)
 MODES = {"call_queue": "queue", "call_paste": "paste", "call_rewrite": "rewrite", "call_review": "review"}
@@ -104,7 +98,7 @@ def css_var(token):
 
 
 def title_for(mode, args):
-    # the loader's headline
+    # the big loader's headline
     first = str(args[0]) if args else ""
     if mode == "queue":
         return f"Next email from the {first} queue"
@@ -118,6 +112,16 @@ def title_for(mode, args):
     return "Working on it"
 
 
+def small_title_for(mode, args):
+    # the small loader's headline (under the decision buttons): it carries the message
+    first = str(args[0]) if args else ""
+    if mode == "queue":
+        return f"Next email from the {first} queue is loading"
+    if mode == "paste":
+        return "New draft loading"
+    return title_for(mode, args)  # rewrite: "Rewriting your draft"; review and plain: as the big one
+
+
 def plain_phases(steps):
     # any other function: the steps passed, as plain titles (a string or a Step)
     out = []
@@ -129,48 +133,82 @@ def plain_phases(steps):
 
 def timeline(phases):
     # start and end second of every step, its colour and its number (0, 1, 2, ...)
+    # total = the script's length = the start of the last (pulsing) step
     t, i, out = 0.0, 0, []
     for name, steps in phases:
         rows = []
         for s in steps:
             color = "warning" if s.icon in WARNING_ICONS else ROTATION[i % len(ROTATION)]
             end = None if s.seconds is None else round(t + s.seconds, 2)
-            rows.append({"step": s, "i": i, "s": round(t, 2), "e": end, "c": color})
+            rows.append({"step": s, "i": i, "s": round(t, 2), "e": end, "c": color, "done": False})
             t = end if end is not None else t
             i += 1
         out.append((name, rows))
     return out, round(t, 2)
 
 
+def finish_timeline(phases, elapsed):
+    # n8n answered after "elapsed" seconds, before the script ended:
+    # steps already done stay done (no animation); the others, the last one too, tick one after
+    # the other within FINISH_SECONDS. The caption of the last step stays.
+    rows_by_phase, total = timeline(phases)
+    rows = [r for _, rs in rows_by_phase for r in rs]
+    open_rows = [r for r in rows if r["e"] is None or r["e"] > elapsed]
+    for r in rows:
+        if r not in open_rows:
+            r.update(s=0, e=0, done=True)
+    gap = FINISH_SECONDS / max(1, len(open_rows))
+    for k, r in enumerate(open_rows):
+        r.update(s=round(k * gap, 2), e=round((k + 1) * gap, 2))
+    return rows_by_phase, total
+
+
 def style(r):
-    # inline CSS variables of one step: --s start, --e end (none for the last), --c colour
+    # inline CSS variables of one step: --s start, --e end (none for the pulsing last), --c colour
     vars_ = [f"--s:{r['s']}s", f"--c:{css_var(r['c'])}"]
     if r["e"] is not None:
         vars_.append(f"--e:{r['e']}s")
     return ";".join(vars_)
 
 
-def caption(r):
-    # "<icon> <title>: <subtitle>…", one per step, visible only while its step runs
+def cls(base, r, is_last):
+    # class list of one step: sk-done = already done (no animation), sk-last = pulses until the answer
+    extra = " sk-done" if r["done"] else (" sk-last" if is_last else "")
+    return base + extra
+
+
+def caption(r, keep):
+    # "<icon> <title>: <subtitle>…", one per step, visible only while its step runs; "keep" stays
     s = r["step"]
     text = f"{s.icon} {s.title}: {s.subtitle}…" if s.subtitle else f"{s.icon} {s.title}…"
-    last = " sk-last" if r["e"] is None else ""
-    return f'<span class="sk-cap{last}" style="{style(r)}">{html.escape(text)}</span>'
+    return f'<span class="{cls("sk-cap", r, keep)}" style="{style(r)}">{html.escape(text)}</span>'
 
 
-def render(mode, title, phases):
-    # the whole loader: big and small in one block, CSS shows one of them
+def render(mode, title, phases, small_title=None, elapsed=None):
+    # the whole loader: big and small in one block, CSS shows one of them.
+    # elapsed = None: the normal script. elapsed = seconds: the finish cascade (n8n was faster).
     e = html.escape
-    rows_by_phase, total = timeline(phases)
+    finish = elapsed is not None
+    if finish:
+        rows_by_phase, total = finish_timeline(phases, elapsed)
+    else:
+        rows_by_phase, total = timeline(phases)
     rows = [r for _, rs in rows_by_phase for r in rs]
+    last = rows[-1]
+    pulse = lambda r: r is last and not finish  # the last step pulses only in the normal script
     run = uuid.uuid4().hex[:10]  # a new id per load, so every load restarts cleanly
-    captions = '<div class="sk-caps">' + "".join(caption(r) for r in rows) + "</div>"
-    bar = (f'<div class="sk-bar" aria-hidden="true"><span class="sk-bar-fill" style="--t:{total}s"></span></div>')
+    captions = '<div class="sk-caps">' + "".join(caption(r, r is last) for r in rows) + "</div>"
+    if finish:  # the bar runs from where it was to full, within the cascade
+        f0 = round(min(0.96, 0.96 * elapsed / total), 3) if total else 0
+        bar_style = f"--t:{FINISH_SECONDS}s;--f0:{f0}"
+    else:
+        bar_style = f"--t:{total}s"
+    bar = f'<div class="sk-bar" aria-hidden="true"><span class="sk-bar-fill" style="{bar_style}"></span></div>'
 
     cols = []
     for name, rs in rows_by_phase:
         cards = "".join(
-            f'<li class="sk-step{" sk-last" if r["e"] is None else ""}" style="{style(r)}">'
+            f'<li class="{cls("sk-step", r, pulse(r))}" style="{style(r)}">'
             f'<span class="sk-ico" aria-hidden="true">{e(r["step"].icon)}</span>'
             f'<span class="sk-txt"><b>{e(r["step"].title)}</b><small>{e(r["step"].subtitle)}</small></span>'
             f'<span class="sk-spin" aria-hidden="true"></span><span class="sk-tick" aria-hidden="true">✓</span></li>'
@@ -180,17 +218,18 @@ def render(mode, title, phases):
     foot = FOOT_REVIEW if mode == "review" else FOOT
     big = (f'<div class="sk-big"><div class="sk-head"><span class="sk-orb" aria-hidden="true"></span>'
            f'<div class="sk-head-text"><div class="sk-title">{e(title)}</div>{captions}</div></div>'
-           f'{bar}<div class="sk-grid{one}">{"".join(cols)}</div>'
+           f'{bar}<div class="sk-grid{one}" style="--p:{len(rows_by_phase)}">{"".join(cols)}</div>'
            f'<div class="sk-foot">{e(foot)}</div></div>')
 
     dots = "".join(
-        f'<li class="sk-dot{" sk-last" if r["e"] is None else ""}" style="{style(r)}" title="{e(r["step"].title)}">'
+        f'<li class="{cls("sk-dot", r, pulse(r))}" style="{style(r)}" title="{e(r["step"].title)}">'
         f'<span aria-hidden="true">{e(r["step"].icon)}</span></li>'
         for r in rows)
-    small = (f'<div class="sk-small"><div class="sk-small-top"><span class="sk-title">{e(title)}</span>'
+    small = (f'<div class="sk-small"><div class="sk-small-top"><span class="sk-title">{e(small_title or title)}</span>'
              f'<ol class="sk-rail">{dots}</ol></div>{bar}{captions}</div>')
 
-    return (f'<div class="sk-loader sk-mode-{mode}" role="status" aria-live="polite" lang="en" '
+    state = " sk-finish" if finish else ""
+    return (f'<div class="sk-loader sk-mode-{mode}{state}" role="status" aria-live="polite" lang="en" '
             f'data-run="{run}">{big}{small}</div>')
 
 
@@ -201,12 +240,24 @@ def clear():
 
 def run_with_steps(fn, steps, *args):
     # Runs fn(*args) in the background (the webhook call).
-    # Yields ("step", html) ONCE (the CSS animates the steps), waits for fn, then ("done", result) once.
+    # Yields ("step", html) once (the CSS animates the steps) and waits for fn up to the script's length.
+    # fn faster than the script: one more ("step", html) with the fast tick cascade, a 0.6 s pause,
+    # then ("done", result). fn slower: ("done", result) as soon as it ends. The result is never changed.
     # The mode comes from fn's name; "steps" is used only for an unknown function (plain titles).
     mode = MODES.get(getattr(fn, "__name__", ""), "plain")
     phases = PHASES.get(mode) or plain_phases(steps)
+    title, small_title = title_for(mode, args), small_title_for(mode, args)
+    _, total = timeline(phases)
     with ThreadPoolExecutor(max_workers=1) as pool:
+        start = time.monotonic()
         future = pool.submit(fn, *args)
-        yield "step", render(mode, title_for(mode, args), phases)
-        result = future.result()  # wait for n8n, no new yields
+        yield "step", render(mode, title, phases, small_title)
+        try:
+            result = future.result(timeout=total)  # n8n faster than the script?
+            elapsed = time.monotonic() - start
+            if elapsed < total:
+                yield "step", render(mode, title, phases, small_title, elapsed=elapsed)
+                time.sleep(FINISH_SECONDS)  # let the cascade play (display only)
+        except FutureTimeout:
+            result = future.result()  # n8n slower: wait, no new yields
     yield "done", result

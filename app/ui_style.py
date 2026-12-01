@@ -6,6 +6,7 @@
 # R2-06b step 2d: "How to use" panels next to the inputs of each tab (guide_html, GUIDE_* texts, .sk-intro row).
 # R2-06b step 2e: the action button's bottom edge lines up with the guide card's bottom edge.
 # R2-06b step 3 "Loader": big + small loader (.sk-loader, markup in loading.py) replaces .loading-box.
+# R2-06b step 3b: shorter loader; with an open workbench the status and the loader sit under the decision buttons.
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -143,6 +144,9 @@ CSS = f"""
    - workbench open = .tabitem > .column:has(> .row:not(.hide) .gr-accordion)   -> small loader
    - dimmed workbench = .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)
    - mode of the running load = .sk-mode-queue / -paste / -rewrite / -review on .sk-loader
+   - step 3b, open workbench: the tab column is a flex column (Gradio's .column); its direct children
+     status block = > :not(.row):has(.msg-ok, .msg-info, .msg-error)   -> order 1 (under the workbench row)
+     loader block = > :not(.row):has(.sk-loader)                        -> order 2, sticky at the bottom
    ===================================================================== */
 
 :root {{
@@ -377,8 +381,9 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 .sk-bar-fill::after {{ content: ""; position: absolute; inset: 0; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sk-surface) 60%, transparent), transparent);
   animation: sk-shine 1.6s linear infinite; }}
-/* phase grid: one column per phase (4, 2 under 900px, 1 under 640px) */
-.sk-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+/* phase grid: one column per phase (--p = the mode's phase count: 4 queue and paste, 3 review;
+   2 columns under 900px, 1 under 640px) */
+.sk-grid {{ display: grid; grid-template-columns: repeat(var(--p, 4), minmax(0, 1fr)); gap: 12px; }}
 .sk-grid.sk-one {{ grid-template-columns: minmax(0, 1fr); }}
 .sk-phase-title {{ margin: 0 0 6px 0; font-size: 11px; font-weight: 800; letter-spacing: .06em;
   text-transform: uppercase; color: var(--sk-primary); }}
@@ -422,23 +427,32 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 .sk-small .sk-bar {{ height: 6px; margin: 8px 0 6px; }}
 .sk-small .sk-caps {{ font-size: 12.5px; }}
 
-/* Dim the old workbench while a loader runs in the same tab. The children dim, not the row itself:
-   a filter or opacity on the row would also fade the chip and pin it to the row instead of the screen. */
+/* Finish cascade (step 3b): n8n answered before the script ended. Steps already done (.sk-done) show
+   done at once, the others tick within 0.6 s (their --s / --e from loading.py); the bar runs from --f0 to full. */
+.sk-loader .sk-done, .sk-loader .sk-done .sk-spin, .sk-loader .sk-done .sk-tick, .sk-loader .sk-dot.sk-done::after {{
+  animation-duration: 0s !important; animation-delay: 0s !important; }}
+.sk-finish .sk-bar-fill {{ transform: scaleX(var(--f0)); animation: sk-fill-end var(--t) linear forwards; }}
+
+/* Dim the old workbench while a loader runs in the same tab (the children dim, not the row itself) */
 .tabitem > .column > .row:has(.gr-accordion) > * {{ transition: opacity .2s, filter .2s; }}
 .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion) {{ pointer-events: none; }}
 .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion) > * {{ opacity: .35; filter: grayscale(.6); }}
 .tabitem > .column:has(.sk-mode-rewrite) > .row:not(.hide):has(.gr-accordion) > * {{ opacity: .6; }}
-/* chip at the bottom of the screen while the workbench is dimmed; text by mode */
-.tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)::after {{ content: "⏳ Loading";
-  position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%);
-  max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 18px; border-radius: 999px;
-  background: var(--sk-primary); color: var(--sk-surface); font-size: 14px; font-weight: 700; text-align: center;
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--sk-primary-dark) 35%, transparent);
-  opacity: 0; animation: sk-show .2s ease forwards; }}
-.tabitem > .column:has(.sk-mode-queue) > .row:not(.hide):has(.gr-accordion)::after {{
-  content: "⏳ Next email from the same queue is loading"; }}
-.tabitem > .column:has(.sk-mode-paste) > .row:not(.hide):has(.gr-accordion)::after {{ content: "⏳ New draft loading"; }}
-.tabitem > .column:has(.sk-mode-rewrite) > .row:not(.hide):has(.gr-accordion)::after {{ content: "✍️ Rewriting your draft"; }}
+/* Step 3b: with a visible workbench (Email queue, Write or paste) the status message and the loader show
+   directly UNDER the workbench, so under Edit / Approve / Reject: the tab column is a flex column and
+   "order" moves them below the workbench row (order 0). Status first (1), loader below (2).
+   The loader block is sticky: when its place is below the screen, it floats at the bottom edge until reached.
+   Without a visible workbench (first load, Business review) nothing moves. The small title carries the message. */
+.tabitem > .column:has(> .row:not(.hide) .gr-accordion) > :not(.row):has(.msg-ok, .msg-info, .msg-error) {{ order: 1; }}
+.tabitem > .column:has(> .row:not(.hide) .gr-accordion) > :not(.row):has(.sk-loader) {{ order: 2;
+  position: sticky; bottom: 12px; z-index: 20; background: var(--sk-surface); border-radius: 14px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--sk-primary) 20%, transparent); }}
+.tabitem > .column:has(> .row:not(.hide) .gr-accordion) > :not(.row):has(.sk-loader) .sk-loader {{ margin: 0; }}
+.tabitem > .column:has(> .row:not(.hide) .gr-accordion) > :not(.row):has(.sk-loader) .sk-small {{ box-shadow: none; }}
+/* Sticky needs a page without a scroll box around it: Gradio's .gradio-container has overflow hidden.
+   While a loader runs it clips with "clip" instead (same look, no scroll box); the guide column stays in place. */
+.gradio-container:has(.sk-loader) {{ overflow: clip !important; }}
+.tabitem > .column:has(.sk-loader) > .row:has(.gr-accordion) > .column:last-child {{ position: relative !important; top: auto !important; }}
 
 /* Keyframes (the Fix My Process idea, prefixed sk-) */
 @keyframes sk-on {{ to {{ opacity: 1; filter: none; border-color: var(--c);
@@ -454,6 +468,7 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
 @keyframes sk-rot {{ to {{ transform: rotate(360deg); }} }}
 @keyframes sk-fill {{ to {{ transform: scaleX(.96); }} }}
 @keyframes sk-shine {{ to {{ transform: translateX(100%); }} }}
+@keyframes sk-fill-end {{ from {{ transform: scaleX(var(--f0)); }} to {{ transform: scaleX(1); }} }}
 
 @media (max-width: 900px) {{
   .sk-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
@@ -466,8 +481,6 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   .sk-loader .sk-rail {{ gap: 2px; margin-left: 0 !important; }}
   .sk-loader .sk-dot {{ width: 20px; height: 20px; font-size: 10px; border-width: 1.5px; }}
   .sk-dot::after {{ width: 11px; height: 11px; font-size: 7px; }}
-  .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)::after {{ bottom: 16px; padding: 8px 14px;
-    font-size: 13px; }}
 }}
 /* Reduced motion: no spin, no pulse, no shine; the steps still change state (instantly) */
 @media (prefers-reduced-motion: reduce) {{
@@ -479,7 +492,6 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   .sk-tick, .sk-dot::after {{ transform: none; animation: sk-show 0s var(--e) forwards !important; }}
   .sk-bar-fill {{ animation-timing-function: steps(12, end) !important; }}
   .tabitem > .column > .row:has(.gr-accordion) > * {{ transition: none; }}
-  .tabitem > .column:has(.sk-loader) > .row:not(.hide):has(.gr-accordion)::after {{ animation: none; opacity: 1; }}
 }}
 
 /* ---------- Tab 3 Business review: dark teal area ---------- */
