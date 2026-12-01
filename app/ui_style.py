@@ -4,6 +4,7 @@
 # R2-06b step 2b "Fixes": inputs keep their width, button captions, readable Business review.
 # R2-06b step 2c: decision buttons aligned (same width, height, border), header logo without the white pill.
 # R2-06b step 2d: "How to use" panels next to the inputs of each tab (guide_html, GUIDE_* texts, .sk-intro row).
+# R2-06b step 2e: the action button's bottom edge lines up with the guide card's bottom edge.
 # Only the look lives here: no function, no event, no text of the app changes.
 import gradio as gr
 
@@ -177,10 +178,22 @@ button[role="tab"] {{ color: var(--sk-muted); }}
 /* One centred row per tab: inputs left, guide right, 390px each. It replaces the step 2b width rules.
    The workbench, status, loading, report and Notion button stay below it, full width. */
 .sk-intro {{ width: 100% !important; max-width: 820px !important; margin-inline: auto !important;
-  gap: 24px !important; align-items: flex-start !important; justify-content: center !important;
+  gap: 24px !important; align-items: stretch !important; justify-content: center !important;
   flex-wrap: nowrap !important; }}
 .sk-intro > .column {{ flex: 0 1 var(--sk-input-width) !important; width: var(--sk-input-width) !important;
   min-width: 0 !important; }}
+/* Step 2e: both columns get the height of the taller one; the last button of the inputs
+   (Bring new email, Get draft, Create report) goes to the bottom, level with the guide card.
+   The guide card keeps its natural height. When the inputs are taller (Write or paste), nothing moves. */
+.sk-intro > .sk-intro-inputs {{ display: flex !important; flex-direction: column !important; }}
+.sk-intro > .sk-intro-inputs > button:last-of-type {{ margin-top: auto !important; }}
+.sk-intro > .sk-intro-guide {{ justify-content: flex-start !important; }}
+.sk-intro > .sk-intro-guide > * {{ flex: 0 0 auto !important; }}
+/* Gradio's wrapper around every gr.HTML (.html-container) has 10px padding: none at the bottom of the
+   guide, so the card's bottom edge is the column's bottom edge (side by side only, see Mobile) */
+@media (min-width: 641px) {{
+  .sk-intro > .sk-intro-guide .html-container {{ padding-bottom: 0 !important; }}
+}}
 /* Business review lock group (password + Unlock): as in step 2b */
 .business-tab > .column > .gr-group:has(input[type="password"]) {{
   width: 100% !important; max-width: var(--sk-input-width-review) !important; margin-inline: auto !important; }}
@@ -445,6 +458,7 @@ button.stop:hover {{ background: var(--sk-error) !important; color: {c['surface'
   /* how-to panels (step 2d): inputs first, then the guide, full width */
   .sk-intro {{ flex-direction: column !important; flex-wrap: wrap !important; gap: 12px !important; }}
   .sk-intro > .column {{ flex: 1 1 auto !important; width: 100% !important; }}
+  .sk-intro > .sk-intro-inputs > button:last-of-type {{ margin-top: 0 !important; }}   /* step 2e: right under the inputs */
   /* decision buttons stack, full width, still equal (step 2c) */
   .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row {{ flex-wrap: wrap !important; }}
   .row:has(.gr-accordion) > .column:nth-child(1 of .column) > .row > button {{ flex: 1 1 100% !important; }}
