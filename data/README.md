@@ -5,9 +5,9 @@
 - Tobi-Bueck customer support tickets (Hugging Face): https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets . Licence: CC BY-NC 4.0 (per Hugging Face licence tag, checked 2026-11-26).
 
 ## Raw files are not committed
-`data/raw/` is git-ignored. Download it with notebook R1-02a. Raw files: `shopzilla_cs_satisfaction.csv`, `tobi_bueck_tickets.csv`.
+`data/raw/` is git-ignored. Download the raw files from the two sources above: `shopzilla_cs_satisfaction.csv`, `tobi_bueck_tickets.csv`.
 
-## Processed files (`data/processed/`, made by notebook R1-02)
+## Processed files (`data/processed/`)
 | File | Rows | What it is |
 |---|---|---|
 | shopzilla_contacts_clean.csv | 85907 | All channels (Inbound, Outcall, Email), pseudonymised |
@@ -19,7 +19,7 @@
 
 ## Column changes (Shopzilla)
 - Added `response_hours` = issue_responded minus Issue_reported at, in hours. Negative values are set to empty. `response_valid` is True when response_hours is usable. Use valid rows only for medians.
-- Added `team` = Team NN from the Supervisor, pseudonymised. The numbering is random on every run of the notebook, so labels differ between runs and the mapping is not saved.
+- Added `team` = Team NN from the Supervisor, pseudonymised. The numbering is random on every processing run, so labels differ between runs and the mapping is not saved.
 - Added `group_ok` = True when the team-month has at least 5 distinct agents (checked before agent names were dropped).
 - Dropped `Agent_name`, `Supervisor`, `Manager`, `connected_handling_time`, `Order_id`, `Unique id`, `Customer_City`, `Agent Shift`, `Tenure Bucket`. The last four are a row-level re-identification risk. They can be added later only as aggregates with at least 5 per group.
 - Customer Remarks is kept for the root cause report (UC2). Emails, phone numbers and urls are replaced by [EMAIL], [PHONE], [URL]. Agent, supervisor and manager name parts are replaced by [NAME]. Other personal details in free text (for example customer names) are possible, so review before any OpenAI call (see Pseudonymisation below).
@@ -32,7 +32,7 @@
 - Rule 1, start of word (prefix match): a keyword must match at the start of a word, so "orders" and "returned" match, but "border" does not. Caveat: "charge" also matches "charger" and "charging", so a few off-topic tickets can pass.
 - Rule 2, idioms ignored: before matching, the idioms "in order to", "in charge", "in return" are removed (case-insensitive, whole words, any whitespace between the words) from the text used for matching only. The stored subject and body are not changed. Why: these idioms contain a keyword but are not about shop topics.
 - Tickets left after the filter: 907.
-- Stop rule: if fewer than 200 tickets remain after the filter, the notebook prints a WARNING and stops before sampling and writing. The sample would then be topped up with synthetic emails (not done in this notebook). It also stops if any queue has fewer than 10 tickets.
+- Stop rule: if fewer than 200 tickets remain after the filter, processing prints a WARNING and stops before sampling and writing. The sample would then be topped up with synthetic emails (not done in this step). It also stops if any queue has fewer than 10 tickets.
 - Stratified sample (random_state 42): the test set (50) is 10 random tickets per queue (4 queues = 40) plus 10 random tickets from the remaining pool. The tuning set (150) is a random draw from what is left, so tuning and test never overlap. Added `ticket_id` (tuning T001 to T150, test T151 to T200), `split` (tuning or test) and `timing_test` (True for 10 test rows, random).
 - Emails and phone numbers in subject, body and answer are replaced by [EMAIL] and [PHONE]. The phone pattern can also mask long number strings such as dates.
 
@@ -58,7 +58,7 @@ Pseudonymised, not anonymous: timestamps and free text could still allow re-iden
 ## Test set rule
 `tobi_test_50.csv` is read-only. Never use it for prompt tuning. Use it only for the final evaluation. timing_test rows measure latency only, never prompt tuning.
 
-`langsmith/heldout_priority_labels.csv` (50 rows, made by notebook R1-02 from tobi_test_50.csv) is the labelling sheet. `priority_human`, `queue_human` and `note` start blank. The notebook keeps an existing sheet only if it has the same ticket ids and labels already filled; otherwise the old sheet is copied to the backup folder and a new blank one is written.
+`langsmith/heldout_priority_labels.csv` (50 rows, made from tobi_test_50.csv) is the labelling sheet. `priority_human`, `queue_human` and `note` start blank. An existing sheet is kept only if it has the same ticket ids and labels already filled; otherwise the old sheet is copied to the backup folder and a new blank one is written.
 
 ## Closed items
 - Shopzilla licence: not checked (Ayhan's decision, 26 Nov 2026); used for an education project only.
@@ -83,5 +83,4 @@ Why: the Tobi-Bueck tickets proved to be SaaS/IT topics even after the shop-keyw
 - Triage output is a draft, and a human approves every reply (human oversight).
 - The deletion-request and legal-threat emails are synthetic routing tests for escalation to a human or legal.
 - Results are reported at whole-set or queue level only, since there are 1-2 heldout rows per topic.
-- Notebook: `notebooks/R1-02b_synthetic_emails.ipynb`. Note: re-running R1-02 rewrites this README and drops this section; re-run R1-02b cell 3d to add it back.
 <!-- R1-02b end -->

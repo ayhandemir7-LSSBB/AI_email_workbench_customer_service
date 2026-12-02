@@ -1,6 +1,6 @@
 # Round 1 decision (R1-08)
 
-Date: 30 Nov 2026. Input: the instructor review in feedback/round1_feedback.md (provisional scores). The feedback quick fixes (card R1-09) are built in the same notebook: notebooks/R1-08_09_feedback.ipynb.
+Date: 30 Nov 2026. Input: the instructor review in feedback/round1_feedback.md (provisional scores). The feedback quick fixes (card R1-09) are built together with this decision.
 
 ## Feedback summary
 - Provisional score 84 of 100, plus up to 7 points for this decision file. Per rubric line: research 18/20, dashboard 21/25, POC + LangSmith 23/25, cost, timeline and documentation 14/15, submission and decision 8/15 plus the pending points.
@@ -41,7 +41,7 @@ Compliance and ROI priorities:
 
 | Feedback point | Action | When |
 |---|---|---|
-| Open notes left in the research and data files | Closed with a fact already in the repo, or written as a decision; every change is listed in the R1-09 notebook | R1-09, now |
+| Open notes left in the research and data files | Closed with a fact already in the repo, or written as a decision; every change is listed on the R1-09 card in board.md | R1-09, now |
 | Repo is large, the core is hard to find | README "Start here": 5 links in reading order | R1-09, now |
 | Dashboard: M4 differs, M7 missing, number format, pie source, team labels, old screenshot | M4 retired (dropped Tobi data) and replaced by the measured trust tile; M7 on the dashboard; format, pie source, team labels and screenshot fixed (done 30 Nov) | Round 1 fix (Ayhan) |
 | Timing test done by one person, who built the system | 2 to 3 classmates time emails with and without the AI draft | Round 2 |

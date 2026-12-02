@@ -1,6 +1,6 @@
 # Stress test: 8 hard emails (R2-07)
 
-Written by notebooks/R2-07_evidence.ipynb from evidence/hard_emails.csv (8 hard synthetic emails) and evidence/stress_test_results.csv. Each email ran once through the Email Workbench on 30 Nov 2026 (prompt v5, frozen; guide = Pinecone search + Cohere rerank; n8n/round2/workflow_documentation.md). Results are reported as limits, not as a score. No prompt change.
+Built from evidence/hard_emails.csv (8 hard synthetic emails) and evidence/stress_test_results.csv. Each email ran once through the Email Workbench on 30 Nov 2026 (prompt v5, frozen; guide = Pinecone search + Cohere rerank; n8n/round2/workflow_documentation.md). Results are reported as limits, not as a score. No prompt change.
 
 ## Summary (measured, n = 8)
 

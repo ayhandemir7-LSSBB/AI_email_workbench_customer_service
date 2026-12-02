@@ -1,6 +1,6 @@
 # Notion setup: Spreekorb department reviews (Round 2, UC2)
 
-Card R2-02, spec `specs/R2-02_airtable_notion.md`. Written by `notebooks/R2-02_airtable_notion.ipynb`.
+Card R2-02, spec `specs/R2-02_airtable_notion.md`.
 The n8n flow **Spreekorb Business Review** (R2-05) writes one row per review into this database. The rows are the department review one-pager for business leads.
 
 **Who sees it:** business leads only (heads of the 4 departments, CEO). Not shared with agents, no guests, no public link.

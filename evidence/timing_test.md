@@ -1,6 +1,6 @@
 # Timing test: manual vs Email Workbench (R2-07)
 
-Test date 1 Dec 2026. Written by notebooks/R2-07_evidence.ipynb from evidence/timing_test.csv (measured, self-timed by the testers). Every number is computed from that file at run time, except the lines marked Airtable (system-measured; source: evidence/timing_test_airtable_export.csv, Airtable export of the app log, system-measured, 1 Dec 2026). Synthetic emails only.
+Test date 1 Dec 2026. Built from evidence/timing_test.csv (measured, self-timed by the testers). Every number is computed from that file at run time, except the lines marked Airtable (system-measured; source: evidence/timing_test_airtable_export.csv, Airtable export of the app log, system-measured, 1 Dec 2026). Synthetic emails only.
 
 **Headline (measured, self-timed):** manual 8.8 min vs app 3.8 min per email (mean, n = 15 runs per mode): **5.0 min saved per email, 57% less time**. Median 7.3 vs 3.5 min. The app was faster on 10 of 10 emails. System-measured handling time in the app: median 36.5 s (Airtable export).
 

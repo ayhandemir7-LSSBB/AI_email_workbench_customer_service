@@ -1,6 +1,6 @@
 # Product Support misroutes (R2-07)
 
-Source: the official held-out run of prompt v5 in LangSmith (experiment heldout-v5-489260bd, 20 synthetic held-out emails), read from the saved output of notebooks/R1-05_langsmith.ipynb (cell r105-12); labels from langsmith/heldout_labels_v2.csv (human label = official truth); email texts from data/processed/spreekorb_emails_60.csv. Written by notebooks/R2-07_evidence.ipynb. Synthetic data.
+Source: the official held-out run of prompt v5 in LangSmith (experiment heldout-v5-489260bd, 20 synthetic held-out emails), read from the saved output of that run; labels from langsmith/heldout_labels_v2.csv (human label = official truth); email texts from data/processed/spreekorb_emails_60.csv. Synthetic data.
 
 **No prompt change now.** Prompt v5 stays frozen (D5). The fix below is for the v6 sprint.
 

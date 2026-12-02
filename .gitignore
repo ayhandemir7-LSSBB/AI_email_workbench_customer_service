@@ -4,3 +4,7 @@ data/raw/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+
+# not needed by evaluators, kept locally
+notebooks/
+n8n/round2/queue_seed.csv

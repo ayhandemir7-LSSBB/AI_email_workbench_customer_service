@@ -1,6 +1,6 @@
 # n8n workflow documentation: R1-04 (UC1 email triage + draft)
 
-Card R1-04, spec `specs/R1-04_n8n_poc.md`. Workflow: `n8n/workflow.json` (8 nodes, inactive on import). Written by `notebooks/R1-04_n8n_poc.ipynb`. Synthetic emails only.
+Card R1-04, spec `specs/R1-04_n8n_poc.md`. Workflow: `n8n/workflow.json` (8 nodes, inactive on import). Synthetic emails only.
 
 ## Purpose
 UC1 for Spreekorb email customer service. For each new email the AI suggests a queue and a priority, gives a one-line reason and writes a reply draft. A person reads every draft and decides: approve, edit or reject. No email is sent: the workflow has no email node, it only writes back to the Airtable table Review queue.
@@ -53,7 +53,7 @@ Time and cost: 20 drafts traced, average 2.21 s, 3099.2 tokens in / 129.8 out, t
 - Synthetic emails only, no real Spreekorb customers.
 - Polling trigger (every minute) on an Airtable table, not a live mailbox or webhook.
 - No error workflow, retry or alert yet (Round 2).
-- Live n8n runs are not traced in LangSmith; only the R1-05 notebook runs are (Round 2).
+- Live n8n runs are not traced in LangSmith; only the R1-05 test runs are (Round 2).
 - A person reviews every draft. No email is sent automatically.
 - Processors: OpenAI (model), Airtable (table) and n8n (workflow and execution logs; EU cloud region or self-hosted). Before any real customer data, each needs a data processing agreement, a transfer basis (SCCs or DPF) and an EU region where offered. Set n8n execution data pruning. OpenAI API data retention and no-training terms are to be confirmed in the DPA. The works agreement is still a draft (`langsmith/monitoring_note.md`). This POC is prepared for compliance, not proof of it.
 - EU AI Act (our assessment, not legal advice): a drafting assistant where a person reviews and sends every reply is likely minimal or limited risk, with no direct AI-to-customer contact. Automatic sending would need a new transparency review. Staff who use the tool need AI literacy (Art. 4).

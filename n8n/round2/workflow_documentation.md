@@ -19,7 +19,7 @@ Types were read from the live base on 30 Nov 2026. Three differ from the Round 1
 - **Works council:** to be informed and consulted before any real rollout (BetrVG section 87(1) no. 6). This setup is prepared for works council review; it is not a claim of compliance.
 
 ### Review queue
-"Seed CSV" = import of `n8n/round2/queue_seed.csv` (60 synthetic emails, status New, source queue, no AI fields). The other names are the Airtable nodes in **Spreekorb Email Workbench**.
+"Seed CSV" = import of `n8n/round2/queue_seed_v2.csv` (100 synthetic emails, S61 to S160, no AI fields). The other names are the Airtable nodes in **Spreekorb Email Workbench**.
 
 | Field | Type | Written by | Purpose |
 |---|---|---|---|

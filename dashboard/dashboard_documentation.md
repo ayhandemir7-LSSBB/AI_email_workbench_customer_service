@@ -22,7 +22,7 @@ Shopzilla is a public dataset used as proxy data (M1, M2, M5). Tobi-Bueck was th
 - research/sector_research.md (KPI baseline) and research/use_cases.md
 
 ## Metrics
-Tags: A problem, B use case, C trust. The CSV files are in dashboard/data/. M1 to M6 are computed from data/processed when the notebook R1-03_dashboard_prep runs. m7_human_in_loop.csv holds the 6 values of the M7 trust tile (30 Nov 2026), copied from langsmith/monitoring_note.md and langsmith/trace_summary.csv. dashboard/data/dashboard_all.csv stacks the R1-03 metric rows in one table (columns: metric, dim, series, value, unit, n, count_text, label, shown, highlight, synthetic, sort_order, source). It still holds the retired M4 rows and the earlier 3-value M7 rows; the dashboard does not show them.
+Tags: A problem, B use case, C trust. The CSV files are in dashboard/data/. M1 to M6 are computed from data/processed (card R1-03). m7_human_in_loop.csv holds the 6 values of the M7 trust tile (30 Nov 2026), copied from langsmith/monitoring_note.md and langsmith/trace_summary.csv. dashboard/data/dashboard_all.csv stacks the R1-03 metric rows in one table (columns: metric, dim, series, value, unit, n, count_text, label, shown, highlight, synthetic, sort_order, source). It still holds the retired M4 rows and the earlier 3-value M7 rows; the dashboard does not show them.
 
 ### M1 (A) Email CSAT vs other channels
 - Headline: Email customers are the least satisfied: 73.5% give 4-5 vs 82.7% on Inbound and 83.2% on Outcall

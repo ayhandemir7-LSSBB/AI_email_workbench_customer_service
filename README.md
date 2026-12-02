@@ -45,7 +45,6 @@ Independent case study. Spreekorb is an invented Berlin e-commerce company (abou
 | `compliance/` | EU AI Act: [eu_ai_act_compliance.md](compliance/eu_ai_act_compliance.md); GDPR: [gdpr_documentation.md](compliance/gdpr_documentation.md); DPIA draft (`compliance/dpia_draft.md`) |
 | `strategy/` | Strategic plan + GTM: [strategic_plan.md](strategy/strategic_plan.md) |
 | feedback | Round 1 decision (added by card R1-08) |
-| `notebooks/` | One task notebook per card (build evidence, run top to bottom) |
 | `specs/`, `board.md`, `logs/` | How the project was built: specs, board, agent log |
 
 ## How to view the dashboard
@@ -65,8 +64,7 @@ Needs: Python 3.12, an OpenAI key, a LangSmith key, an n8n account and an Airtab
 2. Airtable: create the base and the Review queue table as described in `n8n/airtable_setup.md`.
 3. n8n: import `n8n/workflow.json` (Workflows > Import from file), paste the Airtable base id and table id, select your Airtable and OpenAI credentials, activate the workflow.
 4. Import `n8n/airtable_seed.csv` into the table. Each row gets an AI draft and the status Pending review. A person then sets Approved, Edited or Rejected. Nothing is sent. Details: `n8n/workflow_documentation.md`.
-5. LangSmith: run `notebooks/R1-05_langsmith.ipynb` top to bottom (uses OPENAI_API_KEY and LANGSMITH_API_KEY). It writes `langsmith/trace_summary.csv` and `langsmith/monitoring_note.md`.
-6. Optional: re-run the other notebooks in `notebooks/` in card order (R1-02a downloads the raw data first).
+5. LangSmith: set LANGSMITH_API_KEY, LANGSMITH_PROJECT and LANGSMITH_TRACING to trace the OpenAI calls. The results of our monitoring run are in `langsmith/trace_summary.csv` and `langsmith/monitoring_note.md`.
 
 ## About the numbers
 

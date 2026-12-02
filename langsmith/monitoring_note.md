@@ -1,6 +1,6 @@
 # LangSmith monitoring note: R1-05
 
-Prompt v5 (n8n/triage_prompt.md), model gpt-4o-mini, temperature 0.2. Written by notebooks/R1-05_langsmith.ipynb.
+Prompt v5 (n8n/triage_prompt.md), model gpt-4o-mini, temperature 0.2.
 
 ## What was monitored
 - Every AI triage + draft call is traced in LangSmith as spreekorb_triage: the email in, the JSON out (language, queue, priority, reason, draft reply, policy sections), time, tokens and cost.
@@ -63,7 +63,7 @@ Full table: langsmith/trace_summary.csv. Human scores: langsmith/human_review.cs
 - Only 20 held-out emails, 1 to 2 per topic: report results for the whole set or at queue level, never per topic.
 - The held-out run happens once per prompt version. Any prompt change after a held-out run is a new version; the old held-out result stays as it is. Deleting a held-out experiment to rerun it is a human decision.
 - Code checks test form, not truth: a draft can pass all of them and still be wrong. That is why a person reviews every draft.
-- The banned phrase check finds exact phrases only; language is guessed from common words; time includes the network from the laptop that ran the notebook.
+- The banned phrase check finds exact phrases only; language is guessed from common words; time includes the network from the laptop that ran the test.
 - Cost comes from LangSmith in USD; the EUR figure is an estimate with the dated rate above.
 - Only synthetic emails were sent. OpenAI and LangSmith are US processors: real customer emails need a data processing agreement, a transfer basis and an EU region where offered, first. The works agreement is a draft, so this setup is prepared for compliance, not proof of it.
 

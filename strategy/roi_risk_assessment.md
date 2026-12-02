@@ -1,6 +1,6 @@
 # ROI and risk assessment: Email Workbench (R2-10)
 
-Written by notebooks/R2-10_roi_risk.ipynb on 1 Dec 2026. Every number is computed at run time from the one assumptions dict in that notebook or from the evidence files, and carries a label: measured, computed, estimate or synthetic. Spreekorb is an invented company; the volume is a Shopzilla proxy (real data from another company). Prices are list prices found on 1 Dec 2026: check before buying.
+Written on 1 Dec 2026 (card R2-10). Every number is computed from the one set of model assumptions below or from the evidence files, and carries a label: measured, computed, estimate or synthetic. Spreekorb is an invented company; the volume is a Shopzilla proxy (real data from another company). Prices are list prices found on 1 Dec 2026: check before buying.
 
 This file supersedes the value case in cost_estimation/cost_analysis.md (Round 1, kept frozen): the measured saving from the R2-07 timing test (5.0 min per email, evidence/timing_test.md) replaces the Round 1 estimate (10 min). Round 1 costs that still apply (day rate, build days, salary, volume) are reused from that file.
 
@@ -226,7 +226,7 @@ Why it changed: the measured saving (5.0 min) is about half the Round 1 estimate
 
 ## Assumptions table
 
-Every input of the model. Values come from the assumptions dict in the notebook or are computed from the evidence files at run time.
+Every input of the model. Values are model assumptions or are computed from the evidence files.
 
 | Item | Value | Unit | Label | Source |
 | --- | --- | --- | --- | --- |
@@ -321,19 +321,30 @@ Every input of the model. Values come from the assumptions dict in the notebook 
 
 ## Risk register
 
-Likelihood and impact: low, medium or high (our assessment). Owners are roles, never names.
+Scores converted from the earlier low / medium / high scale (low 2, medium 3, high 4); our assessment. Likelihood and impact run from 1 (lowest) to 5 (highest); Score = Likelihood x Impact. Category is the primary risk type (Regulatory, Technical, Ethical, Operational). Sorted by Score, highest first. Owners are roles, never names.
 
-| Risk | Likelihood | Impact | Mitigation | Owner | Source |
+| Risk | Category | Likelihood (1-5) | Impact (1-5) | Score (L x I) | Mitigation | Owner | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R2 Wrong promises or missed escalation in the AI draft | Technical | 4 | 4 | 16 | A person reads and decides every draft; the guide flags critical cases (2 of 2 in the stress test); prompt v6 escalation fix next sprint (D5); code checks shown as flags; team guide 09 | Project lead | evidence/stress_test.md (H6, H7: 0 of 2 escalations in the draft); evidence/timing_test.md (S40: 12-hour promise, refund timing) |
+| R5 GDPR: no DPAs signed, US transfers and regions not settled | Regulatory | 4 | 4 | 16 | No real data before DPAs with all 7 processors, EU regions (OpenAI EU project, Pinecone EU, Render EU, n8n EU) or SCCs with a transfer check, and the full DPIA review (D8); Airtable EU residency only on Enterprise Scale: decide | Data protection officer | compliance/gdpr_documentation.md (Third-party / cross-border transfers); compliance/dpia_draft.md |
+| R1 Low adoption: agents do not use the tool ("need training") | Operational | 3 | 4 | 12 | Training before use (walkthrough + practice, costed upfront), team guide 09, voluntary pilot with one team, adoption tracked at team level (minimum group of 5) | Head of customer service | synthetic team pulse: 56% would use, "need training" top reason (24 answers), dashboard/dashboard_documentation.md; works agreement section 6 |
+| R4 Model change: gpt-4o-mini is legacy, cohere-rerank-3.5 is deprecated and its successor returns different scores | Technical | 4 | 3 | 12 | budgeted migration + re-evaluation, model and prompt version logged per email (Airtable model field) | IT owner | https://docs.pinecone.io/models/cohere-rerank-3.5.md ; https://www.developersdigest.tech/models/gpt-5-4-mini ; this file, Ongoing costs |
+| R6 Works council: the log is seen as performance monitoring | Ethical | 3 | 4 | 12 | Department level only, no agent name or ID, minimum group of 5 in the flow before real data (D6), works agreement signed before the pilot | Management and works council | knowledgebase/source/04_works_agreement_ai.md section 4; compliance/gdpr_documentation.md (P3) |
+| R7 Savings not realised: freed time is not used as capacity | Operational | 3 | 4 | 12 | Decide upfront what the freed time buys (backlog, first response within 24 h, hard cases); track SLA and CSAT at team level in the pilot; no headcount claim | Head of customer service | this file, Quantified business value |
+| R9 Real emails differ from the synthetic ones (and agents from lay testers) | Technical | 4 | 3 | 12 | Pilot re-measures time per email with agents in counterbalanced order; the 0.55 threshold stays provisional; more off-topic test emails before rollout | Project lead | evidence/timing_test.md (Limits); evidence/stress_test.md (threshold re-check) |
+| R3 Product Support emails misrouted to Returns | Technical | 3 | 3 | 9 | Queue is a suggestion, the agent decides; v6 queue definitions and tie-break rule; optional "check queue" flag for damaged items | Project lead | evidence/product_support_analysis.md (2 of 5 Product Support held-out emails matched) |
+| R10 App availability: the Render Free plan sleeps when idle | Technical | 3 | 3 | 9 | Production on Render Starter (costed, always on); login for all tabs before real use (GTM plan) | IT owner | app/mvp_documentation.md |
+| R11 Provider rate limits: Cohere answered HTTP 429 "too many requests" 3 times under test load (cause to confirm, likely the trial key limit) | Technical | 3 | 3 | 9 | Production Cohere key; retry with backoff on the Cohere node; OpenAI and Cohere spending and rate limits monitored | IT owner | evidence/error_test.md |
+| R8 Vendor price changes | Operational | 3 | 2 | 6 | AI cost x 10 sensitivity in this file; check prices before buying; OpenAI spending limit; yearly price review | IT owner | this file, Sensitivity |
+
+### Heat map (likelihood x impact)
+
+Rows: likelihood 5 to 1. Columns: impact 1 to 5. Each cell lists the risks with that score pair.
+
+| Likelihood \ Impact | I1 | I2 | I3 | I4 | I5 |
 | --- | --- | --- | --- | --- | --- |
-| R1 Low adoption: agents do not use the tool ("need training") | medium | high | Training before use (walkthrough + practice, costed upfront), team guide 09, voluntary pilot with one team, adoption tracked at team level (minimum group of 5) | Head of customer service | synthetic team pulse: 56% would use, "need training" top reason (24 answers), dashboard/dashboard_documentation.md; works agreement section 6 |
-| R2 Wrong promises or missed escalation in the AI draft | high | high | A person reads and decides every draft; the guide flags critical cases (2 of 2 in the stress test); prompt v6 escalation fix next sprint (D5); code checks shown as flags; team guide 09 | Project lead | evidence/stress_test.md (H6, H7: 0 of 2 escalations in the draft); evidence/timing_test.md (S40: 12-hour promise, refund timing) |
-| R3 Product Support emails misrouted to Returns | medium | medium | Queue is a suggestion, the agent decides; v6 queue definitions and tie-break rule; optional "check queue" flag for damaged items | Project lead | evidence/product_support_analysis.md (2 of 5 Product Support held-out emails matched) |
-| R4 Model change: gpt-4o-mini is legacy, cohere-rerank-3.5 is deprecated and its successor returns different scores | high | medium | budgeted migration + re-evaluation, model and prompt version logged per email (Airtable model field) | IT owner | https://docs.pinecone.io/models/cohere-rerank-3.5.md ; https://www.developersdigest.tech/models/gpt-5-4-mini ; this file, Ongoing costs |
-| R5 GDPR: no DPAs signed, US transfers and regions not settled | high | high | No real data before DPAs with all 7 processors, EU regions (OpenAI EU project, Pinecone EU, Render EU, n8n EU) or SCCs with a transfer check, and the full DPIA review (D8); Airtable EU residency only on Enterprise Scale: decide | Data protection officer | compliance/gdpr_documentation.md (Third-party / cross-border transfers); compliance/dpia_draft.md |
-| R6 Works council: the log is seen as performance monitoring | medium | high | Department level only, no agent name or ID, minimum group of 5 in the flow before real data (D6), works agreement signed before the pilot | Management and works council | knowledgebase/source/04_works_agreement_ai.md section 4; compliance/gdpr_documentation.md (P3) |
-| R7 Savings not realised: freed time is not used as capacity | medium | high | Decide upfront what the freed time buys (backlog, first response within 24 h, hard cases); track SLA and CSAT at team level in the pilot; no headcount claim | Head of customer service | this file, Quantified business value |
-| R8 Vendor price changes | medium | low | AI cost x 10 sensitivity in this file; check prices before buying; OpenAI spending limit; yearly price review | IT owner | this file, Sensitivity |
-| R9 Real emails differ from the synthetic ones (and agents from lay testers) | high | medium | Pilot re-measures time per email with agents in counterbalanced order; the 0.55 threshold stays provisional; more off-topic test emails before rollout | Project lead | evidence/timing_test.md (Limits); evidence/stress_test.md (threshold re-check) |
-| R10 App availability: the Render Free plan sleeps when idle | medium | medium | Production on Render Starter (costed, always on); login for all tabs before real use (GTM plan) | IT owner | app/mvp_documentation.md |
-| R11 Provider rate limits: Cohere answered HTTP 429 "too many requests" 3 times under test load (cause to confirm, likely the trial key limit) | medium | medium | Production Cohere key; retry with backoff on the Cohere node; OpenAI and Cohere spending and rate limits monitored | IT owner | evidence/error_test.md |
-
+| **L5** |  |  |  |  |  |
+| **L4** |  |  | R4, R9 | R2, R5 |  |
+| **L3** |  | R8 | R3, R10, R11 | R1, R6, R7 |  |
+| **L2** |  |  |  |  |  |
+| **L1** |  |  |  |  |  |

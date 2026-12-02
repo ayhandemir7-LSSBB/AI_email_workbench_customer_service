@@ -1,6 +1,6 @@
 # Error tests: deliberate failures on the live workflow (R2-09 follow-up)
 
-Written by notebooks/R2-09_error_tests.ipynb from `evidence/error_test_log.csv` (9 rows exported from the Airtable Errors table on 1 Dec 2026, each matched to a Review queue row by lock time). Synthetic emails only. Counts are computed from the CSV; facts not in the CSV are marked "observed".
+Built from `evidence/error_test_log.csv` (9 rows exported from the Airtable Errors table on 1 Dec 2026, each matched to a Review queue row by lock time). Synthetic emails only. Counts are computed from the CSV; facts not in the CSV are marked "observed".
 
 ## Purpose
 Show that a failed run is caught and does no harm: the admin gets the error, the agent gets a reference code, a saved draft is not lost and nothing reaches a customer. Before this test the error path was built but unproven: the Errors table held no rows (`app/mvp_documentation.md`, Error handling).
