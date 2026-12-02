@@ -3,7 +3,11 @@
 Spreekorb is an invented Berlin e-commerce company. The MVP runs on synthetic emails only: never enter real customer emails or personal data.
 
 **Live demo:** https://spreekorb-cs-workbench.onrender.com/ (free plan: open it about 2 minutes before use, the first request wakes the service).
-**Demo video:** [link added after recording] (2 to 5 min)
+
+## Demo video
+- [demo/spreekorb_mvp_demo_voiced.mp4](demo/spreekorb_mvp_demo_voiced.mp4)
+- 2:40, AI voice-over (ElevenLabs, synthetic voice) with captions: email queue, Edit with AI, Approve, Write or paste, Business review, Notion
+- Captions also as [demo/spreekorb_mvp_demo_voiced.srt](demo/spreekorb_mvp_demo_voiced.srt)
 
 ## What the MVP does
 One capability, end to end: an agent works one customer email at a time.

@@ -75,6 +75,7 @@ The Round 1 part of this README quotes no figures; the Round 2 section below quo
 ## Round 2 (MVP and consulting package)
 
 Round 2 builds UC1 as a working MVP and adds the consulting package around it, on synthetic emails only. Live app: https://spreekorb-cs-workbench.onrender.com/ (free plan: the first request wakes it).
+Demo video (2:40, AI voice-over, captions): [app/demo/spreekorb_mvp_demo_voiced.mp4](app/demo/spreekorb_mvp_demo_voiced.mp4)
 - **UC1 Email Workbench (built):** one email at a time from the queue or pasted; AI draft plus a how-to guide from the department PDF; the agent approves, edits by prompt or rejects. Nothing is sent automatically.
 - **UC2 Department review (built):** business leads create a department one-pager, saved to Notion. No agent names.
 - **UC3 Team-level view:** pitched only, not built.
