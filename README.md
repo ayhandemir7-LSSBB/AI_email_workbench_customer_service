@@ -1,92 +1,92 @@
-# Spreekorb: AI for email customer service (Ironhack capstone, Round 1)
+# Spreekorb: AI email workbench for customer service (Ironhack AI Consulting capstone)
 
-## Start here
+Spreekorb is an invented Berlin e-commerce company with about 500 employees and no AI yet. All data in this repo is synthetic or public proxy data. The AI writes a draft reply and a step-by-step how-to guide for every customer email. A person then approves, edits or rejects it. Nothing is sent automatically. Business leads get a department review in Notion, at team level and without agent names.
 
-Live demo: https://spreekorb-cs-workbench.onrender.com/ (synthetic data only)
+## Start here in 3 steps
 
-Read in this order:
+1. **Watch the videos.** Marketing video (30 s): [presentation/spreekorb_marketing_video.mp4](presentation/spreekorb_marketing_video.mp4). Voiced demo video (2:40, captions in [app/demo/spreekorb_mvp_demo_voiced.srt](app/demo/spreekorb_mvp_demo_voiced.srt)): [app/demo/spreekorb_mvp_demo_voiced.mp4](app/demo/spreekorb_mvp_demo_voiced.mp4).
+2. **Open the presentation:** [presentation.pdf](presentation.pdf) (editable version: [presentation.pptx](presentation.pptx)).
+3. **Try the live app:** https://spreekorb-cs-workbench.onrender.com/
+   - Free plan: the first request wakes the service, so the first load can take a while.
+   - Synthetic data only. Never enter real customer emails.
+   - The Business review tab is password-protected for business leads. Access on request.
 
-1. Dashboard: [Tableau Public](https://public.tableau.com/app/profile/ayhan.demir/viz/SpreekorbemailCSAIdraftshuman-approved/Dashboard1#2) and [dashboard_documentation.md](dashboard/dashboard_documentation.md): the problem, the AI use case and the trust evidence on one page.
-2. n8n POC: [workflow_documentation.md](n8n/workflow_documentation.md): how an email becomes an AI draft that a person approves.
-3. LangSmith: [monitoring_note.md](langsmith/monitoring_note.md): held-out test results, time and cost per draft, and the limits.
-4. Cost and timeline: [cost_estimation/](cost_estimation/): business case, payback and when AI would not pay off.
-5. Decision: [round1_decision.md](feedback/round1_decision.md): what we keep and what changes for Round 2.
+## Deliverables
 
-Independent case study. Spreekorb is an invented Berlin e-commerce company (about 500 employees, no AI yet). All data is public or synthetic and is labelled as such.
+| # | Deliverable | Where to find it | What it contains |
+|---|---|---|---|
+| 1 | Use case definition | [strategy/use_case_definition.md](strategy/use_case_definition.md) | Business problem, company profile, proposed AI solution, stakeholders, success criteria and scope limits. |
+| 2 | No-code POC | [poc/poc_documentation.md](poc/poc_documentation.md), [n8n/workflow.json](n8n/workflow.json), [n8n/workflow_documentation.md](n8n/workflow_documentation.md), [n8n/screenshots/](n8n/screenshots/) | Round 1 n8n workflow: AI sorts and drafts each email, a person reviews it in Airtable. |
+| 3 | ROI and risk assessment | [strategy/roi_risk_assessment.md](strategy/roi_risk_assessment.md) | Costs, value, ROI in three scenarios, break-even and the risk register. |
+| 4 | EU AI Act compliance | [compliance/eu_ai_act_compliance.md](compliance/eu_ai_act_compliance.md) | Risk classification with step-by-step reasoning, mandatory requirements, conformity assessment and technical documentation outline. |
+| 5 | GDPR documentation (incl. DPIA draft) | [compliance/gdpr_documentation.md](compliance/gdpr_documentation.md), [compliance/dpia_draft.md](compliance/dpia_draft.md) | Data flow map, processing register, data subject rights, transfers and the DPIA draft. |
+| 6 | Strategic deployment and commercialisation plan | [strategy/strategic_plan.md](strategy/strategic_plan.md) | Phases, timeline, go-to-market, stakeholder plan, KPIs per phase and commercial model. |
+| 7 | Final presentation | [presentation.pdf](presentation.pdf), [presentation.pptx](presentation.pptx), [presentation/](presentation/) | The slide deck, plus the marketing video and poster. |
+| 8 | Working MVP | [app/](app/), [app/mvp_documentation.md](app/mvp_documentation.md), [requirements.txt](requirements.txt), [.env.example](.env.example), [app/demo/spreekorb_mvp_demo_voiced.mp4](app/demo/spreekorb_mvp_demo_voiced.mp4), [n8n/round2/](n8n/round2/), [evidence/](evidence/) | Gradio app, n8n workflows, setup and run steps, demo video and test results. |
+| + | Round 1 materials | [research/](research/), [dashboard/](dashboard/), [feedback/](feedback/), [cost_estimation/](cost_estimation/), [langsmith/](langsmith/) | Sector research, Tableau dashboard, Round 1 feedback and decision, cost and timeline, LangSmith monitoring. |
 
-## Overview
+## Key results
 
-- Client: Spreekorb. CEO Chleo fears that AI is a black box. This project answers with transparency: every number has a source or a label (estimate, measured, synthetic), every AI draft shows a short reason and the policy sections it used, and a person approves every draft. Nothing is sent automatically.
-- Focus: email customer service, SLA (first response time) and CSAT (customer satisfaction).
-- UC1: email triage plus reply drafts, a human approves (built as the Round 1 POC in n8n).
-- UC2: root cause report to the business (described in research/use_cases.md).
-- UC3: team-level view, a coaching signal and not a scorecard (team tile M5 in the dashboard).
-- Round 1 deliverables: research pack, data prep, Tableau dashboard, n8n POC, LangSmith monitoring sample, cost and timeline, this README.
+Each figure is quoted from its source file, with its label.
 
-## Data and privacy
+- **Time saved (measured, self-timed):** "manual 8.8 min vs app 3.8 min per email (mean, n = 15 runs per mode): 5.0 min saved per email, 57% less time." Source: [evidence/timing_test.md](evidence/timing_test.md). Lay testers on synthetic emails.
+- **Error handling (measured):** "9 failures logged during deliberate failure tests (9 of 9 with a reference code; draft kept in 7 of 7 failures after Save Draft". Source: [app/mvp_documentation.md](app/mvp_documentation.md), details in [evidence/error_test.md](evidence/error_test.md).
+- **Safety net (measured, n = 8 hard emails):** "the v5 draft missed both critical escalations, the guide caught both". Source: [app/mvp_documentation.md](app/mvp_documentation.md), details in [evidence/stress_test.md](evidence/stress_test.md).
+- **ROI, expected case (computed):** "Expected | 5.0 | 80% | 24.1% | 212.9% | month 10" (minutes saved, adoption, ROI 12 months, ROI 36 months, break-even). Computed from the measured time saved and estimate or synthetic inputs. Source: [strategy/roi_risk_assessment.md](strategy/roi_risk_assessment.md).
+- **The problem (computed, proxy data):** "73.5% of email CSAT scores are 4-5, against Inbound 82.7% and Outcall 83.2%". Source: [strategy/use_case_definition.md](strategy/use_case_definition.md).
 
-- Data is synthetic or public: Shopzilla (Kaggle) and Tobi-Bueck (Hugging Face, synthetic) are proxy datasets, the Spreekorb emails and the policy documents are invented. Sources are listed in `data/README.md` and `dashboard/dashboard_documentation.md`.
-- Team level only, minimum group of 5. No agent names or IDs are recorded.
-- Before real use: data processing agreement (DPA), works council (Betriebsrat) agreement and a data protection impact assessment (DPIA), see `n8n/workflow_documentation.md`.
-- No keys in the repo. Keys live in a local `.env` file that is git-ignored; `.env.example` lists the names only.
+## How it works
 
-## What is where
+1. **Email in.** An agent takes the next email of a department from the queue, or pastes one.
+2. **AI sorts.** The AI suggests a queue, a priority and a short reason.
+3. **AI drafts + policy check.** The AI writes a reply draft. Code checks (length, sign-off, banned phrases, placeholders) show up as flags.
+4. **Guide found.** A step-by-step how-to guide is found in the department PDF. Below the match threshold the guide says "No matching procedure. Ask your team lead before you act."
+5. **Person decides.** The agent approves, edits by prompt (tone and wording only) or rejects. Every decision is logged in Airtable without agent names.
 
-| Path | Content |
+Department review: business leads create a one-pager per department, saved to Notion.
+
+Stack: Gradio 6 app on Render, n8n webhooks, OpenAI gpt-4o-mini, Pinecone + Cohere rerank (how-to PDFs only), Airtable, Notion.
+
+## How to run it
+
+Full steps: [app/mvp_documentation.md](app/mvp_documentation.md) and [n8n/round2/workbench_setup.md](n8n/round2/workbench_setup.md).
+
+1. Set up Pinecone, Airtable, Notion and the n8n credentials, then import both workflows from [n8n/round2/](n8n/round2/) and publish them. Keys live only in n8n.
+2. Load the how-to PDFs once with the form Upload How-to PDFs (`knowledgebase/05` to `08`).
+3. Use Python 3.12 and run `pip install -r requirements.txt`.
+4. Copy `.env.example` to `.env` and fill in `N8N_WEBHOOK_BASE_URL`, `N8N_WEBHOOK_SECRET` and `REVIEW_PASSWORD`. Never commit `.env`.
+5. From the project folder run `python app/app.py` and open http://localhost:7860.
+
+## Data, privacy and compliance
+
+- **Synthetic data only.** The emails and policy documents are invented. Shopzilla (Kaggle) and Tobi-Bueck (Hugging Face, synthetic) are proxy datasets. Sources: [data/README.md](data/README.md).
+- **Team level only.** Minimum group of 5. No agent names or IDs are recorded.
+- **No keys in the repo.** Keys live in a git-ignored `.env` file or in n8n and Render. [.env.example](.env.example) lists the names only.
+- **Before real data:** data processing agreements, a works council agreement and DPIA sign-off with the DPO. Details: [compliance/](compliance/).
+
+## Repository map
+
+| Folder | What is in it |
 |---|---|
-| `research/` | Sector research (`research/sector_research.md`), opportunities and risks (`research/opportunities_risks.md`), use cases (`research/use_cases.md`) |
-| `data/` | Data README (`data/README.md`), processed data in `data/processed/`, timing log (`data/timing_log.csv`); raw downloads are not committed |
-| `dashboard/` | Tableau workbook: [Spreekorb email CS_ AI drafts, human-approved.twbx](dashboard/Spreekorb%20email%20CS_%20AI%20drafts%2C%20human-approved.twbx), documentation with the Tableau Public link (`dashboard/dashboard_documentation.md`), metric CSVs in `dashboard/data/` |
-| `n8n/` | POC workflow (`n8n/workflow.json`, credentials removed), documentation (`n8n/workflow_documentation.md`), Airtable setup (`n8n/airtable_setup.md`), seed emails (`n8n/airtable_seed.csv`), prompt (`n8n/triage_prompt.md`), screenshots in `n8n/screenshots/` |
-| `langsmith/` | Monitoring sample: note (`langsmith/monitoring_note.md`), trace summary (`langsmith/trace_summary.csv`), human review (`langsmith/human_review.csv`), screenshots in `langsmith/screenshots/` |
-| `cost_estimation/` | Cost analysis (`cost_estimation/cost_analysis.md`) and timeline (`cost_estimation/timeline_estimate.md`) |
-| `knowledgebase/` | Invented Spreekorb policy documents (PDF) used by the draft prompt |
-| `decisions/` | Decision log (`decisions/decision_log.md`) |
-| `compliance/` | EU AI Act: [eu_ai_act_compliance.md](compliance/eu_ai_act_compliance.md); GDPR: [gdpr_documentation.md](compliance/gdpr_documentation.md); DPIA draft (`compliance/dpia_draft.md`) |
-| `strategy/` | Strategic plan + GTM: [strategic_plan.md](strategy/strategic_plan.md) |
-| feedback | Round 1 decision (added by card R1-08) |
-| `specs/`, `board.md`, `logs/` | How the project was built: specs, board, agent log |
+| [app/](app/) | Gradio app, MVP documentation, screenshots and the demo video |
+| [n8n/](n8n/) | Round 1 POC workflow; [n8n/round2/](n8n/round2/) holds the MVP workflows and setup |
+| [knowledgebase/](knowledgebase/) | Invented Spreekorb policy and how-to PDFs used by the AI |
+| [evidence/](evidence/) | Timing, stress, error and smoke tests of the MVP |
+| [strategy/](strategy/) | Use case definition, ROI and risk, strategic plan |
+| [compliance/](compliance/) | EU AI Act, GDPR and DPIA draft |
+| [poc/](poc/) | POC documentation |
+| [presentation/](presentation/) | Marketing video and poster (deck: [presentation.pdf](presentation.pdf)) |
+| [research/](research/) | Round 1 sector research, opportunities and risks, use cases |
+| [dashboard/](dashboard/) | Round 1 Tableau dashboard and documentation |
+| [data/](data/) | Processed synthetic and proxy data; raw downloads are not committed |
+| [langsmith/](langsmith/) | Round 1 LangSmith monitoring sample |
+| [cost_estimation/](cost_estimation/) | Round 1 cost and timeline (superseded by the ROI file) |
+| [feedback/](feedback/) | Round 1 feedback and decision |
+| [brand/](brand/) | Spreekorb logo and icons |
+| [decisions/](decisions/), [specs/](specs/), [logs/](logs/), [board.md](board.md) | How the project was built: decision log, card specs, agent log, board |
 
-## How to view the dashboard
+## Limits
 
-1. Open the Tableau Public link: https://public.tableau.com/app/profile/ayhan.demir/viz/SpreekorbemailCSAIdraftshuman-approved/Dashboard1#2
-
-Workbook:
-2. Or open the packaged workbook [Spreekorb email CS_ AI drafts, human-approved.twbx](dashboard/Spreekorb%20email%20CS_%20AI%20drafts%2C%20human-approved.twbx) in Tableau Desktop or Tableau Public.
-3. Each tile has a headline, a source footer and a SYNTHETIC badge where the numbers are made up. The metric definitions are in `dashboard/dashboard_documentation.md`.
-4. No Tableau? See the screenshot: ![Dashboard](dashboard/screenshots/Spreekorb%20email%20CS.png)
-
-## How to run the POC
-
-Needs: Python 3.12, an OpenAI key, a LangSmith key, an n8n account and an Airtable account.
-
-1. Install and set keys: `pip install -r requirements.txt`, copy `.env.example` to `.env` and fill in the values. Variable names: LANGSMITH_API_KEY, LANGSMITH_PROJECT, LANGSMITH_TRACING, OPENAI_API_KEY. Never commit `.env`.
-2. Airtable: create the base and the Review queue table as described in `n8n/airtable_setup.md`.
-3. n8n: import `n8n/workflow.json` (Workflows > Import from file), paste the Airtable base id and table id, select your Airtable and OpenAI credentials, activate the workflow.
-4. Import `n8n/airtable_seed.csv` into the table. Each row gets an AI draft and the status Pending review. A person then sets Approved, Edited or Rejected. Nothing is sent. Details: `n8n/workflow_documentation.md`.
-5. LangSmith: set LANGSMITH_API_KEY, LANGSMITH_PROJECT and LANGSMITH_TRACING to trace the OpenAI calls. The results of our monitoring run are in `langsmith/trace_summary.csv` and `langsmith/monitoring_note.md`.
-
-## About the numbers
-
-The Round 1 part of this README quotes no figures; the Round 2 section below quotes a few headline results, each with its label and source file. Every figure (CSAT, SLA, timing, cost, payback) lives in its source file with its label (estimate, measured or synthetic): `dashboard/dashboard_documentation.md`, `langsmith/monitoring_note.md`, `cost_estimation/cost_analysis.md`.
-
-## Round 2 (MVP and consulting package)
-
-Round 2 builds UC1 as a working MVP and adds the consulting package around it, on synthetic emails only. Live app: https://spreekorb-cs-workbench.onrender.com/ (free plan: the first request wakes it).
-Demo video (2:40, AI voice-over, captions): [app/demo/spreekorb_mvp_demo_voiced.mp4](app/demo/spreekorb_mvp_demo_voiced.mp4)
-- **UC1 Email Workbench (built):** one email at a time from the queue or pasted; AI draft plus a how-to guide from the department PDF; the agent approves, edits by prompt or rejects. Nothing is sent automatically.
-- **UC2 Department review (built):** business leads create a department one-pager, saved to Notion. No agent names.
-- **UC3 Team-level view:** pitched only, not built.
-- **Stack:** Gradio 6 app on Render, n8n webhooks, OpenAI gpt-4o-mini, Pinecone + Cohere rerank (how-to PDFs only), Airtable, Notion.
-
-**Key results** (each figure with its label and source file):
-- Timing test: 5.0 min saved per email, 57% less time (measured, self-timed, lay testers; `evidence/timing_test.md`).
-- Error test: 9 failures logged during deliberate failure tests, 9 of 9 with a reference code (measured; `evidence/error_test.md`).
-- ROI, expected case: 24.1% at 12 months, 212.9% at 36 months, break-even month 10 (computed from the measured time saved and estimate or synthetic inputs; `strategy/roi_risk_assessment.md`).
-
-**Where to find:**
-- Use case and POC: [strategy/use_case_definition.md](strategy/use_case_definition.md), [poc/poc_documentation.md](poc/poc_documentation.md), POC workflow [n8n/workflow.json](n8n/workflow.json)
-- ROI, risk and plan: [strategy/roi_risk_assessment.md](strategy/roi_risk_assessment.md), strategic plan [strategy/strategic_plan.md](strategy/strategic_plan.md)
-- Compliance (EU AI Act, GDPR, DPIA draft): [compliance/](compliance/)
-- MVP: code in [app/](app/), documentation [app/mvp_documentation.md](app/mvp_documentation.md), tests in [evidence/](evidence/)
-- Presentation: [presentation/](presentation/) (added 3 Dec)
+- Synthetic emails only. Real emails can be longer and messier, and attachments are not read ([app/mvp_documentation.md](app/mvp_documentation.md)).
+- Prompt v5 limits: priority is sometimes off by one level, Product Support emails are sometimes routed to Returns, and the draft missed escalation on mixed safety or legal emails. The guide is the safety net. Fixes are planned for the prompt v6 sprint ([evidence/stress_test.md](evidence/stress_test.md), [evidence/product_support_analysis.md](evidence/product_support_analysis.md)).
+- No claim of compliance. The EU AI Act, GDPR and DPIA files are our assessment, not legal advice, and must be confirmed by Spreekorb's legal counsel and DPO before real use ([compliance/](compliance/)).
