@@ -1476,3 +1476,17 @@ old='step 2d how-t |
 | 2026-12-01 22:36 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -rn -i "to d |
 | 2026-12-01 22:36 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -n -i "to do |
 | 2026-12-01 22:36 | Bash | M="/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfactio |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && ls app/screenshot |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat -n app/mvp_do |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && cat -n evidence/e |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && awk '{print NR":  |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 131p app/m |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 17,80p REA |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && sed -n 35,36p boa |
+| 2026-12-02 14:03 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -rn "3 Dec"  |
+| 2026-12-02 14:04 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && grep -c "—" app/m |
+| 2026-12-02 14:04 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && for p in "22.89"  |
+| 2026-12-02 14:07 | Write | /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/f |
+| 2026-12-02 14:07 | Bash | cd /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-12-02 14:07 | Bash | cd /private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoptio |
+| 2026-12-02 14:07 | Bash | T=/private/tmp/claude-501/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption |

@@ -70,4 +70,24 @@ Needs: Python 3.12, an OpenAI key, a LangSmith key, an n8n account and an Airtab
 
 ## About the numbers
 
-This README quotes no figures. Every figure (CSAT, SLA, timing, cost, payback) lives in its source file with its label (estimate, measured or synthetic): `dashboard/dashboard_documentation.md`, `langsmith/monitoring_note.md`, `cost_estimation/cost_analysis.md`.
+The Round 1 part of this README quotes no figures; the Round 2 section below quotes a few headline results, each with its label and source file. Every figure (CSAT, SLA, timing, cost, payback) lives in its source file with its label (estimate, measured or synthetic): `dashboard/dashboard_documentation.md`, `langsmith/monitoring_note.md`, `cost_estimation/cost_analysis.md`.
+
+## Round 2 (MVP and consulting package)
+
+Round 2 builds UC1 as a working MVP and adds the consulting package around it, on synthetic emails only. Live app: https://spreekorb-cs-workbench.onrender.com/ (free plan: the first request wakes it).
+- **UC1 Email Workbench (built):** one email at a time from the queue or pasted; AI draft plus a how-to guide from the department PDF; the agent approves, edits by prompt or rejects. Nothing is sent automatically.
+- **UC2 Department review (built):** business leads create a department one-pager, saved to Notion. No agent names.
+- **UC3 Team-level view:** pitched only, not built.
+- **Stack:** Gradio 6 app on Render, n8n webhooks, OpenAI gpt-4o-mini, Pinecone + Cohere rerank (how-to PDFs only), Airtable, Notion.
+
+**Key results** (each figure with its label and source file):
+- Timing test: 5.0 min saved per email, 57% less time (measured, self-timed, lay testers; `evidence/timing_test.md`).
+- Error test: 9 failures logged during deliberate failure tests, 9 of 9 with a reference code (measured; `evidence/error_test.md`).
+- ROI, expected case: 24.1% at 12 months, 212.9% at 36 months, break-even month 10 (computed from the measured time saved and estimate or synthetic inputs; `strategy/roi_risk_assessment.md`).
+
+**Where to find:**
+- Use case and POC: [strategy/use_case_definition.md](strategy/use_case_definition.md), [poc/poc_documentation.md](poc/poc_documentation.md), POC workflow [n8n/workflow.json](n8n/workflow.json)
+- ROI, risk and plan: [strategy/roi_risk_assessment.md](strategy/roi_risk_assessment.md), strategic plan [strategy/strategic_plan.md](strategy/strategic_plan.md)
+- Compliance (EU AI Act, GDPR, DPIA draft): [compliance/](compliance/)
+- MVP: code in [app/](app/), documentation [app/mvp_documentation.md](app/mvp_documentation.md), tests in [evidence/](evidence/)
+- Presentation: [presentation/](presentation/) (added 3 Dec)

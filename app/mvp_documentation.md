@@ -3,7 +3,7 @@
 Spreekorb is an invented Berlin e-commerce company. The MVP runs on synthetic emails only: never enter real customer emails or personal data.
 
 **Live demo:** https://spreekorb-cs-workbench.onrender.com/ (free plan: open it about 2 minutes before use, the first request wakes the service).
-**Demo recording (2 to 5 min):** TO ADD after the UI pass, before submission.
+**Demo video:** [link added after recording] (2 to 5 min)
 
 ## What the MVP does
 One capability, end to end: an agent works one customer email at a time.
@@ -99,11 +99,11 @@ Names are in `.env.example`; values only in `.env` (git-ignored) or the Render d
 Deployed 30 Nov 2026; smoke test on Render passed for all three tabs (rows in Airtable, page in Notion).
 
 ## How to use (demo path)
-1. **Email queue:** pick a department > Bring new email > read the email, the draft with its flags, then the guide.
-2. **Edit:** type an instruction such as "warmer tone" > the draft updates (facts, language and sign-off stay) > Save.
-3. **Approve** or **Reject** (reject reason without names). The next email loads.
-4. **Write or paste:** paste one of the synthetic emails, same flow.
-5. **Business review:** password > scope (one department or All) > Create report > one-pager in the app plus the Notion link.
+1. **Email queue:** pick a department > Bring new email > the big loader shows the progress > read the email, the draft with its flags, then the guide. Screenshots: [start screen](screenshots/01_header_queue.png), [big loader](screenshots/02_loader_big.png), [workbench](screenshots/03_workbench.png).
+2. **Edit:** type an instruction such as "warmer tone" > the draft updates (facts, language and sign-off stay) > Save. Screenshots: [Edit with AI](screenshots/05_edit_with_ai.png), [rewrite loader](screenshots/05_edit_with_ai_rewrite_loader.png), [rewrite result](screenshots/05_edit_with_ai_rewrite_result.png).
+3. **Approve** or **Reject** (reject reason without names). The next email loads. Screenshot: [small loader](screenshots/04_loader_small.png).
+4. **Write or paste:** paste one of the synthetic emails, same flow. Screenshot: [Write or paste tab](screenshots/06_paste_tab.png).
+5. **Business review:** password > scope (one department or All) > Create report > one-pager in the app plus the Notion link. Screenshots: [locked](screenshots/07_review_locked.png), [unlocked](screenshots/07_review_unlocked.png), [review loader](screenshots/08_review_loading.png), [one-pager](screenshots/08_review_report.png), [Notion database](screenshots/09_notion.png).
 
 ## Test results
 All on synthetic emails; details and limits in `evidence/`.
@@ -128,6 +128,7 @@ Known limits found by the tests: priority one level off on some emails, Product 
 | n8n inputs | Header auth on every webhook; department allowlist; subject max 300 and body max 6,000 characters; record_id cleaned; decision only approve or reject. |
 | n8n main line | Empty email: status Skipped, no AI call. A saved draft or guide is reused, never re-run (no double cost). An email that failed midway is released after 30 minutes. |
 | n8n AI output | Structured output parsers; code checks on every draft and rewrite (length, sign-off, banned phrases, placeholders, em dash) shown as flags; guide links only from the retrieved procedure (allowlist); below the 0.55 threshold the guide says "No matching procedure. Ask your team lead before you act." |
+| n8n LLM format errors | Retry On Fail on Triage + Draft, Rewrite Draft, Write Guide, Write Insights (values from the export `n8n/round2/spreekorb_email_workbench.json`: max tries 2, wait 2000 ms between tries). An answer that does not fit the structured output parser (LLM format error), or any other error in these nodes, is tried again. After the last failed try the Error Handler logs SPK-ERR-<execution id> to Airtable Errors and the app shows "Something went wrong, please try again." |
 | n8n failures | Error workflow Spreekorb Error Handler logs execution, node, short error message (max 300 characters) and a reference code SPK-ERR-<execution id> to Airtable Errors (admin only). Tested 1 Dec 2026: 9 failures logged during deliberate failure tests (9 of 9 with a reference code; draft kept in 7 of 7 failures after Save Draft; Cohere HTTP 429 3 times, cause to confirm), see `evidence/error_test.md`. |
 
 ## Limits
@@ -142,4 +143,49 @@ Known limits found by the tests: priority one level off on some emails, Product 
 - The two n8n test forms have no header auth: deactivate them before real use.
 
 ## Screenshots
-TO ADD after the UI pass, before submission: Email queue with draft and guide; Edit result; Business review one-pager; Notion page.
+Live app on Render with synthetic emails only; the last image is the Notion database the Business review writes to.
+
+### Email queue
+
+![Start screen](screenshots/01_header_queue.png)
+Start screen: header with the label "AI draft, a person decides. Nothing is sent automatically.", department picker, Bring new email and a 4-step how-to box.
+
+![Big loader](screenshots/02_loader_big.png)
+Big loader: 4 phases, 7 steps, last step pulses until n8n answers. Usually 10 to 15 seconds.
+
+![Workbench](screenshots/03_workbench.png)
+Workbench: customer email, queue, priority and language chips, the editable AI draft, the how-to guide with steps, tool links and match score, guide feedback, and the Edit with AI, Approve and Reject buttons.
+
+![Small loader](screenshots/04_loader_small.png)
+Small loader: while the next email loads, the workbench dims and a bar at the bottom shows the steps.
+
+![Edit with AI](screenshots/05_edit_with_ai.png)
+Edit with AI: the agent types how the draft should change, then clicks Rewrite.
+
+![Rewrite loader](screenshots/05_edit_with_ai_rewrite_loader.png)
+Rewrite loader: the workbench dims and the bottom bar shows "Rewriting your draft".
+
+![Rewrite result](screenshots/05_edit_with_ai_rewrite_result.png)
+Rewrite result: warmer wording and a cleaner sign-off, same facts, guide unchanged; the app says "Draft rewritten. Check it, then Approve or Reject."
+
+### Write or paste
+
+![Write or paste tab](screenshots/06_paste_tab.png)
+Write or paste tab: department, subject and text of a synthetic email, Get draft; the how-to box says it is saved to the review queue like a queue email.
+
+### Business review
+
+![Business review locked](screenshots/07_review_locked.png)
+Business review locked: for business leads only, password and Unlock.
+
+![Business review unlocked](screenshots/07_review_unlocked.png)
+Business review unlocked: scope (All or one department), Create report and a 4-step how-to box.
+
+![Review loader](screenshots/08_review_loading.png)
+Review loader: 3 phases (Data, Insights, Publish) with their steps. Usually about 15 seconds.
+
+![Department one-pager (synthetic data)](screenshots/08_review_report.png)
+Department one-pager (synthetic data): KPI table, charts for status, contact reasons and priority, escalations, what agents changed, AI recommendations and Open in Notion.
+
+![Notion database Spreekorb department reviews](screenshots/09_notion.png)
+Notion database Spreekorb department reviews: one row per review, department level, no agent data.
