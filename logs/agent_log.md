@@ -1568,3 +1568,33 @@ p |
 | 2026-12-02 18:04 | Edit | /Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption/board.md |
 | 2026-12-02 18:04 | Bash | cd "/Users/macbook-air/Desktop/AI consulting/Week8/Day4/ecommerce_customersatisfaction_adiadoption" && awk -F'/' 'NR>5 & |
 | 2026-12-02 18:04 | Bash | cd "/Users/macbook-air/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfacti |
+| 2026-12-03 19:47 | Bash | cd ~/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/ && |
+| 2026-12-03 19:47 | Bash | cd ~/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/ && |
+| 2026-12-03 19:47 | Bash | cd ~/.claude/projects/-Users-macbook-air-Desktop-AI-consulting-Week8-Day4-ecommerce-customersatisfaction-adiadoption/ && |
+| 2026-12-03 19:48 | Bash | mkdir -p /private/tmp/claude-501/s/395249641078/scratchpad && cat > /private/tmp/claude-501/s/395249641078/scratchpad/ex |
+| 2026-12-03 19:48 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 - <<'EOF'
+import json,collections
+D=json.load(open('data |
+| 2026-12-03 19:48 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 - <<'EOF'
+import json
+D=json.load(open('data.json'))
+S=s |
+| 2026-12-03 19:48 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 - <<'EOF'
+import json,re,collections
+D=json.load(open('d |
+| 2026-12-03 19:48 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && sed -i '' "s/'text':tclean\[:1500\]/'text':tclean, 'prev_asst':l |
+| 2026-12-03 19:49 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 - <<'EOF'
+import json,re
+D=json.load(open('data.json'))
+ |
+| 2026-12-03 19:49 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 - <<'EOF'
+import json,collections
+from datetime import d |
+| 2026-12-03 19:49 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 -c "
+import json,re
+D=json.load(open('data.json'))
+for s |
+| 2026-12-03 19:50 | Bash | cd /private/tmp/claude-501/s/395249641078/scratchpad && python3 - <<'EOF'
+import json
+cats={
+'Card brief (new card or fo |
