@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR))  # so "python app/app.py" finds the two modules next to this file
 import loading  # noqa: E402
+import site_icons
 import ui_style  # noqa: E402
 
 load_dotenv()  # local run: reads the env file of the project; on Render the env vars come from the dashboard
@@ -407,7 +408,8 @@ def build_app():
 def main():
     demo = build_app()
     demo.queue(default_concurrency_limit=10)  # several people at once; each call mostly waits for n8n
-    demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT", "7860")),
+    demo.launch(favicon_path=str(site_icons.FAVICON), app_kwargs=site_icons.app_options(),
+                server_name="0.0.0.0", server_port=int(os.getenv("PORT", "7860")),
                 theme=ui_style.THEME, css=ui_style.CSS)  # Gradio 6: theme and css go in launch()
 
 
